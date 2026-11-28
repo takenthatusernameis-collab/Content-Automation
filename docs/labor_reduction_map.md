@@ -17,11 +17,11 @@ Estimated remaining human minutes per stage for a typical packet (after Q1 patte
 | Upload + captions + thumb | 0 once secrets set | READY_FOR_CREDENTIAL | youtube_upload dry-run ready; execute needs OAuth |
 | Studio pin / end-screen | 1–3 | assisted | studio_pin_end_screen_spotcheck_assistant.py structured list + soft flags + Studio reminder; Data API cannot finish clicks |
 | Feedback collect (after +10d) | 0 once secrets set | READY_FOR_CREDENTIAL | youtube_feedback dry-run ready |
-| Experiment decide | 5–10 | PLAN_BUILT | experiment_loop + decision file; needs real metrics |
+| Experiment decide | 3–7 | assisted | experiment_loop + decision file; needs real metrics + experiment_spotcheck_assistant.py structured list |
 | **OAuth secrets (one-time)** | **10–20** | **BLOCKED** | **Sole remaining publish gate; STALL_OAUTH_IDLE** |
 
 **Total recurring human minutes per video after first publish:** target < 30 once secrets exist and Studio clicks are accepted.
 
 **Current system human minutes to first private video:** ~10–20 (OAuth only).
 
-Updated: 2026-11-28T18:16:00Z (Run 1359). Spotcheck suite reduces multi-stage review invocation overhead. Studio pin / end-screen spot-check reduced via assistant. Idea spot-check reduced via assistant. Metadata spot-check reduced via assistant. Script spot-check reduced via assistant. Thumbnail spot-check reduced via assistant. Caption spot-check reduced via assistant. Prefer reductions that compound across many videos.
+Updated: 2026-11-28T19:20:00Z (Run 1360). Experiment spot-check assistant reduces decide review minutes. Spotcheck suite (now 7 stages) reduces multi-stage review invocation overhead. Studio pin / end-screen spot-check reduced via assistant. Idea spot-check reduced via assistant. Metadata spot-check reduced via assistant. Script spot-check reduced via assistant. Thumbnail spot-check reduced via assistant. Caption spot-check reduced via assistant. Prefer reductions that compound across many videos.
