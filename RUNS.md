@@ -1,3 +1,12 @@
+## Run 1360 — 2026-11-28T19:20:00Z
+- Objective: Reduce recurring human minutes on experiment decide review by providing a structured presence/length/flag list instead of raw experiment_baseline.json + experiment_decision.json scanning.
+- Action: Created tools/experiment_spotcheck_assistant.py that loads the JSON files (if present) and prints hypothesis/change/metric/baseline/source (or decision/reason/source) with soft flags for missing/placeholder/invalid allowed change or decision type/non-numeric baseline/short or rejected source. Updated tools/spotcheck_suite.py to invoke it as the seventh assistant. Does not invent content or write packet files. Hard gates remain experiment_loop.py. Verified by local py_compile before push and re-fetch after.
+- Result: Future packets can run the assistant (or suite) for faster human review of experiment files. Estimated reduction in experiment decide stage from 5–10 to ~3–7 minutes. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: post-push get_file_contents confirms full tool content; py_compile passed locally.
+- Discovery: Structured soft-flag list for experiment JSON fields directly targets the remaining manual experiment review labor without adding another hard gate or inventing metrics.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Experiment spot-check assistant available.
+
 ## Run 1359 — 2026-11-28T18:16:00Z
 - Objective: Reduce recurring human/agent minutes on multi-stage spot-check review by providing a single-command aggregator instead of six separate invocations.
 - Action: Created tools/spotcheck_suite.py that runs idea/script/metadata/caption/thumbnail/studio_pin_end_screen assistants via subprocess and prints each report plus a compact FLAGS/clean summary. Does not invent content or write packet files. Hard gates remain elsewhere. Verified by re-fetch after push (full content, size 3592).
@@ -6,23 +15,5 @@
 - Discovery: Aggregating existing soft-flag assistants into one suite directly targets the remaining manual review labor without adding another hard gate or status printer.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Spotcheck suite available.
-
-## Run 1358 — 2026-11-28T00:23:00Z
-- Objective: Reduce recurring human minutes on Studio pin / end-screen review by providing a structured presence/length/flag list instead of raw publish.md + Studio UI scanning.
-- Action: Created tools/studio_pin_end_screen_spotcheck_assistant.py that prefers publish.md (falls back to recommended_publish_fill.md or script.md last section) and prints end-screen / CTA word/char length, presence, and soft flags (short/long, placeholder, weak patterns from END_SCREEN_WEAK_PATTERNS). Reminds of remaining manual Studio clicks (pin comment, end-screen elements, last-20s rule). Does not invent content or write files. Hard gates remain end_screen_scan, publish locks. Verified by re-fetch after push (full content, size 5135).
-- Result: Future packets can run the assistant for faster human review. Estimated reduction in Studio pin / end-screen stage from 2–5 to ~1–3 minutes. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: post-push get_file_contents confirms full tool content.
-- Discovery: Structured soft-flag list for end-screen text plus explicit Studio reminder directly targets the remaining manual Studio pin labor without adding another hard gate or status printer.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Studio pin / end-screen spot-check assistant available.
-
-## Run 1357 — 2026-11-28T00:00:00Z
-- Objective: Reduce recurring human minutes on research/idea lock review by providing a structured field presence/length/flag list instead of raw idea.md scanning.
-- Action: Created tools/idea_spotcheck_assistant.py that parses idea.md and prints topic/viewer/problem/mechanism/why-now/related lengths, presence, and soft flags (empty/short/long, missing mechanism/problem, channel-alignment hints for stall/system). Does not invent content or write files. Hard gates remain apply_idea dry-run, queue locks. Verified by re-fetch after push (full content, size 3503).
-- Result: Future packets can run the assistant for faster human review. Estimated reduction in research/idea stage from 5–15 to ~3–10 minutes. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: post-push get_file_contents confirms full tool content.
-- Discovery: Structured soft-flag list for idea fields and channel-alignment hints directly targets the remaining manual idea review labor without adding another hard gate or status printer.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Idea spot-check assistant available.
 
 Older run notes live in docs/runs_archive.md. Do not paste the archive back.
