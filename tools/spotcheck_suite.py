@@ -2,10 +2,10 @@
 """Run all structured spot-check assistants for a packet and summarize soft flags.
 
 Invokes the existing individual assistants (idea, research, script, quality, metadata, caption, thumbnail,
-studio pin/end-screen, experiment, completeness, assets) via subprocess. Prints each full report separated by banners,
+studio pin/end-screen, experiment, completeness, assets, vo) via subprocess. Prints each full report separated by banners,
 then a compact summary of which stages raised soft flags.
 Does not invent content, rewrite files, or call YouTube. Hard gates remain elsewhere.
-Reduces recurring review minutes by replacing eleven separate invocations with one command.
+Reduces recurring review minutes by replacing twelve separate invocations with one command.
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ ASSISTANTS = [
     ("experiment", "experiment_spotcheck_assistant.py"),
     ("completeness", "packet_completeness_assistant.py"),
     ("assets", "assets_spotcheck_assistant.py"),
+    ("vo", "vo_spotcheck_assistant.py"),
 ]
 
 
@@ -56,7 +57,7 @@ def raised_flags(output: str) -> bool:
         if "soft flags" in line and "no soft flags" not in line and "soft flag summary" not in line:
             return True
         if line.strip().startswith("- ") and any(
-            kw in line for kw in ("missing", "short", "long", "too_", "few_", "many_", "weak", "placeholder", "near_max", "gap", "not_allowed", "non_numeric", "still_template", "no_real", "stub", "anti_slop", "out_of_band", "mechanism_not", "concrete", "missing_", "no_planned", "status_not", "tiny_")
+            kw in line for kw in ("missing", "short", "long", "too_", "few_", "many_", "weak", "placeholder", "near_max", "gap", "not_allowed", "non_numeric", "still_template", "no_real", "stub", "anti_slop", "out_of_band", "mechanism_not", "concrete", "missing_", "no_planned", "status_not", "status_placeholder", "status_ready", "tiny_", "missing_selected")
         ):
             return True
     return False
