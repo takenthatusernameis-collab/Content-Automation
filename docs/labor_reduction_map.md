@@ -18,10 +18,11 @@ Estimated remaining human minutes per stage for a typical packet (after Q1 patte
 | Studio pin / end-screen | 1–3 | assisted | studio_pin_end_screen_spotcheck_assistant.py structured list + soft flags + Studio reminder; Data API cannot finish clicks |
 | Feedback collect (after +10d) | 0 once secrets set | READY_FOR_CREDENTIAL | youtube_feedback dry-run ready |
 | Experiment decide | 3–7 | assisted | experiment_loop + decision file; needs real metrics + experiment_spotcheck_assistant.py structured list |
+| Packet readiness / completeness | 0.5–1 | assisted | packet_completeness_assistant.py structured list + soft flags for missing key files |
 | **OAuth secrets (one-time)** | **10–20** | **BLOCKED** | **Sole remaining publish gate; STALL_OAUTH_IDLE** |
 
 **Total recurring human minutes per video after first publish:** target < 30 once secrets exist and Studio clicks are accepted.
 
 **Current system human minutes to first private video:** ~10–20 (OAuth only).
 
-Updated: 2026-11-29T00:30:00Z (Run 1362). Quality spot-check assistant reduces script draft/originality review minutes. Research spot-check assistant reduces verification minutes. Experiment spot-check assistant reduces decide review minutes. Spotcheck suite (now 9 stages) reduces multi-stage review invocation overhead. Studio pin / end-screen spot-check reduced via assistant. Idea spot-check reduced via assistant. Metadata spot-check reduced via assistant. Script spot-check reduced via assistant. Thumbnail spot-check reduced via assistant. Caption spot-check reduced via assistant. Prefer reductions that compound across many videos.
+Updated: 2026-11-29T03:20:00Z (Run 1363). Packet completeness assistant reduces readiness verification minutes. Quality spot-check assistant reduces script draft/originality review minutes. Research spot-check assistant reduces verification minutes. Experiment spot-check assistant reduces decide review minutes. Spotcheck suite (now 10 stages) reduces multi-stage review invocation overhead. Studio pin / end-screen spot-check reduced via assistant. Idea spot-check reduced via assistant. Metadata spot-check reduced via assistant. Script spot-check reduced via assistant. Thumbnail spot-check reduced via assistant. Caption spot-check reduced via assistant. Prefer reductions that compound across many videos.
