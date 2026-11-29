@@ -5,8 +5,8 @@ Estimated remaining human minutes per stage for a typical packet (after Q1 patte
 | Stage | Est. human min | Automation state | Notes |
 |-------|----------------|------------------|-------|
 | Research / idea lock | 2–8 | assisted | Queue + apply_idea; claim-source table helps + idea_spotcheck_assistant.py + research_spotcheck_assistant.py structured lists | 
-| Script draft + originality | 8–20 | assisted | apply_script dry-run + originality signals; anti-slop scanners + script_spotcheck_assistant.py structured list |
-| Script final / expand | 4–12 | assisted | script_expander + quality_scan + script_spotcheck_assistant.py |
+| Script draft + originality | 6–18 | assisted | apply_script dry-run + originality signals; anti-slop scanners + script_spotcheck_assistant.py + quality_spotcheck_assistant.py structured lists | 
+| Script final / expand | 4–12 | assisted | script_expander + quality_scan + script_spotcheck_assistant.py + quality_spotcheck_assistant.py |
 | Metadata (title/desc/tags/chapters/comment) | 1–3 | assisted | metadata_bundle + publish_brief locks + metadata_spotcheck_assistant.py structured list |
 | Narration (Selected VO) | 0 (Q1 generated) / 15–40 (future human) | READY_FOR_MEDIA | Generated take authorized for Q1; human recording optional later |
 | Cards / visuals | 0–5 | READY_FOR_MEDIA | Deterministic card_generator; gitignored |
@@ -24,4 +24,4 @@ Estimated remaining human minutes per stage for a typical packet (after Q1 patte
 
 **Current system human minutes to first private video:** ~10–20 (OAuth only).
 
-Updated: 2026-11-28T22:20:00Z (Run 1361). Research spot-check assistant reduces verification minutes. Experiment spot-check assistant reduces decide review minutes. Spotcheck suite (now 8 stages) reduces multi-stage review invocation overhead. Studio pin / end-screen spot-check reduced via assistant. Idea spot-check reduced via assistant. Metadata spot-check reduced via assistant. Script spot-check reduced via assistant. Thumbnail spot-check reduced via assistant. Caption spot-check reduced via assistant. Prefer reductions that compound across many videos.
+Updated: 2026-11-29T00:30:00Z (Run 1362). Quality spot-check assistant reduces script draft/originality review minutes. Research spot-check assistant reduces verification minutes. Experiment spot-check assistant reduces decide review minutes. Spotcheck suite (now 9 stages) reduces multi-stage review invocation overhead. Studio pin / end-screen spot-check reduced via assistant. Idea spot-check reduced via assistant. Metadata spot-check reduced via assistant. Script spot-check reduced via assistant. Thumbnail spot-check reduced via assistant. Caption spot-check reduced via assistant. Prefer reductions that compound across many videos.
