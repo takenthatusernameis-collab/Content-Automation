@@ -2,10 +2,10 @@
 """Run all structured spot-check assistants for a packet and summarize soft flags.
 
 Invokes the existing individual assistants (idea, research, script, quality, metadata, caption, thumbnail,
-studio pin/end-screen, experiment, completeness, assets, vo, assembly, media_qa, timeline) via subprocess. Prints each full report separated by banners,
+studio pin/end-screen, experiment, completeness, assets, vo, assembly, media_qa, timeline, script_expand) via subprocess. Prints each full report separated by banners,
 then a compact summary of which stages raised soft flags.
 Does not invent content, rewrite files, or call YouTube. Hard gates remain elsewhere.
-Reduces recurring review minutes by replacing fifteen separate invocations with one command.
+Reduces recurring review minutes by replacing sixteen separate invocations with one command.
 """
 
 from __future__ import annotations
@@ -34,6 +34,7 @@ ASSISTANTS = [
     ("assembly", "assembly_spotcheck_assistant.py"),
     ("media_qa", "media_qa_spotcheck_assistant.py"),
     ("timeline", "timeline_spotcheck_assistant.py"),
+    ("script_expand", "script_expand_spotcheck_assistant.py"),
 ]
 
 
@@ -60,7 +61,7 @@ def raised_flags(output: str) -> bool:
         if "soft flags" in line and "no soft flags" not in line and "soft flag summary" not in line:
             return True
         if line.strip().startswith("- ") and any(
-            kw in line for kw in ("missing", "short", "long", "too_", "few_", "many_", "weak", "placeholder", "near_max", "gap", "not_allowed", "non_numeric", "still_template", "no_real", "stub", "anti_slop", "out_of_band", "mechanism_not", "concrete", "missing_", "no_planned", "status_not", "status_placeholder", "status_ready", "tiny_", "missing_selected", "gate_hold", "media_qa_", "not_ready", "ffmpeg_missing", "export_not", "not_ok", "gate_fail", "export_not_decodable", "vo_missing", "cards_incomplete")
+            kw in line for kw in ("missing", "short", "long", "too_", "few_", "many_", "weak", "placeholder", "near_max", "gap", "not_allowed", "non_numeric", "still_template", "no_real", "stub", "anti_slop", "out_of_band", "mechanism_not", "concrete", "missing_", "no_planned", "status_not", "status_placeholder", "status_ready", "tiny_", "missing_selected", "gate_hold", "media_qa_", "not_ready", "ffmpeg_missing", "export_not", "not_ok", "gate_fail", "export_not_decodable", "vo_missing", "cards_incomplete", "sections_out", "missing_spoken", "comment_word", "hook_out", "payoff_out", "cta_out", "body_out", "total_out")
         ):
             return True
     return False
@@ -79,7 +80,7 @@ def main() -> int:
 
     print("SPOTCHECK SUITE (aggregates structured review lists; no invent, no write)")
     print(f"Packet: {packet}")
-    print("Hard gates remain in individual scanners / apply_*.py / set_status / youtube_upload dry-run / experiment_loop.py / assemble.py / media_qa.py / timeline.py.")
+    print("Hard gates remain in individual scanners / apply_*.py / set_status / youtube_upload dry-run / experiment_loop.py / assemble.py / media_qa.py / timeline.py / expand_prompt.py.")
     print("=" * 70)
     print()
 
