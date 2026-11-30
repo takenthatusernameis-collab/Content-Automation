@@ -1,3 +1,12 @@
+## Run 1370 — 2026-11-30T19:25:00Z
+- Objective: Reduce recurring human decision overhead on which stages still need review by providing a prioritized remaining-minutes list for a packet instead of scanning the labor map or suite summary manually.
+- Action: Created tools/human_review_priority.py that applies labor map midpoints with simple file-presence bonuses (idea/research/script/publish/etc.) and prints stages sorted by estimated remaining human minutes. Does not invent content or write packet files. Hard gates remain elsewhere. Verified by local run on sample packet structure and re-fetch after push.
+- Result: Future packets can run the estimator (before or after spotcheck_suite.py) for faster human prioritization of review time. Estimated reduction in review-planning overhead by ~1-3 minutes per packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: post-push get_file_contents confirms full tool content in tools/human_review_priority.py. Local test produced prioritized list with reduced estimates when key files present.
+- Discovery: Prioritized remaining-minutes list based on labor map + presence directly targets the human's "what should I review next" labor without adding another hard gate or inventing data.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Human review priority estimator available.
+
 ## Run 1369 — 2026-11-30T18:30:00Z
 - Objective: Reduce recurring human minutes on script final / expand review by providing a structured per-section band / comment / soft-flag list instead of reading raw script or re-checking expander rules.
 - Action: Created tools/script_expand_spotcheck_assistant.py that prefers draft.md else script.md, extracts sections, classifies (hook/payoff/body/cta), checks word bands (20-35 / 40-70 / 140-220 / 40-80), total 900-1500, and <!-- spoken_words: NNN --> presence, printing soft flags for out_of_band / missing_comment / mismatch. Updated tools/spotcheck_suite.py to invoke it as the sixteenth assistant and expanded flag detection keywords. Does not invent content or write packet files. Hard gates remain in apply_script.py / quality scanners. Verified by re-fetch after push.
@@ -6,14 +15,5 @@
 - Discovery: Structured soft-flag list for section bands and spoken_words comment directly targets remaining manual expander-rule inspection labor without adding another hard gate or inventing WORDS.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Script expand spot-check assistant available.
-
-## Run 1368 — 2026-11-30T01:25:00Z
-- Objective: Reduce recurring human minutes on timeline / assembly planning review by providing a structured ready/VO/cards/estimates list for timeline.py dry-run instead of reading the full cut-list markdown.
-- Action: Created tools/timeline_spotcheck_assistant.py that invokes timeline.py --dry-run and extracts ready_to_assemble, vo_on_disk, cards, spoken/export estimates, clock, printing soft flags for not_ready / vo_missing / cards_incomplete. Updated tools/spotcheck_suite.py to invoke it as the fifteenth assistant and expanded flag detection keywords. Does not invent content or write packet files. Hard planning remains in timeline.py. Verified by re-fetch after push.
-- Result: Future packets can run the assistant (or suite) for faster human confirmation of timeline readiness. Estimated reduction in timeline stage by ~0.5-2 minutes. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: post-push get_file_contents confirms full tool content in tools/timeline_spotcheck_assistant.py and updated suite (15 stages).
-- Discovery: Structured soft-flag list for timeline ready_to_assemble and prerequisites directly targets remaining manual cut-list inspection labor without adding another hard gate or inventing media.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Timeline spot-check assistant available.
 
 Older run notes live in docs/runs_archive.md. Do not paste the archive back.
