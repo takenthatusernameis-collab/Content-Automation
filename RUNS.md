@@ -1,3 +1,12 @@
+## Run 1367 — 2026-11-30T00:26:00Z
+- Objective: Reduce recurring human minutes on media QA review by providing a structured gate/key-checks/soft-flags list for media_qa.py instead of reading the full detailed report.
+- Action: Created tools/media_qa_spotcheck_assistant.py that invokes media_qa.py and extracts gate, drop, ready, export presence/decodable, key checks, printing soft flags for FAIL / not_ok / gate_FAIL / not_ready / export_not_decodable. Updated tools/spotcheck_suite.py to invoke it as the fourteenth assistant and expanded flag detection keywords. Does not invent content or write packet files. Hard gates remain in media_qa.py. Verified by re-fetch after push.
+- Result: Future packets can run the assistant (or suite) for faster human confirmation of media QA status. Estimated reduction in media QA stage by ~0.5-2 minutes. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: post-push get_file_contents confirms full tool content in tools/media_qa_spotcheck_assistant.py and updated suite (14 stages).
+- Discovery: Structured soft-flag list for media_qa gate and levels directly targets remaining manual report inspection labor without adding another hard gate or inventing media.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Media QA spot-check assistant available.
+
 ## Run 1366 — 2026-11-29T22:25:00Z
 - Objective: Reduce recurring human minutes on assembly / encode readiness review by providing a structured gate/status/flag list for assemble.py dry-run instead of reading the full recipe.
 - Action: Created tools/assembly_spotcheck_assistant.py that invokes assemble.py (dry-run only) and extracts gate, media_qa, ready_to_assemble, ffmpeg, export presence, printing soft flags for HOLD_MEDIA / HOLD_FFMPEG / not ready / missing ffmpeg / export not present. Updated tools/spotcheck_suite.py to invoke it as the thirteenth assistant and expanded flag detection keywords. Does not invent content or write packet files. Hard gates remain in assemble.py / media_qa.py. Verified by re-fetch after push.
@@ -6,14 +15,5 @@
 - Discovery: Structured soft-flag list for assemble gate and prerequisites directly targets remaining manual recipe inspection labor without adding another hard gate or inventing media.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. Assembly spot-check assistant available.
-
-## Run 1365 — 2026-11-29T19:20:00Z
-- Objective: Reduce recurring human minutes on narration / Selected VO review by providing a structured status/presence/flag list for vo_session.md and packet-relative take instead of manual folder inspection.
-- Action: Created tools/vo_spotcheck_assistant.py that checks session status and Selected VO candidates for presence and basic size, printing soft flags for missing session / placeholder / ready-to-record / missing take / tiny file. Updated tools/spotcheck_suite.py to invoke it as the twelfth assistant and expanded flag detection keywords. Does not invent content or write packet files. Hard gates remain in vo_session.py / media_qa / set_status. Verified by re-fetch after push.
-- Result: Future packets can run the assistant (or suite) for faster human confirmation of VO readiness. Estimated reduction in narration stage by ~1-3 minutes (higher for human-recorded takes). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: post-push get_file_contents confirms full tool content in tools/vo_spotcheck_assistant.py and updated suite (12 stages).
-- Discovery: Structured soft-flag list for VO session status and selected take presence directly targets remaining manual vo/ inspection labor without adding another hard gate or inventing audio.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection. Always verify code after claimed enhancements. VO spot-check assistant available.
 
 Older run notes live in docs/runs_archive.md. Do not paste the archive back.
