@@ -7,6 +7,8 @@ stay consistent without duplication. Updates to midpoints or presence bonuses
 happen in one place.
 
 Does not invent content or call YouTube. Soft estimates only.
+Presence bonuses now also consider actual media files (Selected VO wav/flac,
+cards pngs, captions.srt) for higher reduction when they exist on disk.
 """
 
 from __future__ import annotations
@@ -38,10 +40,32 @@ def has_file(packet: Path, name: str) -> bool:
     return (packet / name).is_file()
 
 
+def has_selected_vo(packet: Path) -> bool:
+    """True if a named Selected take exists under packet/vo/."""
+    vo_dir = packet / "vo"
+    if not vo_dir.is_dir():
+        return False
+    # Match common patterns: *-take-selected.wav / .flac / -v2.*
+    for p in vo_dir.glob("*-take-selected*.wav"):
+        return True
+    for p in vo_dir.glob("*-take-selected*.flac"):
+        return True
+    return False
+
+
+def has_card_pngs(packet: Path) -> bool:
+    """True if any card PNGs exist under packet/cards/."""
+    cards_dir = packet / "cards"
+    if not cards_dir.is_dir():
+        return False
+    return any(cards_dir.glob("*.png"))
+
+
 def estimate_remaining(packet: Path) -> list[tuple[str, float, str, str]]:
     """Return list of (stage_key, remaining_minutes, label, suggested_tool) sorted by remaining desc.
 
     Presence bonuses are applied only for stages that have a simple file-presence signal.
+    Higher bonuses when actual media (VO take, card PNGs, captions.srt) is present.
     Remaining minutes are soft estimates only; hard gates live elsewhere.
     """
     results = []
@@ -56,14 +80,26 @@ def estimate_remaining(packet: Path) -> list[tuple[str, float, str, str]]:
             present_bonus = 0.4
         elif key == "metadata" and has_file(packet, "publish.md") and has_file(packet, "titles.md"):
             present_bonus = 0.5
-        elif key == "narration" and (has_file(packet, "vo_session.md") or has_file(packet, "vo_origin.md")):
-            present_bonus = 0.6  # prepared session/origin reduces future human recording labor
-        elif key == "cards" and has_file(packet, "assets.md"):
-            present_bonus = 0.4
-        elif key == "captions" and has_file(packet, "captions.md"):
-            present_bonus = 0.3
+        elif key == "narration":
+            if has_selected_vo(packet):
+                present_bonus = 0.9  # actual take on disk strongly reduces remaining human labor
+            elif has_file(packet, "vo_session.md") or has_file(packet, "vo_origin.md"):
+                present_bonus = 0.6  # prepared session/origin reduces future human recording labor
+        elif key == "cards":
+            if has_card_pngs(packet):
+                present_bonus = 0.8
+            elif has_file(packet, "assets.md"):
+                present_bonus = 0.4
+        elif key == "captions":
+            if has_file(packet, "captions.srt"):
+                present_bonus = 0.7  # timed captions present
+            elif has_file(packet, "captions.md"):
+                present_bonus = 0.3
         elif key == "thumbnail" and has_file(packet, "thumbnail.md"):
             present_bonus = 0.4
+            # Optional: higher if thumbnail png present (gitignored pattern)
+            if any((packet / "thumbnails").glob("*.png")) or has_file(packet, "thumbnail.png"):
+                present_bonus = 0.7
         elif key == "timeline" and has_file(packet, "render.md"):
             present_bonus = 0.3
         elif key == "studio" and has_file(packet, "chapters.md"):
