@@ -56,13 +56,23 @@ def estimate_remaining(packet: Path) -> list[tuple[str, float, str, str]]:
             present_bonus = 0.4
         elif key == "metadata" and has_file(packet, "publish.md") and has_file(packet, "titles.md"):
             present_bonus = 0.5
+        elif key == "narration" and (has_file(packet, "vo_session.md") or has_file(packet, "vo_origin.md")):
+            present_bonus = 0.6  # prepared session/origin reduces future human recording labor
+        elif key == "cards" and has_file(packet, "assets.md"):
+            present_bonus = 0.4
         elif key == "captions" and has_file(packet, "captions.md"):
             present_bonus = 0.3
         elif key == "thumbnail" and has_file(packet, "thumbnail.md"):
             present_bonus = 0.4
+        elif key == "timeline" and has_file(packet, "render.md"):
+            present_bonus = 0.3
+        elif key == "studio" and has_file(packet, "chapters.md"):
+            present_bonus = 0.2
+        elif key == "experiment" and has_file(packet, "feedback.md"):
+            present_bonus = 0.2
         elif key == "completeness" and has_file(packet, "packet.md"):
             present_bonus = 0.5
-        # Narration/cards/assembly/media_qa already near zero for prepared packets
+        # Assembly / media_qa already near zero for prepared packets
         remaining = max(0.0, mid * (1.0 - present_bonus))
         results.append((key, remaining, label, tool))
     results.sort(key=lambda x: -x[1])
