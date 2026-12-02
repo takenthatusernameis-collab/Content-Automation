@@ -22,6 +22,17 @@ def extract_latest_run(text: str) -> str:
 
 
 def main() -> int:
+    print("=" * 70)
+    print("SYSTEM NEXT ACTION (critical path; STALL_OAUTH_IDLE)")
+    print("Set the three GitHub Actions secrets then dispatch once:")
+    print("  gh secret set YOUTUBE_CLIENT_ID --repo takenthatusernameis-collab/Content-Automation")
+    print("  gh secret set YOUTUBE_CLIENT_SECRET --repo takenthatusernameis-collab/Content-Automation")
+    print("  gh secret set YOUTUBE_REFRESH_TOKEN --repo takenthatusernameis-collab/Content-Automation")
+    print("  gh workflow dispatch youtube-production.yml --repo takenthatusernameis-collab/Content-Automation -f execute=true -f collect_feedback=false")
+    print("Start: python3 tools/human_starter.py   or   python3 tools/oauth_complete_guide.py")
+    print("Estimated human time: 10\u201320 minutes. Soft informational only. Do not poll secrets.")
+    print("=" * 70)
+    print()
     print("STATUS ONE-PAGER (concise current state; no invent, no poll)")
     print("=" * 60)
 
@@ -58,8 +69,8 @@ def main() -> int:
     labor_path = ROOT / "docs" / "labor_reduction_map.md"
     if labor_path.is_file():
         labor = labor_path.read_text(encoding="utf-8")
-        if "10–20" in labor or "10-20" in labor:
-            print("Estimated human minutes to first private video: ~10–20 (OAuth only)")
+        if "10\u201320" in labor or "10-20" in labor:
+            print("Estimated human minutes to first private video: ~10\u201320 (OAuth only)")
         if "recurring human minutes" in labor.lower():
             print("Target recurring after first publish: < 30 min/video")
     else:
