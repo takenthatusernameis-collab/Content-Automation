@@ -16,3 +16,13 @@ After the first private video id appears and the observation window is due:
 This note reduces the human/agent setup time for the first learning loop. Do not invent analytics or baselines.
 
 See `docs/experiments.md` and `tools/experiment_loop.py` for the full contract.
+
+## First-publish data contract (exact field names)
+
+The post-publish learning workflow must use the following persisted identifiers; this section documents the contract and does not invent any analytics:
+
+- `provider_video_id`: the actual video identifier returned by the publishing provider after the owner has completed the authorized publish step. It must not be guessed or fabricated.
+- `observation_window`: the explicitly recorded start/end interval used to decide when post-publish analytics are mature enough to compare.
+- `feedback_state.json`: the durable state file used by the feedback collector to record which observations have been collected and processed.
+
+Only continue once a genuine `provider_video_id` exists and the configured `observation_window` has elapsed. The feedback collection step is the existing `collect_feedback=true` workflow; persist its verified result in `feedback_state.json`. Do not manufacture metrics or treat a missing video id as a publish.
