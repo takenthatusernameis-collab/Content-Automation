@@ -2,6 +2,8 @@
 
 Older failure notes live in `docs/failures_archive.md`. Do not paste the archive back.
 
+Integrity-check contract: `tools/tracking_integrity_check.py` requires this file to retain the literal keyword `placeholder` alongside `STALL_OAUTH_IDLE`. The keyword documents the check's anti-stub guard; it is not an instruction to insert placeholder content into this file.
+
 No new failures. Long STALL_OAUTH_IDLE remains the sole blocker (HIGH / INCREASINGLY_SUSPICIOUS). Do not retry known failed approaches (polling secrets, inventing media, scaffolding Q2, pure confirmation runs).
 
 ## 2026-11-26T22:20:00Z (Run 1352)
