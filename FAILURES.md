@@ -1,5 +1,7 @@
 # FAILURES
 
+Older failure notes live in `docs/failures_archive.md`. Do not paste the archive back.
+
 No new failures. Long STALL_OAUTH_IDLE remains the sole blocker (HIGH / INCREASINGLY_SUSPICIOUS). Do not retry known failed approaches (polling secrets, inventing media, scaffolding Q2, pure confirmation runs).
 
 ## 2026-11-26T22:20:00Z (Run 1352)
