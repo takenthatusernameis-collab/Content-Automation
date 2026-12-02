@@ -1,5 +1,7 @@
 # NEXT
 
+Active lock: STALL_OAUTH_IDLE — human OAuth step only. Do not poll, inspect, or attempt to auto-create OAuth secrets.
+
 Primary next action (human only): Set the three YouTube OAuth secrets and dispatch once.
 
 ```bash
