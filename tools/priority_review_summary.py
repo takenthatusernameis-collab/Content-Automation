@@ -186,6 +186,17 @@ def estimate_cumulative_minutes(signals: dict[str, list[str]]) -> str:
 
 def main() -> int:
     packet = sys.argv[1] if len(sys.argv) > 1 else None
+    print("=" * 70)
+    print("SYSTEM NEXT ACTION (critical path; STALL_OAUTH_IDLE)")
+    print("Set the three GitHub Actions secrets then dispatch once:")
+    print("  gh secret set YOUTUBE_CLIENT_ID --repo takenthatusernameis-collab/Content-Automation")
+    print("  gh secret set YOUTUBE_CLIENT_SECRET --repo takenthatusernameis-collab/Content-Automation")
+    print("  gh secret set YOUTUBE_REFRESH_TOKEN --repo takenthatusernameis-collab/Content-Automation")
+    print("  gh workflow dispatch youtube-production.yml --repo takenthatusernameis-collab/Content-Automation -f execute=true -f collect_feedback=false")
+    print("Start: python3 tools/human_starter.py   or   python3 tools/oauth_complete_guide.py")
+    print("Estimated human time: 10\u201320 minutes. Soft informational only. Do not poll secrets.")
+    print("=" * 70)
+    print()
     print("PRIORITY REVIEW SUMMARY (high-signal issues only; for focused human spot-check)")
     print("Aggregates: quality_scan, originality_report, caption_quality_summary, metadata_qa_report, research_verification")
     if packet:
