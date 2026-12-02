@@ -43,3 +43,13 @@ Full details: `docs/human_oauth_checklist.md`
 Do not poll secrets from agents. Do not scaffold Q2. Do not rematerialize media if present.
 
 This file exists so a human opening the repo sees the single action immediately. Agents: do not rewrite this solely to refresh the date.
+
+## Required GitHub Actions secret names
+
+The owner must add these repository secrets manually. This document contains the names only; never commit, print, retrieve, or copy their values into source files or logs.
+
+- `YOUTUBE_CLIENT_ID`
+- `YOUTUBE_CLIENT_SECRET`
+- `YOUTUBE_REFRESH_TOKEN`
+
+Once the three values have been entered by the owner, follow the existing human starter / OAuth completion guide and perform the single explicitly approved `execute=true` dispatch. Do not poll secret values or attempt to synthesize credentials. The production workflow remains blocked until that human step is completed.
