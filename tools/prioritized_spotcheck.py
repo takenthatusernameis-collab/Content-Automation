@@ -65,6 +65,17 @@ def main() -> int:
     print("Hard gates remain in individual scanners / apply_*.py. Soft flags only.")
     print("=" * 70)
     print()
+    print("SYSTEM NEXT ACTION (critical path; human only; do not invent credentials):")
+    print("  Primary blocker remains STALL_OAUTH_IDLE: set three YouTube OAuth secrets")
+    print("  (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN) then")
+    print("  dispatch youtube-production.yml with execute=true once (privacy stays private).")
+    print("  Start: python3 tools/human_next_action.py")
+    print("  Or:    python3 tools/oauth_complete_guide.py")
+    print("  Estimated one-time human minutes: 10–20. This unblocks the first private video.")
+    print("  Packet-level prioritized reviews below are secondary while the stall persists.")
+    print()
+    print("=" * 70)
+    print()
 
     prioritized = estimate_remaining(packet)
     to_run = [(key, mins, label, tool) for key, mins, label, tool in prioritized if mins > args.threshold][: args.max]
