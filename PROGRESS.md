@@ -1,5 +1,7 @@
 # PROGRESS
 
+Older progress notes live in `docs/progress_archive.md`. Do not paste the archive back.
+
 Updated: 2026-12-02T02:30:00Z (Run 1378)
 
 ## Latest measurable delta
