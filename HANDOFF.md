@@ -1,3 +1,12 @@
+2026-12-03T01:45:00Z (Run 1382)
+
+Latest verified handoff state, aligned with STATE.md / RUNS.md / PROGRESS.md:
+- Videos published: 0. No YouTube provider write or dispatch was performed.
+- Primary blocker remains STALL_OAUTH_IDLE: the three YouTube OAuth secrets and one human-approved execute=true dispatch are still required. Do not poll secrets, invent media, or auto-create credentials.
+- Q1 source/media state and master checksum remain as recorded below. Do not rematerialize or regenerate verified media.
+- Current best next step is the documented human OAuth completion path. After a successful publish, use the post-publish readiness and learning sequence already documented below.
+- Saturation guard now flags status-tool banner polishes. Status-report, review-dashboard, prioritized-spotcheck, one-pager, and priority-review banners surface the same human-only next action. Stall duration tool now estimates calendar days and suspicion level. These changes do not alter the production pipeline or authorize provider writes.
+
 2026-12-03T01:30:00Z (Run 1381)
 
 Latest verified handoff state, aligned with STATE.md / RUNS.md / PROGRESS.md:
@@ -6,27 +15,6 @@ Latest verified handoff state, aligned with STATE.md / RUNS.md / PROGRESS.md:
 - Q1 source/media state and master checksum remain as recorded below. Do not rematerialize or regenerate verified media.
 - Current best next step is the documented human OAuth completion path. After a successful publish, use the post-publish readiness and learning sequence already documented below.
 - Saturation guard now flags status-tool banner polishes. Status-report, review-dashboard, prioritized-spotcheck, one-pager, and priority-review banners surface the same human-only next action. These changes do not alter the production pipeline or authorize provider writes.
-
-2026-12-02T02:30:00Z (Run 1378)
-
-Latest verified handoff state, aligned with STATE.md / RUNS.md / PROGRESS.md:
-- Videos published: 0. No YouTube provider write or dispatch was performed.
-- Primary blocker remains STALL_OAUTH_IDLE: the three YouTube OAuth secrets and one human-approved execute=true dispatch are still required. Do not poll secrets, invent media, or auto-create credentials.
-- Q1 source/media state and master checksum remain as recorded below. Do not rematerialize or regenerate verified media.
-- Current best next step is the documented human OAuth completion path. After a successful publish, use the post-publish readiness and learning sequence already documented below.
-- New status-report, review-dashboard and prioritized-spotcheck banners surface the same human-only next action. These changes do not alter the production pipeline or authorize provider writes.
-
-2026-11-27T21:20:00Z (Run 1356)
-
-Added tools/metadata_spotcheck_assistant.py. Verified by re-fetch (full content present, size 5394). Structured metadata review list with soft flags reduces recurring human spot-check minutes. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS). Pre-upload path reliable. Only advancing action is human OAuth (three secrets + execute=true). Prefer reusable labor reductions or reliability improvements over inspection. Always verify actual file contents after claimed edits.
-
-2026-11-27T17:28:00Z (Run 1354)
-
-Added tools/thumbnail_spotcheck_assistant.py. Verified by re-fetch (full content present, size 4347). Structured thumbnail review list with soft flags reduces recurring human spot-check minutes. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS). Pre-upload path reliable. Only advancing action is human OAuth (three secrets + execute=true). Prefer reusable labor reductions or reliability improvements over inspection. Always verify actual file contents after claimed edits.
-
-2026-11-27T00:20:00Z (Run 1353)
-
-Added tools/caption_spotcheck_assistant.py. Verified by re-fetch (full content present, size 4060). Structured captions review list with soft flags reduces recurring human spot-check minutes. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS). Pre-upload path reliable. Only advancing action is human OAuth (three secrets + execute=true). Prefer reusable labor reductions or reliability improvements over inspection. Always verify actual file contents after claimed edits.
 
 Operator and agent entry point. Primary status: `python3 tools/status_report.py` or `python3 tools/next_suggestion.py` or `python3 tools/contracts_suite.py` or `python3 tools/queued_field_check.py` or `python3 tools/long_stall_report.py` or `python3 tools/stall_pattern_detector.py` or `python3 tools/post_publish_path_ready.py` or `python3 tools/tracking_integrity_check.py` or `python3 tools/run_number_consistency_check.py` or `python3 tools/status_one_pager.py` or `python3 tools/human_guidance_integrity_check.py` or `python3 tools/post_publish_integrity_check.py` or `python3 tools/production_path_integrity_check.py` or `python3 tools/caption_spotcheck_assistant.py PATH` or `python3 tools/thumbnail_spotcheck_assistant.py PATH` or `python3 tools/script_spotcheck_assistant.py PATH` or `python3 tools/metadata_spotcheck_assistant.py PATH`.
 
