@@ -2,7 +2,9 @@
 
 **Videos published: 0. Pre-upload path complete. Media ready after materialize.**
 
-**STALL_OAUTH_IDLE: 1000+ runs. HIGH suspicion. This is the only blocker. Agent pure-confirmation runs have diminishing returns; the suite is green and the path is locked.**
+**STALL_OAUTH_IDLE: 1300+ runs, ~50+ days, HIGH / INCREASINGLY_SUSPICIOUS. This is the only blocker. Agent pure-confirmation runs have diminishing returns; the suite is green and the path is locked.**
+
+For exact calendar-day estimate and suspicion_level: `python3 tools/stall_duration.py`
 
 ## Exact next action (10-20 minutes)
 
