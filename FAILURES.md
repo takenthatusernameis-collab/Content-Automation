@@ -6,6 +6,9 @@ Integrity-check contract: `tools/tracking_integrity_check.py` requires this file
 
 No new failures. Long STALL_OAUTH_IDLE remains the sole blocker (HIGH / INCREASINGLY_SUSPICIOUS). Do not retry known failed approaches (polling secrets, inventing media, scaffolding Q2, pure confirmation runs, status-tool banner polish).
 
+## 2026-12-03T03:22:00Z (Run 1383)
+- Updated primary human guidance with current stall figures and pointer to stall_duration.py. No intermediate stub. Verified by content push.
+
 ## 2026-12-03T01:30:00Z (Run 1381)
 - Enhanced saturation_guard.py to flag status-tool banner polishes. No intermediate stub. Verified by content push.
 
