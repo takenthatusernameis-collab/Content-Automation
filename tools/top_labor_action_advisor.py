@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Advise on highest-impact actions for top recurring labor stages.
 
-Focuses on Script draft + originality and Script final / expand (top recurring after OAuth).
-If a packet is given, runs lightweight checks (via existing helpers or direct parse)
-and surfaces concrete soft flags that a human or agent can address to reduce review minutes.
+Dynamically parses docs/labor_reduction_map.md (excludes one-time OAuth) for current top stages.
+If a packet is given, runs lightweight checks on script.md or draft.md and surfaces concrete soft flags
+so agents and humans can target compounding reductions in the highest-minute stages without credentials.
 Soft informational only. Does not invent content, rewrite files, or call YouTube.
 """
 
@@ -23,23 +23,65 @@ except ImportError:
     print("phrase_utils not available; falling back to basic parse", file=sys.stderr)
     extract_sections = None  # type: ignore
 
+MAP = ROOT / "docs" / "labor_reduction_map.md"
+ROW_RE = re.compile(
+    r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|",
+    re.M,
+)
+
 TARGET_TOTAL = (900, 1500)
 HOOK_BAND = (20, 35)
 SHORT_SECTION = 30
 LONG_SECTION = 250
 
 
+def parse_minutes(text: str) -> float:
+    """Return midpoint of a range like '6–18' or '0–5' or single number."""
+    text = text.strip()
+    if not text or text.startswith("**"):
+        return 0.0
+    nums = re.findall(r"(\d+(?:\.\d+)?)", text.replace("–", "-"))
+    if not nums:
+        return 0.0
+    if len(nums) == 1:
+        return float(nums[0])
+    return (float(nums[0]) + float(nums[-1])) / 2
+
+
+def get_top_recurring_stages(n: int = 3) -> list[tuple[float, str, str]]:
+    """Parse labor map, exclude OAuth, return top n by midpoint."""
+    if not MAP.is_file():
+        return []
+    text = MAP.read_text(encoding="utf-8")
+    stages = []
+    for m in ROW_RE.finditer(text):
+        stage, mins, state, notes = m.groups()
+        stage = stage.strip()
+        if stage.lower() in ("stage", "---") or not stage or stage.startswith("**"):
+            continue
+        if "oauth" in stage.lower():
+            continue
+        mid = parse_minutes(mins)
+        if mid > 0:
+            stages.append((mid, stage, mins.strip()))
+    stages.sort(reverse=True)
+    return stages[:n]
+
+
 def analyze_script(packet: Path) -> list[str]:
     """Return soft-flag suggestions for script stages."""
     suggestions: list[str] = []
-    script = packet / "script.md"
-    if not script.is_file():
-        suggestions.append("No script.md found. Run apply_script.py (dry-run) then write, or use draft starters.")
+    # Prefer draft.md (pre-apply) then script.md
+    source = packet / "draft.md"
+    if not source.is_file():
+        source = packet / "script.md"
+    if not source.is_file():
+        suggestions.append("No draft.md or script.md found. Use draft_starter.py then expand, or apply_script.py.")
         return suggestions
 
-    text = script.read_text(encoding="utf-8", errors="replace")
+    text = source.read_text(encoding="utf-8", errors="replace")
     if extract_sections is None:
-        suggestions.append("Could not parse sections; check script.md manually or ensure phrase_utils is importable.")
+        suggestions.append("Could not parse sections; check format or ensure phrase_utils is importable.")
         return suggestions
 
     sections = extract_sections(text)
@@ -66,17 +108,15 @@ def analyze_script(packet: Path) -> list[str]:
             long_count += 1
 
     if not (TARGET_TOTAL[0] <= total <= TARGET_TOTAL[1]):
-        suggestions.append(f"Total spoken words {total} outside target {TARGET_TOTAL[0]}-{TARGET_TOTAL[1]}. Adjust section lengths or use script_expander.")
+        suggestions.append(f"Total spoken words {total} outside target {TARGET_TOTAL[0]}-{TARGET_TOTAL[1]}. Adjust section lengths or use script_expander / draft_expansion_coach.py.")
     if short_count > 2:
-        suggestions.append(f"{short_count} sections are very short (<{SHORT_SECTION} words). Expand key ideas for better pacing.")
+        suggestions.append(f"{short_count} sections are very short (<{SHORT_SECTION} words). Expand key ideas for better pacing (see draft_expansion_coach.py).")
     if long_count > 1:
         suggestions.append(f"{long_count} sections are long (>{LONG_SECTION} words). Split or tighten for readability/cadence.")
-    if not hook_ok and any(s.get("title", "").lower().startswith("hook") for s in sections):
-        pass  # already flagged
-    elif not any(s.get("title", "").lower().startswith("hook") for s in sections):
+    if not any(s.get("title", "").lower().startswith("hook") for s in sections):
         suggestions.append("No clear Hook section detected. Add or label one for stronger open.")
 
-    # Simple repetition hint (lightweight; full scan is cadence_repetition_scan.py)
+    # Simple repetition hint
     words = spoken_words(text).lower().split()
     if len(words) > 50:
         from collections import Counter
@@ -87,26 +127,37 @@ def analyze_script(packet: Path) -> list[str]:
             suggestions.append(f"Possible repeated bigrams (e.g. '{repeats[0]}'). Run tools/cadence_repetition_scan.py for full signals.")
 
     if not suggestions:
-        suggestions.append("Script looks within soft bands. Run quality_spotcheck_assistant.py and script_expand_spotcheck_assistant.py for deeper review.")
+        suggestions.append(f"Script in {source.name} looks within soft bands. Run quality_spotcheck_assistant.py and script_expand_spotcheck_assistant.py for deeper review.")
     return suggestions
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Advise on top recurring labor stages (script-focused). Soft only."
+        description="Advise on top recurring labor stages with packet-specific soft flags. Soft only."
     )
     parser.add_argument("packet", nargs="?", type=Path, help="Optional packet folder to analyze")
     args = parser.parse_args()
 
-    print("TOP LABOR ACTION ADVISOR (script stages; soft flags only; no invent, no write)")
+    print("TOP LABOR ACTION ADVISOR (dynamic top stages + soft flags; no invent, no write)")
     print("Primary remaining gate is still the human OAuth step (one-time, ~10-20 min).")
-    print("Prefer reductions in Script draft / final that compound across many videos.")
+    print("Prefer reductions in the highest recurring stages that compound across many videos.")
     print()
-    print("Top recurring stages (from labor map, OAuth excluded):")
-    print("  1. Narration (future human 15-40 min) -> vo_spotcheck_assistant.py (Q1 uses generated)")
-    print("  2. Script draft + originality (6-18 min) -> script_spotcheck_assistant.py + quality_scan.py")
-    print("  3. Script final / expand (4-12 min) -> script_expand_spotcheck_assistant.py")
-    print()
+
+    top = get_top_recurring_stages(3)
+    if top:
+        print("Top recurring stages (from labor_reduction_map.md, OAuth excluded):")
+        for i, (mid, stage, mins) in enumerate(top, 1):
+            print(f"  {i}. {stage} ({mins}, midpoint ~{mid:.1f})")
+            if "script" in stage.lower():
+                print("     -> Use draft_starter.py / draft_pre_apply_coach.py / script_*_spotcheck_assistant.py")
+            elif "narration" in stage.lower():
+                print("     -> vo_spotcheck_assistant.py (Q1 uses generated take)")
+            else:
+                print("     -> See corresponding *_spotcheck_assistant.py")
+        print()
+    else:
+        print("Could not parse labor map; falling back to known high stages.")
+        print()
 
     if args.packet:
         packet = args.packet.resolve()
@@ -119,14 +170,15 @@ def main() -> int:
         for i, s in enumerate(flags, 1):
             print(f"{i}. {s}")
         print()
-        print("Suggested next commands (soft review):")
+        print("Suggested next commands (soft review; prefer the ones matching top stages):")
+        print(f"  python3 tools/draft_pre_apply_coach.py {packet}")
         print(f"  python3 tools/script_spotcheck_assistant.py {packet}")
         print(f"  python3 tools/script_expand_spotcheck_assistant.py {packet}")
         print(f"  python3 tools/cadence_repetition_scan.py {packet}")
         print(f"  python3 tools/quality_spotcheck_assistant.py {packet}")
     else:
         print("No packet given. Provide one to get packet-specific soft flags.")
-        print("Example: python3 tools/top_labor_action_advisor.py videos/001-example")
+        print("Example: python3 tools/top_labor_action_advisor.py videos/sample-001-why-systems-beat-motivation")
 
     print()
     print("These suggestions reduce review minutes; human still verifies. Hard gates remain elsewhere.")
