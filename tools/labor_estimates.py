@@ -6,6 +6,10 @@ prioritized_spotcheck.py, review_dashboard.py, and human_review_priority.py
 stay consistent without duplication. Updates to midpoints or presence bonuses
 happen in one place.
 
+Now dynamically refreshes low/high midpoints from docs/labor_reduction_map.md
+(excludes one-time OAuth) so estimates stay in sync if the map is updated.
+Falls back to hardcoded values if the map cannot be parsed.
+
 Does not invent content or call YouTube. Soft estimates only.
 Presence bonuses now also consider actual media files (Selected VO wav/flac,
 cards pngs, captions.srt) for higher reduction when they exist on disk.
@@ -13,11 +17,21 @@ cards pngs, captions.srt) for higher reduction when they exist on disk.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAP = ROOT / "docs" / "labor_reduction_map.md"
+
+ROW_RE = re.compile(
+    r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|",
+    re.M,
+)
 
 # Approximate remaining human minutes from docs/labor_reduction_map.md
 # (midpoint of ranges, post-assistants). Presence bonuses reduce the estimate
 # when key packet files exist (simple signal, not a full scan).
+# low/high will be refreshed from the map when possible.
 STAGE_ESTIMATES = {
     "research_idea": (2, 8, "Research / idea lock", "research_spotcheck_assistant.py"),
     "script_draft": (6, 18, "Script draft + originality", "script_spotcheck_assistant.py"),
@@ -34,6 +48,71 @@ STAGE_ESTIMATES = {
     "experiment": (3, 7, "Experiment decide", "experiment_spotcheck_assistant.py"),
     "completeness": (0.5, 1, "Packet readiness / completeness", "packet_completeness_assistant.py"),
 }
+
+# Map normalized stage label from the labor map to our key
+STAGE_NAME_TO_KEY = {
+    "research / idea lock": "research_idea",
+    "script draft + originality": "script_draft",
+    "script final / expand": "script_expand",
+    "metadata (title/desc/tags/chapters/comment)": "metadata",
+    "narration (selected vo)": "narration",
+    "cards / visuals": "cards",
+    "captions spot-check": "captions",
+    "thumbnail review": "thumbnail",
+    "timeline / assembly planning": "timeline",
+    "assembly / encode": "assembly",
+    "media qa": "media_qa",
+    "studio pin / end-screen": "studio",
+    "experiment decide": "experiment",
+    "packet readiness / completeness": "completeness",
+}
+
+
+def parse_minutes(text: str) -> tuple[float, float]:
+    """Return (low, high) from a range like '6–18' or '0–5' or single number.
+    For complex strings like '0 (Q1 generated) / 15–40 (future human)' takes the outer numbers.
+    """
+    text = text.strip()
+    if not text or text.startswith("**"):
+        return 0.0, 0.0
+    nums = re.findall(r"(\d+(?:\.\d+)?)", text.replace("–", "-"))
+    if not nums:
+        return 0.0, 0.0
+    if len(nums) == 1:
+        v = float(nums[0])
+        return v, v
+    return float(nums[0]), float(nums[-1])
+
+
+def refresh_estimates_from_map() -> None:
+    """Update STAGE_ESTIMATES low/high from the labor map if parseable.
+    Keeps labels and tools; only refreshes the numeric range.
+    """
+    if not MAP.is_file():
+        return
+    text = MAP.read_text(encoding="utf-8")
+    for m in ROW_RE.finditer(text):
+        stage, mins, state, notes = m.groups()
+        stage_norm = stage.strip().lower()
+        if "oauth" in stage_norm or stage_norm in ("stage", "---") or not stage_norm:
+            continue
+        key = STAGE_NAME_TO_KEY.get(stage_norm)
+        if not key or key not in STAGE_ESTIMATES:
+            # Try partial match for robustness
+            for name, k in STAGE_NAME_TO_KEY.items():
+                if name in stage_norm or stage_norm in name:
+                    key = k
+                    break
+            if not key or key not in STAGE_ESTIMATES:
+                continue
+        low, high = parse_minutes(mins)
+        if high > 0 or low > 0:
+            old_low, old_high, label, tool = STAGE_ESTIMATES[key]
+            STAGE_ESTIMATES[key] = (low, high, label, tool)
+
+
+# Refresh once on import so all consumers see current map values
+refresh_estimates_from_map()
 
 
 def has_file(packet: Path, name: str) -> bool:
@@ -67,6 +146,7 @@ def estimate_remaining(packet: Path) -> list[tuple[str, float, str, str]]:
     Presence bonuses are applied only for stages that have a simple file-presence signal.
     Higher bonuses when actual media (VO take, card PNGs, captions.srt) is present.
     Remaining minutes are soft estimates only; hard gates live elsewhere.
+    Uses dynamically refreshed midpoints from the labor map when available.
     """
     results = []
     for key, (low, high, label, tool) in STAGE_ESTIMATES.items():
