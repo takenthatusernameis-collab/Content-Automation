@@ -8,6 +8,7 @@ Soft informational only. Does not invent content, rewrite files, or call YouTube
 Hard gates remain elsewhere. Reduces recurring human minutes on Script draft +
 originality and Script final / expand by replacing several separate scans with
 one focused command that compounds across videos.
+Now also prints copy-paste recommended next commands based on raised flags.
 """
 
 from __future__ import annotations
@@ -81,6 +82,25 @@ CTA_BAND = (40, 80)
 TOTAL_BAND = (900, 1500)
 SHORT_SECTION = 30
 LONG_SECTION = 250
+
+
+def recommended_next(all_flags: list[str], packet: Path) -> list[str]:
+    """Map raised soft flags to the smallest useful next commands."""
+    p = str(packet)
+    recs = []
+    flags_set = set(all_flags)
+    if any("out_of_band" in f or "beats_out" in f or "missing_" in f or "section_band" in f for f in flags_set):
+        recs.append(f"structure/bands: revise sections to match format.md bands then re-run python3 tools/script_focus_spotcheck.py {p}")
+        recs.append(f"or use python3 tools/draft_expansion_coach.py {p} / draft_word_progress.py {p}")
+    if "missing_spoken_words_comment" in flags_set or any("mismatch" in f for f in flags_set):
+        recs.append(f"comment: add or correct <!-- spoken_words: NNN ... --> at top of source then re-run python3 tools/script_focus_spotcheck.py {p}")
+    if any("anti_slop" in f for f in flags_set):
+        recs.append(f"quality: remove anti-slop phrases (see hits) then re-run python3 tools/script_focus_spotcheck.py {p} or quality_spotcheck_assistant.py {p}")
+    if "cadence_or_repetition_hint" in flags_set:
+        recs.append(f"cadence: vary sentence length / cut repeated bigrams then re-run python3 tools/script_focus_spotcheck.py {p} or cadence_repetition_scan.py {p}")
+    if not recs:
+        recs.append(f"aligned: proceed to python3 tools/draft_pre_apply_coach.py {p} for full pre-apply signals, then apply_script.py --write if clear")
+    return recs
 
 
 def main() -> int:
@@ -231,8 +251,12 @@ def main() -> int:
     else:
         print("No soft flags raised (structure, bands, and basic quality look aligned).")
     print()
+    print("## RECOMMENDED NEXT (flag-specific; copy-paste ready; no invent)")
+    for rec in recommended_next(all_flags, packet):
+        print(f"- {rec}")
+    print()
     print("These flags are soft hints only. Align with docs/format.md and expand rules.")
-    print("Spot-check time for the two highest-labor script stages is reduced by this single focused report.")
+    print("Spot-check time for the two highest-labor script stages is reduced by this single focused report + actionable next steps.")
     print("Prefer human OAuth step for publish. Hard gates remain in apply_script / quality scanners.")
     return 0
 
