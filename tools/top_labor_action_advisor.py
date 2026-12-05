@@ -4,6 +4,7 @@
 Dynamically parses docs/labor_reduction_map.md (excludes one-time OAuth) for current top stages.
 If a packet is given, runs lightweight checks on script.md or draft.md and surfaces concrete soft flags
 so agents and humans can target compounding reductions in the highest-minute stages without credentials.
+Now also prints copy-paste recommended next commands based on raised flag keys.
 Soft informational only. Does not invent content, rewrite files, or call YouTube.
 """
 
@@ -68,26 +69,30 @@ def get_top_recurring_stages(n: int = 3) -> list[tuple[float, str, str]]:
     return stages[:n]
 
 
-def analyze_script(packet: Path) -> list[str]:
-    """Return soft-flag suggestions for script stages."""
+def analyze_script(packet: Path) -> tuple[list[str], list[str]]:
+    """Return (soft-flag suggestions, raw flag keys) for script stages."""
     suggestions: list[str] = []
+    flag_keys: list[str] = []
     # Prefer draft.md (pre-apply) then script.md
     source = packet / "draft.md"
     if not source.is_file():
         source = packet / "script.md"
     if not source.is_file():
         suggestions.append("No draft.md or script.md found. Use draft_starter.py then expand, or apply_script.py.")
-        return suggestions
+        flag_keys.append("no_script")
+        return suggestions, flag_keys
 
     text = source.read_text(encoding="utf-8", errors="replace")
     if extract_sections is None:
         suggestions.append("Could not parse sections; check format or ensure phrase_utils is importable.")
-        return suggestions
+        flag_keys.append("parse_error")
+        return suggestions, flag_keys
 
     sections = extract_sections(text)
     if not sections:
         suggestions.append("SCRIPT_UNPARSEABLE: no ## sections. Check format against production rules.")
-        return suggestions
+        flag_keys.append("unparseable")
+        return suggestions, flag_keys
 
     total = 0
     hook_ok = False
@@ -102,6 +107,7 @@ def analyze_script(packet: Path) -> list[str]:
                 hook_ok = True
             else:
                 suggestions.append(f"Hook section '{sec['title']}' is {wc} words (target {HOOK_BAND[0]}-{HOOK_BAND[1]}). Tighten or expand for better retention.")
+                flag_keys.append("hook_out_of_band")
         if wc < SHORT_SECTION and not title.startswith("hook"):
             short_count += 1
         if wc > LONG_SECTION:
@@ -109,12 +115,16 @@ def analyze_script(packet: Path) -> list[str]:
 
     if not (TARGET_TOTAL[0] <= total <= TARGET_TOTAL[1]):
         suggestions.append(f"Total spoken words {total} outside target {TARGET_TOTAL[0]}-{TARGET_TOTAL[1]}. Adjust section lengths or use script_expander / draft_expansion_coach.py.")
+        flag_keys.append("total_out_of_band")
     if short_count > 2:
         suggestions.append(f"{short_count} sections are very short (<{SHORT_SECTION} words). Expand key ideas for better pacing (see draft_expansion_coach.py).")
+        flag_keys.append("many_short_sections")
     if long_count > 1:
         suggestions.append(f"{long_count} sections are long (>{LONG_SECTION} words). Split or tighten for readability/cadence.")
+        flag_keys.append("many_long_sections")
     if not any(s.get("title", "").lower().startswith("hook") for s in sections):
         suggestions.append("No clear Hook section detected. Add or label one for stronger open.")
+        flag_keys.append("missing_hook")
 
     # Simple repetition hint
     words = spoken_words(text).lower().split()
@@ -125,10 +135,34 @@ def analyze_script(packet: Path) -> list[str]:
         repeats = [p for p, c in counts.items() if c >= 4 and len(p) > 5]
         if repeats:
             suggestions.append(f"Possible repeated bigrams (e.g. '{repeats[0]}'). Run tools/cadence_repetition_scan.py for full signals.")
+            flag_keys.append("repetition_hint")
 
     if not suggestions:
         suggestions.append(f"Script in {source.name} looks within soft bands. Run quality_spotcheck_assistant.py and script_expand_spotcheck_assistant.py for deeper review.")
-    return suggestions
+        flag_keys.append("aligned")
+    return suggestions, flag_keys
+
+
+def recommended_next(flag_keys: list[str], packet: Path) -> list[str]:
+    """Map raised soft flag keys to the smallest useful next commands."""
+    p = str(packet)
+    recs = []
+    keys = set(flag_keys)
+    if "no_script" in keys:
+        recs.append(f"start: python3 tools/draft_starter.py {p} then expand into draft.md")
+    if "unparseable" in keys or "parse_error" in keys:
+        recs.append(f"format: fix ## section headings to match format.md then re-run this tool or python3 tools/script_focus_spotcheck.py {p}")
+    if any(k in keys for k in ("hook_out_of_band", "total_out_of_band", "many_short_sections", "many_long_sections", "missing_hook")):
+        recs.append(f"structure/bands: revise sections to match format.md bands then re-run python3 tools/script_focus_spotcheck.py {p} or this advisor")
+        recs.append(f"or use python3 tools/draft_expansion_coach.py {p} / draft_word_progress.py {p}")
+    if "repetition_hint" in keys:
+        recs.append(f"cadence: vary sentence length / cut repeated bigrams then re-run python3 tools/cadence_repetition_scan.py {p} or script_focus_spotcheck.py {p}")
+    if "aligned" in keys or not recs:
+        recs.append(f"aligned: proceed to python3 tools/draft_pre_apply_coach.py {p} for full pre-apply signals, then apply_script.py --write if clear")
+    # Always suggest the focused checker as a follow-up
+    if "script_focus" not in str(recs):
+        recs.append(f"focused review: python3 tools/script_focus_spotcheck.py {p}")
+    return recs
 
 
 def main() -> int:
@@ -166,11 +200,15 @@ def main() -> int:
             return 1
         print(f"Analyzing packet: {packet}")
         print("-" * 60)
-        flags = analyze_script(packet)
+        flags, flag_keys = analyze_script(packet)
         for i, s in enumerate(flags, 1):
             print(f"{i}. {s}")
         print()
-        print("Suggested next commands (soft review; prefer the ones matching top stages):")
+        print("## RECOMMENDED NEXT (flag-specific; copy-paste ready; no invent)")
+        for rec in recommended_next(flag_keys, packet):
+            print(f"- {rec}")
+        print()
+        print("Suggested additional review commands (prefer the ones matching top stages):")
         print(f"  python3 tools/draft_pre_apply_coach.py {packet}")
         print(f"  python3 tools/script_spotcheck_assistant.py {packet}")
         print(f"  python3 tools/script_expand_spotcheck_assistant.py {packet}")
