@@ -17,38 +17,15 @@ import re
 import sys
 from pathlib import Path
 
+from word_bands import TARGETS, classify, midpoint
+
 WORD_RE = re.compile(r"WORDS:\s*(.*?)(?:\nVISUAL:|\n## |\Z)", re.S | re.I)
 SECTION_RE = re.compile(r"^##\s+(.+?)$", re.M)
-
-TARGETS = {
-    "hook": (20, 35),
-    "payoff": (40, 70),
-    "beat": (140, 220),
-    "cta": (40, 80),
-    "total": (900, 1500),
-}
 
 
 def count_words(text: str) -> int:
     cleaned = re.sub(r"[^\w\s'-]", " ", text or "")
     return len([w for w in cleaned.split() if w.strip()])
-
-
-def classify(heading: str) -> str:
-    h = heading.lower().strip()
-    if h.startswith("hook"):
-        return "hook"
-    if "payoff" in h:
-        return "payoff"
-    if "cta" in h or "call to action" in h:
-        return "cta"
-    if "beat" in h:
-        return "beat"
-    return "other"
-
-
-def midpoint(band: tuple[int, int]) -> int:
-    return (band[0] + band[1]) // 2
 
 
 def main() -> int:
