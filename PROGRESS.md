@@ -2,9 +2,10 @@
 
 Older progress notes live in `docs/progress_archive.md`. Do not paste the archive back.
 
-Updated: 2026-12-06T05:15:00Z (Run 1397)
+Updated: 2026-12-06T07:20:00Z (Run 1398)
 
 ## Latest measurable delta
+- Enhanced tools/script_labor_action_plan.py with mechanism-grounded expansion element suggestions for SHORT beats (extracted from idea.md). Combines precise midpoint deltas, structure, anti-slop, cadence, and concrete non-invented guidance in one command. Further reduces tool-switching and free-form decision time on the two highest-labor script stages. Soft only. No invented content.
 - Created tools/script_labor_action_plan.py as a single soft prioritized action plan combining midpoint deltas, structure, anti-slop, and cadence for the highest-labor script stages. Reduces tool-switching and decision time. Soft only. No invented content.
 - Adopted tools/word_bands.py as single source of truth in draft_expansion_coach.py, draft_word_progress.py, draft_short_beat_coach.py, and script_focus_spotcheck.py (in addition to draft_expansion_planner.py). Eliminates remaining local band drift. Improves consistency and reliability of expansion targets and classification across all primary script coaches and spotchecks, reducing human confusion and decision time on script stages. Soft only. No invented content.
 - Videos published: 0. STALL_OAUTH_IDLE continues (~51 days). No provider write. Pre-upload path unchanged.
@@ -13,7 +14,7 @@ Updated: 2026-12-06T05:15:00Z (Run 1397)
 ## Compounding notes
 - Pre-upload path (idea -> master after materialize) is reliable. Primary blocker remains human OAuth setup.
 - Prefer tools that reduce minutes in the labor map or improve reliability over pure inspection or status restatement or banner polish.
-- Recurring failure pattern: claiming code/docs updates without verifying actual file contents (placeholders or stubs). Always check wc/head/grep after writes. This run verified by reviewing post-commit file contents. Spotcheck suite (18), individual assistants including script_focus (now with recommended next and shared bands) and format_structure, draft_expansion_planner, shared word_bands (fully adopted), human review priority estimator, review dashboard, prioritized spotcheck, status report, status one-pager, priority review summary, shared labor_estimates (dynamic), enhanced saturation_guard, stall_duration with calendar estimate, updated human guidance, unblocked_priority, highest_labor_stage, recurring_labor_summary, and top_labor_action_advisor (dynamic) available.
+- Recurring failure pattern: claiming code/docs updates without verifying actual file contents (placeholders or stubs). Always check wc/head/grep after writes. This run verified by reviewing post-commit file contents. Spotcheck suite (18), individual assistants including script_focus (now with recommended next and shared bands) and format_structure, draft_expansion_planner, shared word_bands (fully adopted), human review priority estimator, review dashboard, prioritized spotcheck, status report, status one-pager, priority review summary, shared labor_estimates (dynamic), enhanced saturation_guard, stall_duration with calendar estimate, updated human guidance, unblocked_priority, highest_labor_stage, recurring_labor_summary, and top_labor_action_advisor (dynamic) available. script_labor_action_plan.py now includes grounded checklists.
 - After first private video id: follow post_publish path (docs/q1_post_publish_prep.md, after_upload_steps.py).
 - Tracking integrity, run-number consistency, human guidance integrity, post-publish integrity, and production path integrity are enforced on every selftest run.
 
