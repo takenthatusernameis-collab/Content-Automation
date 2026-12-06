@@ -18,34 +18,15 @@ import sys
 from pathlib import Path
 
 from idea_utils import extract
+from word_bands import TARGETS, classify
 
 WORD_RE = re.compile(r"WORDS:\s*(.*?)(?:\nVISUAL:|\n## |\Z)", re.S | re.I)
 SECTION_RE = re.compile(r"^##\s+(.+?)$", re.M)
-
-TARGETS = {
-    "hook": (20, 45),
-    "payoff": (40, 90),
-    "beat": (140, 220),
-    "cta": (40, 90),
-}
 
 
 def count_words(text: str) -> int:
     cleaned = re.sub(r"[^\w\s'-]", " ", text)
     return len([w for w in cleaned.split() if w.strip()])
-
-
-def classify(heading: str) -> str:
-    h = heading.lower()
-    if "hook" in h:
-        return "hook"
-    if "payoff" in h:
-        return "payoff"
-    if "cta" in h or "end" in h:
-        return "cta"
-    if "beat" in h:
-        return "beat"
-    return "other"
 
 
 def extract_mech(idea_text: str) -> tuple[str, str]:
