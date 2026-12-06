@@ -2,9 +2,10 @@
 
 Older progress notes live in `docs/progress_archive.md`. Do not paste the archive back.
 
-Updated: 2026-12-06T07:20:00Z (Run 1398)
+Updated: 2026-12-07T00:00:00Z (Run 1399)
 
 ## Latest measurable delta
+- Enhanced tools/script_labor_action_plan.py with soft estimated expansion effort (~20 wpm guided heuristic on short deltas) and explicit mechanism display. Further reduces prioritization and decision time on the two highest-labor script stages. Soft only. No invented content.
 - Enhanced tools/script_labor_action_plan.py with mechanism-grounded expansion element suggestions for SHORT beats (extracted from idea.md). Combines precise midpoint deltas, structure, anti-slop, cadence, and concrete non-invented guidance in one command. Further reduces tool-switching and free-form decision time on the two highest-labor script stages. Soft only. No invented content.
 - Created tools/script_labor_action_plan.py as a single soft prioritized action plan combining midpoint deltas, structure, anti-slop, and cadence for the highest-labor script stages. Reduces tool-switching and decision time. Soft only. No invented content.
 - Adopted tools/word_bands.py as single source of truth in draft_expansion_coach.py, draft_word_progress.py, draft_short_beat_coach.py, and script_focus_spotcheck.py (in addition to draft_expansion_planner.py). Eliminates remaining local band drift. Improves consistency and reliability of expansion targets and classification across all primary script coaches and spotchecks, reducing human confusion and decision time on script stages. Soft only. No invented content.

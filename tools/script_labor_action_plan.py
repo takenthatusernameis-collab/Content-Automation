@@ -171,6 +171,14 @@ def main() -> int:
     print(f"{'TOTAL':<42} {total:>6} {total_mid:>5} {total_delta:>+6} {total_status:<6}")
     print()
 
+    # Rough expansion effort estimate (soft; 20 words/min with checklists)
+    short_words = sum(max(0, p[4]) for p in plans if p[5] == "SHORT")
+    total_short = max(0, total_delta)
+    est_min = round((short_words + total_short) / 20.0)
+    print(f"Estimated expansion effort (soft heuristic, ~20 wpm guided): ~{est_min} minutes for short sections + total.")
+    print("(Reduces free-form time; actual varies. Prefer concrete checklist elements.)")
+    print()
+
     # Structure
     has_hook = "hook" in kinds
     has_payoff = "payoff" in kinds
@@ -221,6 +229,8 @@ def main() -> int:
         except Exception:
             pass
 
+    print(f"Mechanism used for checklists: {mech[:80]}{'...' if len(mech)>80 else ''}")
+    print()
     print("## PRIORITIZED ACTIONS (largest deltas first; soft only)")
     shorts = [p for p in plans if p[5] == "SHORT"]
     if shorts or total_status != "OK":
