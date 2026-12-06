@@ -63,23 +63,8 @@ except ImportError:
     def compile_word_boundary_patterns(phrases):
         return tuple(re.compile(r"\b" + re.escape(p) + r"\b", re.I) for p in phrases)
 
+from word_bands import TARGETS, classify
 
-def classify(title: str) -> str:
-    t = title.lower().strip()
-    if t.startswith("hook"):
-        return "hook"
-    if "payoff" in t or t.startswith("close") or "ending" in t or "outcome" in t:
-        return "payoff"
-    if "cta" in t or "call to action" in t or t.startswith("action") or "assignment" in t:
-        return "cta"
-    return "beat"
-
-
-HOOK_BAND = (20, 35)
-PAYOFF_BAND = (40, 70)
-BODY_BAND = (140, 220)
-CTA_BAND = (40, 80)
-TOTAL_BAND = (900, 1500)
 SHORT_SECTION = 30
 LONG_SECTION = 250
 
@@ -148,7 +133,7 @@ def main() -> int:
         kinds.append(kind)
         wc = count_spoken_words(sec.get("spoken", ""))
         total_words += wc
-        band = {"hook": HOOK_BAND, "payoff": PAYOFF_BAND, "cta": CTA_BAND}.get(kind, BODY_BAND)
+        band = TARGETS.get(kind, TARGETS["beat"])
         lo, hi = band
         flags = []
         if not sec.get("spoken", "").strip():
@@ -182,8 +167,9 @@ def main() -> int:
 
     print(f"Structure: Hook={'yes' if has_hook else 'NO'}  Payoff={'yes' if has_payoff else 'NO'}  "
           f"CTA={'yes' if has_cta else 'NO'}  Beats={beat_count} (target 4-7)")
-    in_total = TOTAL_BAND[0] <= total_words <= TOTAL_BAND[1]
-    print(f"Total spoken words: {total_words}  {'in band' if in_total else f'OUT OF BAND (target {TOTAL_BAND[0]}-{TOTAL_BAND[1]})'}")
+    total_band = TARGETS["total"]
+    in_total = total_band[0] <= total_words <= total_band[1]
+    print(f"Total spoken words: {total_words}  {'in band' if in_total else f'OUT OF BAND (target {total_band[0]}-{total_band[1]})'}")
 
     # Spoken words comment
     comment_m = re.search(r"<!--\s*spoken_words:\s*(\d+)", text, re.I)
