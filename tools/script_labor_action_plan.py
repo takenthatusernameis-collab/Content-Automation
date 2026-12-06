@@ -65,6 +65,52 @@ except ImportError:
 from word_bands import TARGETS, classify, midpoint
 
 
+try:
+    from idea_utils import extract as extract_idea
+except ImportError:
+    def extract_idea(text: str):
+        return "", "", ""
+
+def checklist_for(heading: str, mech: str) -> list[str]:
+    """Mechanism-grounded expansion elements for a SHORT beat. No invented lines."""
+    base = (mech or "the written default")[:50]
+    h = heading.lower()
+    if "install" in h or "beat 1" in h:
+        return [
+            f"One worked example of writing the {base} at the top of the open list before scrolling.",
+            "A distinction between reopening the whole page vs. finishing the first two minutes.",
+            "The exact file or note location the viewer already has.",
+        ]
+    if "place" in h or "cue" in h or "beat 2" in h:
+        return [
+            f"Where the written {base} lives so the reopen ends (sticky, note app, top of document).",
+            "A short scene of the stall starting when the cue is missing.",
+            "One physical or file action the viewer can finish in under two minutes.",
+        ]
+    if "test" in h or "beat 3" in h:
+        return [
+            f"An operational check the viewer can run the same day using the {base}.",
+            "What success looks like (the stall does not reopen).",
+            "A failure signal if the test is skipped.",
+        ]
+    if "failure" in h or "beat 4" in h:
+        return [
+            f"What repeats when the {base} is absent: the list stays the whole page, the next action stays unnamed.",
+            "A concrete scene of the delay starting again.",
+            "The missing cue that would have ended the reopen.",
+        ]
+    if "keep" in h or "beat 5" in h:
+        return [
+            f"How the constraint of the {base} stays after the first install (not pep).",
+            "One way the cue remains visible on the device or in the file the viewer already uses.",
+            "What changes if the default is removed.",
+        ]
+    return [
+        f"One concrete worked example of the {base} on this packet's stall.",
+        "A distinction or operational test the viewer can run the same day.",
+        "A short failure-mode scene when the mechanism is absent.",
+    ]
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Prioritized soft action plan for highest-labor script stages (deltas + structure + quality; no invent)."
@@ -165,11 +211,25 @@ def main() -> int:
     print()
 
     # Prioritized actions
+    # Load mechanism for grounded checklists (soft only)
+    mech = "the written default"
+    idea_path = packet / "idea.md"
+    if idea_path.is_file():
+        try:
+            mech, _p, _t = extract_idea(idea_path.read_text(encoding="utf-8", errors="replace"))
+            mech = mech or "the written default"
+        except Exception:
+            pass
+
     print("## PRIORITIZED ACTIONS (largest deltas first; soft only)")
     shorts = [p for p in plans if p[5] == "SHORT"]
     if shorts or total_status != "OK":
         for heading, kind, wc, mid, delta, status, band in sorted(shorts, key=lambda x: -abs(x[4]))[:6]:
             print(f"- Expand '{heading.strip()}': add ~{max(0, delta)} words (to midpoint {mid}; band {band[0]}-{band[1]})")
+            if kind == "beat" and status == "SHORT":
+                print("  Suggested elements (no invented lines):")
+                for item in checklist_for(heading, mech):
+                    print(f"    * {item}")
         if total_status != "OK":
             print(f"- Overall total: add ~{max(0, total_delta)} words to reach midpoint {total_mid}")
     else:
