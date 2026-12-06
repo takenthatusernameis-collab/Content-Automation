@@ -18,35 +18,16 @@ import re
 import sys
 from pathlib import Path
 
+from word_bands import TARGETS, classify
+
 WORD_RE = re.compile(r"WORDS:\s*(.*?)(?:\nVISUAL:|\n## |\Z)", re.S | re.I)
 SECTION_RE = re.compile(r"^##\s+(.+?)$", re.M)
-
-TARGETS = {
-    "hook": (20, 45),
-    "payoff": (40, 90),
-    "beat": (140, 220),
-    "cta": (40, 90),
-    "total": (900, 1500),
-}
 
 
 def count_words(text: str) -> int:
     """Simple spoken-word count (split on whitespace; ignores pure punctuation)."""
     cleaned = re.sub(r"[^\w\s'-]", " ", text)
     return len([w for w in cleaned.split() if w.strip()])
-
-
-def classify(heading: str) -> str:
-    h = heading.lower()
-    if "hook" in h:
-        return "hook"
-    if "payoff" in h:
-        return "payoff"
-    if "cta" in h or "end" in h:
-        return "cta"
-    if "beat" in h:
-        return "beat"
-    return "other"
 
 
 def main() -> int:
