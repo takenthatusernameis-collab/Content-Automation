@@ -6,8 +6,8 @@ Prints a prioritized list (highest remaining minutes first) so a human knows whi
 stages still need attention.
 
 Now also prints copy-paste recommended next commands for the top remaining stages
-(using the associated spotcheck tool, plus script_labor_action_plan.py when script
-stages dominate). Soft estimates only. Reduces decision and tool-switching overhead.
+(using the shared recommended_command which special-cases script stages to
+script_labor_action_plan.py). Soft estimates only. Reduces decision and tool-switching overhead.
 
 Does not invent content, rewrite files, or call YouTube. Hard gates remain elsewhere.
 """
@@ -17,14 +17,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from labor_estimates import estimate_remaining
-
-def recommended_for(key: str, tool: str, packet: Path) -> str:
-    """Return a copy-paste command suggestion for a stage key."""
-    p = str(packet)
-    if key in ("script_draft", "script_expand"):
-        return f"python3 tools/script_labor_action_plan.py {p}   # or {tool}"
-    return f"python3 tools/{tool} {p}"
+from labor_estimates import estimate_remaining, recommended_command
 
 def main() -> int:
     parser = argparse.ArgumentParser(
@@ -61,7 +54,7 @@ def main() -> int:
     if shown:
         print("## RECOMMENDED NEXT (top stages; copy-paste ready; soft only)")
         for key, mins, label, tool in shown[:3]:
-            cmd = recommended_for(key, tool, packet)
+            cmd = recommended_command(key, tool, packet)
             print(f"- {label} (~{mins:.1f} min): {cmd}")
         print()
         print("For full multi-stage flags: python3 tools/spotcheck_suite.py " + str(packet))
