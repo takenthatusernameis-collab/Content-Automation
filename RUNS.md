@@ -1,3 +1,12 @@
+## Run 1403 — 2026-12-07T06:30:00Z
+- Objective: Reduce future maintenance drift and improve consistency of mechanism-grounded expansion guidance on the two highest-labor script stages by eliminating duplicated checklist logic.
+- Action: Created tools/expansion_checklists.py containing the shared checklist_for function. Updated tools/script_labor_action_plan.py and tools/script_expansion_workspace.py to import from it and removed their local definitions. Soft only; no invented content.
+- Result: Single source of truth for concrete non-invented expansion elements. Estimated small compounding reduction in inconsistency risk and future edit time across many videos. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Re-fetched post-push contents of expansion_checklists.py, script_labor_action_plan.py, and script_expansion_workspace.py; confirmed shared function present, imports in place, local duplicates removed, no invent paths.
+- Discovery: Centralizing the checklist further compounds recent consolidations by making future updates to grounded suggestions reliable and one-place.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. Shared expansion_checklists.py now available.
+
 ## Run 1402 — 2026-12-07T05:30:00Z
 - Objective: Further reduce tool-switching and free-form decision time on the two highest-labor script stages by providing one consolidated expansion workspace.
 - Action: Created tools/script_expansion_workspace.py that prints current word status vs bands, prioritized short deltas, structure, and mechanism-grounded checklist items for SHORT beats in one view. Soft only; no invented content.
@@ -34,6 +43,8 @@
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. script_labor_action_plan.py now includes effort estimate.
 
+# RUNS
+
 ## Run 1398 — 2026-12-06T07:20:00Z
 - Objective: Further reduce tool-switching and free-form decision time on the two highest-labor script stages by embedding mechanism-grounded expansion suggestions in the action plan.
 - Action: Enhanced tools/script_labor_action_plan.py to extract mechanism from idea.md and print concrete non-invented element suggestions (worked example, distinction, operational test, failure-mode) for each SHORT beat alongside precise midpoint deltas, structure, anti-slop, and cadence. Soft only; no invented content.
@@ -42,8 +53,6 @@
 - Discovery: Embedding the checklist logic from draft_expansion_coach into the action plan further lowers friction for the highest-labor stages without adding complexity or new tools.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. script_labor_action_plan.py now includes grounded checklists.
-
-# RUNS
 
 ## Run 1397 — 2026-12-06T05:15:00Z
 - Objective: Reduce tool-switching and decision time on the two highest-labor script stages by providing one prioritized action plan.
