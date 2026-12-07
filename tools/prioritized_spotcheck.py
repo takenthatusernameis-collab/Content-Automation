@@ -5,6 +5,9 @@ Uses the shared labor-map midpoint + file-presence estimates from labor_estimate
 to identify stages with remaining minutes above a threshold, then runs only those
 spotcheck assistants (via subprocess) and prints their reports plus a compact summary.
 
+When listing stages, also shows the shared recommended_command (script stages route
+to script_labor_action_plan.py) so the human sees the highest-value next tool.
+
 Does not invent content, rewrite files, or call YouTube. Hard gates remain elsewhere.
 Reduces recurring review scan + invocation overhead by skipping clean/low-remaining stages.
 """
@@ -16,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from labor_estimates import estimate_remaining
+from labor_estimates import estimate_remaining, recommended_command
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
@@ -87,7 +90,8 @@ def main() -> int:
 
     print(f"Running {len(to_run)} high-priority stage(s):")
     for key, mins, label, tool in to_run:
-        print(f"  - {label} (~{mins:.1f} min) -> {tool}")
+        cmd = recommended_command(key, tool, packet)
+        print(f"  - {label} (~{mins:.1f} min) -> {cmd}")
     print()
 
     for key, mins, label, tool in to_run:
