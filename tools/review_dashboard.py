@@ -2,9 +2,10 @@
 """Single-command human review dashboard for a packet.
 
 Combines remaining-minutes priority estimation (from shared labor_estimates.py)
-with suggested next spotcheck commands for the highest-remaining stages.
+with suggested next commands for the highest-remaining stages (using shared
+recommended_command which routes script stages to script_labor_action_plan.py).
 Prints a clean prioritized dashboard so a human sees what to review next
-and the exact command to surface soft flags for that stage.
+and the exact command to surface soft flags or the action plan for that stage.
 
 Does not invent content, rewrite files, or call YouTube.
 Hard gates remain elsewhere. Reduces decision + invocation overhead.
@@ -15,11 +16,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from labor_estimates import estimate_remaining
+from labor_estimates import estimate_remaining, recommended_command
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Prioritized human review dashboard (estimates + suggested spotcheck commands)."
+        description="Prioritized human review dashboard (estimates + suggested commands)."
     )
     parser.add_argument("packet", type=Path, help="Packet folder")
     args = parser.parse_args()
@@ -28,9 +29,9 @@ def main() -> int:
         print(f"Not a directory: {packet}")
         return 1
 
-    print("HUMAN REVIEW DASHBOARD (priority estimates + suggested spotchecks)")
+    print("HUMAN REVIEW DASHBOARD (priority estimates + suggested commands)")
     print(f"Packet: {packet}")
-    print("Estimates are soft (labor map midpoints + file presence). Run suggested tools for soft flags.")
+    print("Estimates are soft (labor map midpoints + file presence). Run suggested tools for soft flags or action plans.")
     print("Hard gates remain in individual scanners / apply_*.py. Do not invent content.")
     print("=" * 70)
     print()
@@ -54,7 +55,8 @@ def main() -> int:
     for i, (key, mins, label, tool) in enumerate(prioritized, 1):
         if mins > 0.1:
             print(f"  {i:2d}. {label:40s} ~{mins:4.1f} min")
-            print(f"      suggested: python3 tools/{tool} {packet}")
+            cmd = recommended_command(key, tool, packet)
+            print(f"      suggested: {cmd}")
     print()
     print("Or run the full suite once: python3 tools/spotcheck_suite.py", packet)
     print("Focus human time on the top items. After review, re-run this dashboard.")
