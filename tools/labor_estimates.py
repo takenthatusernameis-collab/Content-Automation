@@ -10,6 +10,9 @@ Now dynamically refreshes low/high midpoints from docs/labor_reduction_map.md
 (excludes one-time OAuth) so estimates stay in sync if the map is updated.
 Falls back to hardcoded values if the map cannot be parsed.
 
+Also provides recommended_command() for consistent copy-paste next steps,
+special-casing highest-labor script stages to the action plan.
+
 Does not invent content or call YouTube. Soft estimates only.
 Presence bonuses now also consider actual media files (Selected VO wav/flac,
 cards pngs, captions.srt) for higher reduction when they exist on disk.
@@ -138,6 +141,19 @@ def has_card_pngs(packet: Path) -> bool:
     if not cards_dir.is_dir():
         return False
     return any(cards_dir.glob("*.png"))
+
+
+def recommended_command(key: str, tool: str, packet: Path) -> str:
+    """Return a copy-paste command suggestion for a stage key.
+
+    Special-cases the two highest-labor script stages to the consolidated
+    script_labor_action_plan.py (which embeds precise deltas + checklists).
+    Soft only; does not invent content.
+    """
+    p = str(packet)
+    if key in ("script_draft", "script_expand"):
+        return f"python3 tools/script_labor_action_plan.py {p}   # or {tool}"
+    return f"python3 tools/{tool} {p}"
 
 
 def estimate_remaining(packet: Path) -> list[tuple[str, float, str, str]]:
