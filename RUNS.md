@@ -1,3 +1,12 @@
+## Run 1400 — 2026-12-07T02:30:00Z
+- Objective: Reduce prioritization and tool-switching decision time by making the human review priority estimator more actionable with copy-paste next commands for top stages.
+- Action: Enhanced tools/human_review_priority.py to print recommended next commands for the top 3 remaining-minutes stages (special-casing script stages to suggest script_labor_action_plan.py alongside their spotcheck). Soft only; no invented content.
+- Result: One command now surfaces estimated remaining minutes plus direct next-tool suggestions, further reducing free-form decision overhead on review prioritization across many videos. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: py_compile succeeded; sample run on videos/sample-001-why-systems-beat-motivation produced expected prioritized list with recommended commands (including script_labor for script stages); selftest PASS. Content reviewed, no invent paths.
+- Discovery: Linking the priority estimator directly to the highest-value action tools (especially the new script labor plan) compounds the recent script-stage reductions without adding new tools or complexity.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1300+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. human_review_priority.py now includes recommended next commands.
+
 ## Run 1399 — 2026-12-07T00:00:00Z
 - Objective: Further reduce prioritization and free-form decision time on the two highest-labor script stages by adding effort estimate and mechanism transparency.
 - Action: Enhanced tools/script_labor_action_plan.py to compute a soft estimated expansion minutes (heuristic ~20 guided wpm on short deltas) and print the mechanism used for grounded checklists. Soft only; no invented content.
