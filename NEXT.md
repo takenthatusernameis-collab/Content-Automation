@@ -28,6 +28,6 @@ See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 Older next actions live in `docs/next_archive.md`.
 
-Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Shared expansion_checklists.py is now the single source used by all primary expansion coaches and workspace. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Shared expansion_checklists.py is now the single source used by all primary expansion coaches and workspace; now also covers Hook/Payoff/CTA with tailored suggestions. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
-2026-12-08T01:20:00Z (Run 1405)
+2026-12-08T02:20:00Z (Run 1406)

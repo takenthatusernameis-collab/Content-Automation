@@ -140,7 +140,7 @@ def main() -> int:
         for heading, kind, wc, mid, delta, status, band in sorted(shorts, key=lambda x: -abs(x[4]))[:6]:
             print(f"### {heading.strip()}")
             print(f"- Current: {wc} words | Target midpoint: {mid} (band {band[0]}-{band[1]}) | Add ~{max(0, delta)} words")
-            if kind == "beat" and status == "SHORT":
+            if status == "SHORT":
                 print("- Suggested elements to add (no invented lines):")
                 for item in checklist_for(heading, mech):
                     print(f"  * {item}")

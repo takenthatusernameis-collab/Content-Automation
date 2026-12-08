@@ -2,7 +2,7 @@
 """Combined draft expansion coach: progress table + targeted SHORT beat guidance.
 
 Parses draft.md (or script.md fallback), reports spoken-word progress vs targets
-for all sections, and for every SHORT body beat prints the matching
+for all sections, and for every SHORT section prints the matching
 mechanism-grounded checklist items plus exact word deficit. Does not invent
 spoken lines, statistics, or anecdotes. One-command view that compounds the
 value of draft_word_progress.py and draft_short_beat_coach.py, reducing
@@ -119,24 +119,25 @@ def main() -> int:
     print(f"{'TOTAL':<40} {total:>6} {lo}-{hi:>6} {total_status:>8}")
     print()
 
-    # Targeted coaching for SHORT body beats
+    # Targeted coaching for SHORT sections
     short_count = 0
     for heading, count, _ts, status, kind in rows:
-        if kind != "beat" or status != "SHORT":
+        if status != "SHORT":
             continue
         short_count += 1
-        deficit = TARGETS["beat"][0] - count
+        deficit = TARGETS.get(kind, TARGETS["beat"])[0] - count
+        lo, hi = TARGETS.get(kind, TARGETS["beat"])
         print(f"## {heading}  ({count} words, SHORT by {deficit})")
         print("Add these concrete elements while expanding (do not invent sources, numbers, or anecdotes):")
         for item in checklist_for(heading, mech):
             print(f"- {item}")
-        print(f"<!-- Grow by ~{deficit} spoken words using only the above. Aim for {TARGETS['beat'][0]}-{TARGETS['beat'][1]}. -->")
+        print(f"<!-- Grow by ~{deficit} spoken words using only the above. Aim for {lo}-{hi}. -->")
         print()
 
     if short_count == 0:
-        print("No SHORT body beats. Progress table above is complete.")
+        print("No SHORT sections. Progress table above is complete.")
     else:
-        print(f"---\n{short_count} SHORT body beat(s). Expand using the items above, then re-run this tool.")
+        print(f"---\n{short_count} SHORT section(s). Expand using the items above, then re-run this tool.")
     print()
 
     print("## RECOMMENDED NEXT (signal-specific; copy-paste ready; no invent)")

@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-08T02:20:00Z (Run 1406)
+
+## Latest measurable delta
+- Extended shared expansion_checklists.py with specific mechanism-grounded suggestions for Hook, Payoff, and CTA. Updated primary expansion tools to surface checklists for all SHORT sections (with correct bands). Further reduces free-form expansion time on the full highest-labor script surface. Soft only. No invented content.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~51 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-08T01:20:00Z (Run 1405)
 
 ## Latest measurable delta

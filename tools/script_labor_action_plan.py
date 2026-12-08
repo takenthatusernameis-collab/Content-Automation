@@ -197,7 +197,7 @@ def main() -> int:
     if shorts or total_status != "OK":
         for heading, kind, wc, mid, delta, status, band in sorted(shorts, key=lambda x: -abs(x[4]))[:6]:
             print(f"- Expand '{heading.strip()}': add ~{max(0, delta)} words (to midpoint {mid}; band {band[0]}-{band[1]})")
-            if kind == "beat" and status == "SHORT":
+            if status == "SHORT":
                 print("  Suggested elements (no invented lines):")
                 for item in checklist_for(heading, mech):
                     print(f"    * {item}")

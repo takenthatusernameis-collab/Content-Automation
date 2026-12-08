@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1406 — 2026-12-08T02:20:00Z
+- Objective: Reduce free-form expansion time on all highest-labor script sections by extending mechanism-grounded checklists to Hook, Payoff, and CTA (not only beats).
+- Action: Enhanced tools/expansion_checklists.py with specific non-invented suggestions for Hook/Payoff/CTA. Updated script_labor_action_plan.py, script_expansion_workspace.py, and draft_expansion_coach.py to display checklists for every SHORT section and compute correct band deficits for non-beats. Soft only; no invented content.
+- Result: All primary expansion tools now provide tailored grounded elements for short Hook, Payoff, CTA, and beats. Estimated small compounding reduction in review and writing friction across every future video. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Ran script_labor_action_plan.py, script_expansion_workspace.py, and draft_expansion_coach.py on videos/sample-001-why-systems-beat-motivation; confirmed Payoff and CTA receive specific checklists when SHORT, correct aim bands, no invent paths.
+- Discovery: Extending the single-source checklists beyond beats further lowers free-form padding on the full script expansion surface.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. Shared expansion_checklists.py now covers Hook/Payoff/CTA.
+
 ## Run 1405 — 2026-12-08T01:20:00Z
 - Objective: Eliminate remaining duplicated checklist_for logic and character-truncation inconsistency across expansion coaches on the highest-labor script stages.
 - Action: Updated draft_expansion_coach.py, draft_short_beat_coach.py, and draft_beat_expansion_starter.py to import checklist_for from tools/expansion_checklists.py and removed their local definitions. Soft only; no invented content.

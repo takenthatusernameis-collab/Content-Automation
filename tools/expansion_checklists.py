@@ -22,9 +22,27 @@ def _short_mech(mech: str, max_words: int = 16) -> str:
 
 
 def checklist_for(heading: str, mech: str) -> list[str]:
-    """Mechanism-grounded expansion elements for a SHORT beat. No invented lines."""
+    """Mechanism-grounded expansion elements for a SHORT section. No invented lines."""
     base = _short_mech(mech)
     h = heading.lower()
+    if "hook" in h:
+        return [
+            f"A sharp statement of the {base} as the real problem (not the surface feeling or mood).",
+            "One concrete scene of the stall starting before any work begins.",
+            "The cheap fix that replaces waiting for motivation or readiness.",
+        ]
+    if "payoff" in h:
+        return [
+            f"The concrete default the viewer will have after using the {base}.",
+            "What changes the next morning when the cue or first action is already decided.",
+            "A short distinction between waiting for the mood vs. starting from the written default.",
+        ]
+    if "cta" in h or "call to action" in h:
+        return [
+            f"The exact assignment: write or confirm the {base} before closing the video.",
+            "Where to place the cue so it is visible the next day on a device or note the viewer already uses.",
+            "What to track the next day (starts completed, not how the viewer felt).",
+        ]
     if "install" in h or "beat 1" in h:
         return [
             f"One worked example of writing the {base} at the top of the open list before scrolling.",
