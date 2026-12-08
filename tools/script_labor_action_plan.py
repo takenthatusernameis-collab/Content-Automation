@@ -220,6 +220,8 @@ def main() -> int:
     print(f"- detailed deltas: python3 tools/draft_expansion_planner.py {p}")
     print(f"- per-beat checklist: python3 tools/draft_beat_expansion_starter.py {p}")
     print(f"- focused spotcheck: python3 tools/script_focus_spotcheck.py {p}")
+    if hits:
+        print(f"- quality revision coach: python3 tools/quality_revision_coach.py {p}")
     print(f"- coach/progress: python3 tools/draft_expansion_coach.py {p}")
     if not hits and not cadence_note and total_status == "OK":
         print(f"- pre-apply: python3 tools/draft_pre_apply_coach.py {p}")
