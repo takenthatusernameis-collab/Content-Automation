@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-08T01:20:00Z (Run 1405)
+
+## Latest measurable delta
+- Centralized remaining local checklist_for implementations into tools/expansion_checklists.py. Updated draft_expansion_coach.py, draft_short_beat_coach.py, and draft_beat_expansion_starter.py to import the shared version (with whole-word shortening). Eliminates last duplication and truncation inconsistency on highest-labor script stages. Soft only. No invented content.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~51 days). No provider write. Pre-upload path unchanged.
+
 Older progress notes live in `docs/progress_archive.md`. Do not paste the archive back.
 
 Updated: 2026-12-07T06:30:00Z (Run 1403)

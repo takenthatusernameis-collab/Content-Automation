@@ -20,6 +20,7 @@ from pathlib import Path
 
 from phrase_utils import shorten as _shorten
 from idea_utils import extract
+from expansion_checklists import checklist_for
 
 def recommended_actions(packet: str) -> list[str]:
     """Provide concrete copy-paste next steps after the per-beat expansion checklist."""
@@ -59,31 +60,11 @@ def main() -> int:
     print("while expanding to the word target. Prefer observable scenes, decisions, and procedures over slogans.")
     print()
     beats = [
-        ("Beat 1 — Install the default", [
-            f"One worked example of writing the {base} at the top of the open list before scrolling.",
-            "A distinction between reopening the whole page vs. finishing the first two minutes.",
-            "The exact file or note location the viewer already has.",
-        ]),
-        ("Beat 2 — Place the cue", [
-            f"Where the written {base} lives so the reopen ends (sticky, note app, top of document).",
-            "A short scene of the stall starting when the cue is missing.",
-            "One physical or file action the viewer can finish in under two minutes.",
-        ]),
-        ("Beat 3 — One small test", [
-            f"An operational check the viewer can run the same day using the {base}.",
-            "What success looks like (the stall does not reopen).",
-            "A failure signal if the test is skipped.",
-        ]),
-        ("Beat 4 — Failure mode", [
-            f"What repeats when the {base} is absent: the list stays the whole page, the next action stays unnamed.",
-            "A concrete scene of the delay starting again.",
-            "The missing cue that would have ended the reopen.",
-        ]),
-        ("Beat 5 — Keep the default", [
-            f"How the constraint of the {base} stays after the first install (not pep).",
-            "One way the cue remains visible on the device or in the file the viewer already uses.",
-            "What changes if the default is removed.",
-        ]),
+        ("Beat 1 — Install the default", checklist_for("Beat 1 — Install the default", mech)),
+        ("Beat 2 — Place the cue", checklist_for("Beat 2 — Place the cue", mech)),
+        ("Beat 3 — One small test", checklist_for("Beat 3 — One small test", mech)),
+        ("Beat 4 — Failure mode", checklist_for("Beat 4 — Failure mode", mech)),
+        ("Beat 5 — Keep the constraint", checklist_for("Beat 5 — Keep the constraint", mech)),
     ]
     for title, items in beats:
         print(f"## {title}")

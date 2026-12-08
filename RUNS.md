@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1405 — 2026-12-08T01:20:00Z
+- Objective: Eliminate remaining duplicated checklist_for logic and character-truncation inconsistency across expansion coaches on the highest-labor script stages.
+- Action: Updated draft_expansion_coach.py, draft_short_beat_coach.py, and draft_beat_expansion_starter.py to import checklist_for from tools/expansion_checklists.py and removed their local definitions. Soft only; no invented content.
+- Result: All primary expansion guidance tools now share the improved whole-word mechanism shortening and identical checklist elements. Estimated small compounding reduction in inconsistency risk and future edit time across many videos. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Ran draft_expansion_coach.py, draft_short_beat_coach.py, and draft_beat_expansion_starter.py on videos/sample-001-why-systems-beat-motivation; confirmed shared suggestions appear, no local checklist defs remain, no invent paths.
+- Discovery: Centralizing the last remaining local copies completes the single-source pattern started in Run 1403, further lowering maintenance and review friction on script expansion.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. All expansion coaches now use shared expansion_checklists.py.
+
 ## Run 1404 — 2026-12-08T00:22:00Z
 - Objective: Improve readability and usability of mechanism-grounded expansion suggestions on the two highest-labor script stages by replacing hard 50-char truncation with whole-word shortening.
 - Action: Updated tools/expansion_checklists.py with _short_mech helper (max 16 words, ellipsis only when needed). Soft only; no invented content.

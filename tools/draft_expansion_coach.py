@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from idea_utils import extract
+from expansion_checklists import checklist_for
 from word_bands import TARGETS, classify
 
 WORD_RE = re.compile(r"WORDS:\s*(.*?)(?:\nVISUAL:|\n## |\Z)", re.S | re.I)
@@ -32,45 +33,6 @@ def extract_mech(idea_text: str) -> tuple[str, str]:
     mech, problem, _ = extract(idea_text)
     return mech or "the written default", problem or "the stall"
 
-
-def checklist_for(heading: str, mech: str) -> list[str]:
-    base = mech[:50]
-    h = heading.lower()
-    if "install" in h or "beat 1" in h:
-        return [
-            f"One worked example of writing the {base} at the top of the open list before scrolling.",
-            "A distinction between reopening the whole page vs. finishing the first two minutes.",
-            "The exact file or note location the viewer already has.",
-        ]
-    if "place" in h or "cue" in h or "beat 2" in h:
-        return [
-            f"Where the written {base} lives so the reopen ends (sticky, note app, top of document).",
-            "A short scene of the stall starting when the cue is missing.",
-            "One physical or file action the viewer can finish in under two minutes.",
-        ]
-    if "test" in h or "beat 3" in h:
-        return [
-            f"An operational check the viewer can run the same day using the {base}.",
-            "What success looks like (the stall does not reopen).",
-            "A failure signal if the test is skipped.",
-        ]
-    if "failure" in h or "beat 4" in h:
-        return [
-            f"What repeats when the {base} is absent: the list stays the whole page, the next action stays unnamed.",
-            "A concrete scene of the delay starting again.",
-            "The missing cue that would have ended the reopen.",
-        ]
-    if "keep" in h or "beat 5" in h:
-        return [
-            f"How the constraint of the {base} stays after the first install (not pep).",
-            "One way the cue remains visible on the device or in the file the viewer already uses.",
-            "What changes if the default is removed.",
-        ]
-    return [
-        f"One concrete worked example of the {base} on this packet's stall.",
-        "A distinction or operational test the viewer can run the same day.",
-        "A short failure-mode scene when the mechanism is absent.",
-    ]
 
 
 def recommended_actions(rows: list, total_status: str, short_count: int, packet_path: Path) -> list[str]:

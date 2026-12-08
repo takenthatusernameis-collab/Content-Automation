@@ -1,5 +1,7 @@
 # FAILURES
 
+No new failures. Previous stall pattern continues.
+
 Older failure notes live in `docs/failures_archive.md`. Do not paste the archive back.
 
 Integrity-check contract: `tools/tracking_integrity_check.py` requires this file to retain the literal keyword `placeholder` alongside `STALL_OAUTH_IDLE`. The keyword documents the check's anti-stub guard; it is not an instruction to insert placeholder content into this file.

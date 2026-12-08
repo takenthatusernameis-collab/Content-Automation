@@ -27,3 +27,7 @@ For agents: Prefer small reusable unblocked improvements that reduce human minut
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 Older next actions live in `docs/next_archive.md`.
+
+Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Shared expansion_checklists.py is now the single source used by all primary expansion coaches and workspace. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+
+2026-12-08T01:20:00Z (Run 1405)
