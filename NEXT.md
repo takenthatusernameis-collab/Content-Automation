@@ -22,7 +22,7 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: tools/script_stage_next.py now available as single recommended next tool for highest-labor script stages (recommended first from script_labor_action_plan.py); tools/script_full_review_coach.py remains the consolidated expansion + quality coach. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: tools/labor_estimates.py now routes script stages to tools/script_stage_next.py (single recommended next); tools/script_stage_next.py and tools/script_full_review_coach.py remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
@@ -30,4 +30,4 @@ Older next actions live in `docs/next_archive.md`.
 
 Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish.
 
-2026-12-09T00:22:00Z (Run 1409)
+2026-12-09T01:18:00Z (Run 1410)
