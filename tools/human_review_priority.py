@@ -7,7 +7,8 @@ stages still need attention.
 
 Now also prints copy-paste recommended next commands for the top remaining stages
 (using the shared recommended_command which special-cases script stages to
-script_labor_action_plan.py). Soft estimates only. Reduces decision and tool-switching overhead.
+script_stage_next.py). Surfaces packet_stage_next.py as the single overall
+recommendation. Soft estimates only. Reduces decision and tool-switching overhead.
 
 Does not invent content, rewrite files, or call YouTube. Hard gates remain elsewhere.
 """
@@ -35,6 +36,8 @@ def main() -> int:
     print("These are approximate remaining minutes. Run spotcheck_suite.py for structured flags.")
     print("Hard gates remain in individual scanners. Do not invent content.")
     print("Primary remaining gate is still the human OAuth step (STALL_OAUTH_IDLE).")
+    print()
+    print("Single highest-leverage next: python3 tools/packet_stage_next.py " + str(packet))
     print("=" * 70)
     print()
 
