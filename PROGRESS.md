@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-09T07:32:00Z (Run 1413)
+
+## Latest measurable delta
+- Added tools/vo_spotcheck_assistant_contract.py as a fail-closed reliability lock for the narration spot-check assistant. Verified PASS on Q1 sample. Further reduces future verification labor and regression risk for the top remaining labor stage. Soft only. No invented content.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~51 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-09T04:15:00Z (Run 1412)
 
 ## Latest measurable delta
