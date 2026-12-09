@@ -211,6 +211,7 @@ def main() -> int:
     print()
     print("## RECOMMENDED NEXT (copy-paste ready)")
     p = str(packet)
+    print(f"- single best next tool: python3 tools/script_stage_next.py {p}")
     print(f"- full review coach (expansion + quality): python3 tools/script_full_review_coach.py {p}")
     print(f"- detailed deltas: python3 tools/draft_expansion_planner.py {p}")
     print(f"- per-beat checklist: python3 tools/draft_beat_expansion_starter.py {p}")
