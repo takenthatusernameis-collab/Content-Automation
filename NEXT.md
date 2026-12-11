@@ -26,6 +26,10 @@ For agents: Prefer small reusable unblocked improvements that reduce human minut
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
+
+2026-12-11T08:25:00Z (Run 1422)
+Added script_spotcheck_assistant_contract.py reliability lock for high-labor script stages. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Primary remains the human OAuth step.
+
 Older next actions live in `docs/next_archive.md`.
 
 Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish.
