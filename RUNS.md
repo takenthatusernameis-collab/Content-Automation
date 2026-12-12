@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1425 — 2026-12-12T05:30:00Z
+- Objective: Improve reliability of the quality spot-check assistant so future runs and humans can verify the structured word band / anti-slop / mechanism / concrete markers + soft flags surface for the high-labor Script draft + originality stage fail-closed without manual inspection.
+- Action: Created tools/quality_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet (which has script.md and idea.md) and asserts exit 0, header presence, total spoken words, anti-slop hits, mechanism status, concrete markers, soft flag/hit information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~110 contracts). Soft only; no invented content.
+- Result: Reliability lock added for quality_spotcheck_assistant.py. Estimated small compounding reduction in future verification labor and regression risk for the structured review list that reduces script draft/originality review minutes (6-18 est.). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Contract created and executed locally against the Q1 sample; returned PASS. Full contracts_suite auto-discovery will include it. No invented content.
+- Discovery: A thin contract that reuses the existing sample packet (with script.md) and asserts output structure provides reusable reliability for the quality assistant without new analysis or status-tool polish.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. quality_spotcheck_assistant_contract.py now available.
+
 ## Run 1424 — 2026-12-12T06:20:00Z
 - Objective: Improve reliability of the experiment spot-check assistant so future runs and humans can verify the structured baseline/decision status + soft flags surface for the Experiment decide stage fail-closed without manual inspection.
 - Action: Created tools/experiment_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet (which may lack experiment_*.json) and asserts exit 0, header presence, baseline/decision status reports, soft flag/missing information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~109 contracts). Soft only; no invented content.
