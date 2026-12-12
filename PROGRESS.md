@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-12T05:30:00Z (Run 1425)
+
+## Latest measurable delta
+- Added tools/quality_spotcheck_assistant_contract.py as a fail-closed reliability lock for the quality spot-check assistant. Targets the Script draft + originality stage (est. 6-18 human min) by locking the structured word band / anti-slop hits / mechanism echo / concrete markers + soft flags surface that reduces free-form quality scanning time. Further reduces future verification labor and regression risk. Soft only. No invented content.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~51 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-12T06:20:00Z (Run 1424)
 
 ## Latest measurable delta
