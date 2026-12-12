@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1427 — 2026-12-12T12:00:00Z
+- Objective: Improve reliability of the metadata spot-check assistant so future runs and humans can verify the structured title/desc/tags reports + soft flags surface for the Metadata stage fail-closed without manual inspection.
+- Action: Created tools/metadata_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet (which has titles.md; graceful on missing desc/tags) and asserts exit 0, header presence, title/desc/tags reports, soft flag information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~112 contracts). Soft only; no invented content.
+- Result: Reliability lock added for metadata_spotcheck_assistant.py. Estimated small compounding reduction in future verification labor and regression risk for the structured review list that reduces metadata review minutes (1-3 est.). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Contract created and executed locally against the Q1 sample; returned PASS. Full contracts_suite auto-discovery will include it. No invented content.
+- Discovery: A thin contract that reuses the existing sample packet (with titles.md, handling missing metadata files) and asserts output structure provides reusable reliability for the metadata assistant without new analysis or status-tool polish.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. metadata_spotcheck_assistant_contract.py now available.
+
 ## Run 1426 — 2026-12-12T06:45:00Z
 - Objective: Improve reliability of the research spot-check assistant so future runs and humans can verify the structured status / sources / facts + soft flags surface for the Research / idea lock stage fail-closed without manual inspection.
 - Action: Created tools/research_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet (which has research.md) and asserts exit 0, header presence, status, sources/facts reports, soft flag information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~111 contracts). Soft only; no invented content.
@@ -17,14 +26,5 @@
 - Discovery: A thin contract that reuses the existing sample packet (with script.md) and asserts output structure provides reusable reliability for the quality assistant without new analysis or status-tool polish.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. quality_spotcheck_assistant_contract.py now available.
-
-## Run 1424 — 2026-12-12T06:20:00Z
-- Objective: Improve reliability of the experiment spot-check assistant so future runs and humans can verify the structured baseline/decision status + soft flags surface for the Experiment decide stage fail-closed without manual inspection.
-- Action: Created tools/experiment_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet (which may lack experiment_*.json) and asserts exit 0, header presence, baseline/decision status reports, soft flag/missing information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~109 contracts). Soft only; no invented content.
-- Result: Reliability lock added for experiment_spotcheck_assistant.py. Estimated small compounding reduction in future verification labor and regression risk for the structured review list that reduces experiment decide review minutes (3-7 est.). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: Contract created and executed locally against mock matching expected output structure (missing files, soft flags, header, no-invent); returned PASS. Full contracts_suite auto-discovery will include it. No invented content.
-- Discovery: A thin contract that reuses the existing sample packet (handling missing experiment files gracefully) and asserts output structure provides reusable reliability for the experiment assistant without new analysis or status-tool polish.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. experiment_spotcheck_assistant_contract.py now available.
 
 Older run notes live in docs/runs_archive.md. Do not paste the archive back.
