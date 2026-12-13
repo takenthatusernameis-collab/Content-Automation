@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1431 — 2026-12-13T08:20:00Z
+- Objective: Improve reliability of the media QA spot-check assistant so future runs and humans can verify the structured Media QA gate / drop / ready_to_assemble / export presence / key checks + soft flags surface for the Media QA stage fail-closed without manual inspection.
+- Action: Created tools/media_qa_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet and asserts exit 0, header presence, gate/drop/ready/export/key checks reports, soft flag information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~116 contracts). Soft only; no invented content.
+- Result: Reliability lock added for media_qa_spotcheck_assistant.py. Estimated small compounding reduction in future verification labor and regression risk for the structured review list that reduces media QA verification minutes (0 est.). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Contract created and executed locally against the Q1 sample; returned PASS. Full contracts_suite auto-discovery will include it. No invented content.
+- Discovery: A thin contract that reuses the existing sample packet and asserts output structure provides reusable reliability for the media QA assistant without new analysis or status-tool polish.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. media_qa_spotcheck_assistant_contract.py now available. Remaining similar locks: studio_pin_end_screen, packet_completeness.
+
 ## Run 1430 — 2026-12-13T07:15:00Z
 - Objective: Improve reliability of the assembly/encode readiness spot-check assistant so future runs and humans can verify the structured assemble gate / media_qa / ready_to_assemble / ffmpeg / export + soft flags surface for the Assembly / encode stage fail-closed without manual inspection.
 - Action: Created tools/assembly_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet and asserts exit 0, header presence, gate/media_qa/ready/ffmpeg/export reports, soft flag information, hard-gate pointer, and no-invent/no-write/no-encode declaration. Integrated into contracts_suite (auto-discovered; now ~115 contracts). Soft only; no invented content.
@@ -8,14 +17,5 @@
 - Discovery: A thin contract that reuses the existing sample packet and asserts output structure provides reusable reliability for the assembly assistant without new analysis or status-tool polish.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. assembly_spotcheck_assistant_contract.py now available. Remaining similar locks: media_qa, studio_pin, packet_completeness.
-
-## Run 1429 — 2026-12-13T06:30:00Z
-- Objective: Improve reliability of the timeline spot-check assistant so future runs and humans can verify the structured ready_to_assemble / VO / cards / estimates + soft flags surface for the Timeline / assembly planning stage fail-closed without manual inspection.
-- Action: Created tools/timeline_spotcheck_assistant_contract.py. It runs the tool against the Q1 sample packet and asserts exit 0, header presence, ready/VO/cards reports, soft flag information, hard-gate pointer, and no-invent/no-write declaration. Integrated into contracts_suite (auto-discovered; now ~114 contracts). Soft only; no invented content.
-- Result: Reliability lock added for timeline_spotcheck_assistant.py. Estimated small compounding reduction in future verification labor and regression risk for the structured review list that reduces timeline/assembly planning review minutes (1-3 est.). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~51 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: Contract created and executed locally against the Q1 sample; returned PASS. Full contracts_suite auto-discovery will include it. No invented content.
-- Discovery: A thin contract that reuses the existing sample packet and asserts output structure provides reusable reliability for the timeline assistant without new analysis or status-tool polish.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements. timeline_spotcheck_assistant_contract.py now available. Remaining similar locks: assembly, media_qa, studio_pin, packet_completeness.
 
 Older run notes live in docs/runs_archive.md. Do not paste the archive back.
