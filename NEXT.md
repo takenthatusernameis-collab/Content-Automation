@@ -22,16 +22,16 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: tools/thumbnail_labor_action_plan.py + contract locks the structured prioritized flags + actions for Thumbnail review stage (1-3 min); tools/caption_labor_action_plan.py + contract locks the structured prioritized flags + actions for Captions spot-check stage (3-6 min); tools/script_labor_action_plan_contract.py locks the structured prioritized deltas + structure + anti-slop + cadence + mechanism-grounded actions + recommended next for highest-labor Script draft + originality / Script final stages (6-18 / 4-12 min). Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: tools/experiment_labor_action_plan.py + contract locks the structured prioritized flags + actions for Experiment decide stage (3-7 min); tools/thumbnail_labor_action_plan.py + contract locks the structured prioritized flags + actions for Thumbnail review stage (1-3 min); tools/caption_labor_action_plan.py + contract locks the structured prioritized flags + actions for Captions spot-check stage (3-6 min); tools/script_labor_action_plan_contract.py locks the structured prioritized deltas + structure + anti-slop + cadence + mechanism-grounded actions + recommended next for highest-labor Script draft + originality / Script final stages (6-18 / 4-12 min). Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
+2026-12-14T11:30:00Z (Run 1437)
+Added experiment_labor_action_plan.py + contract as new capability for Experiment decide stage (prioritized missing/placeholder/invalid flags + actions, 3-7 min). Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Primary remains the human OAuth step. Similar contracts for remaining stages are now largely covered.
+
 2026-12-14T07:22:00Z (Run 1436)
 Added thumbnail_labor_action_plan.py + contract as new capability for Thumbnail review stage (prioritized missing/size/aspect/preferred flags + actions, 1-3 min). Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Primary remains the human OAuth step. Similar contracts for remaining stages are now largely covered.
-
-2026-12-14T06:17:00Z (Run 1435)
-Added caption_labor_action_plan.py + contract as new capability for Captions spot-check stage (prioritized CPS/duration/line/gap flags + actions, 3-6 min). Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Primary remains the human OAuth step. Similar contracts for remaining stages are now largely covered.
 
 Older next actions live in `docs/next_archive.md`.
 

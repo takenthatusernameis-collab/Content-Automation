@@ -18,7 +18,7 @@ Estimated remaining human minutes per stage for a typical packet (after Q1 patte
 | Upload + captions + thumb | 0 once secrets set | READY_FOR_CREDENTIAL | youtube_upload dry-run ready; execute needs OAuth |
 | Studio pin / end-screen | 1–3 | assisted | studio_pin_end_screen_spotcheck_assistant.py structured list + soft flags + Studio reminder (reliability now locked by studio_pin_end_screen_spotcheck_assistant_contract.py); Data API cannot finish clicks |
 | Feedback collect (after +10d) | 0 once secrets set | READY_FOR_CREDENTIAL | youtube_feedback dry-run ready |
-| Experiment decide | 3–7 | assisted | experiment_loop + decision file; needs real metrics + experiment_spotcheck_assistant.py structured list (reliability now locked by experiment_spotcheck_assistant_contract.py) |
+| Experiment decide | 3–7 | assisted | experiment_loop + decision file; needs real metrics + experiment_spotcheck_assistant.py structured list (reliability now locked by experiment_spotcheck_assistant_contract.py) + experiment_labor_action_plan.py (prioritized missing/placeholder/invalid flags + actions + recommended next; reliability now locked by experiment_labor_action_plan_contract.py) |
 | Packet readiness / completeness | 0.5–1 | assisted | packet_completeness_assistant.py structured list + soft flags for missing key files (reliability now locked by packet_completeness_assistant_contract.py) |
 | **OAuth secrets (one-time)** | **10–20** | **BLOCKED** | **Sole remaining publish gate; STALL_OAUTH_IDLE** |
 
@@ -26,4 +26,4 @@ Estimated remaining human minutes per stage for a typical packet (after Q1 patte
 
 **Current system human minutes to first private video:** ~10–20 (OAuth only).
 
-Updated: 2026-12-14T07:22:00Z (Run 1436). Added tools/thumbnail_labor_action_plan.py + tools/thumbnail_labor_action_plan_contract.py as a new unblocked capability for the Thumbnail review stage (structured prioritized missing/size/aspect/preferred-size flags + concrete actions + recommended next). Further reduces free-form file inspection labor. thumbnail_labor_action_plan.py reliability now locked. Prior: Added tools/caption_labor_action_plan.py + contract for Captions. Prefer reductions that compound across many videos.
+Updated: 2026-12-14T11:30:00Z (Run 1437). Added tools/experiment_labor_action_plan.py + tools/experiment_labor_action_plan_contract.py as a new unblocked capability for the Experiment decide stage (structured prioritized missing/placeholder/invalid flags + concrete actions + recommended next). Further reduces free-form JSON inspection labor. experiment_labor_action_plan.py reliability now locked. Prior: Added tools/thumbnail_labor_action_plan.py + contract for Thumbnail. Prefer reductions that compound across many videos.
