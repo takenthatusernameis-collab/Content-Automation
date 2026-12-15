@@ -1,6 +1,6 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-15 (Run 1441).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-15 (Run 1442).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
@@ -13,7 +13,7 @@ All listed stages now have a soft prioritized labor-action-plan tool + contract 
 | Metadata | 1–3 | action plan available | metadata_labor_action_plan.py checks title/desc/tags presence, lengths, placeholders, counts. |
 | Timeline / assembly planning | 1–3 | action plan available | timeline_labor_action_plan.py runs dry-run and prioritizes not_ready / vo_missing / cards_incomplete. |
 | Cards / visuals | 0–5 | action plan available | cards_labor_action_plan.py parses assets.md + local PNG presence/size/status. |
-| Narration / Selected VO | 0–30 | materialize or record | Q1 already materialized (do not rematerialize). Future packets: authorized generated fallback or human record. |
+| Narration / Selected VO | 0–30 | action plan available | narration_labor_action_plan.py checks script/words, selected take under packet vo/, vo_session.md status. |
 | Master assembly / export | 0–15 | gated execute | assemble.py --execute only after media_qa PASS + ready_to_assemble. |
 | Upload / publish | 5 (one-time setup) | READY_FOR_CREDENTIAL | Blocked on three GitHub Actions secrets + single execute=true dispatch. Not recurring per video after first. |
 
