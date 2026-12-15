@@ -1,1 +1,24 @@
-See local file; will be replaced by full in next if needed
+# Labor reduction map
+
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-15 (Run 1441).
+
+All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
+
+| Stage | Est. human min | Automation state | Notes |
+|-------|----------------|------------------|-------|
+| Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. |
+| Captions spot-check | 3–6 | action plan available | caption_labor_action_plan.py flags timing, length, overlap, empty cues. |
+| Experiment decide | 3–7 | action plan available | experiment_labor_action_plan.py surfaces baseline/decision readiness after real metrics exist. |
+| Thumbnail review | 1–3 | action plan available | thumbnail_labor_action_plan.py (or equivalent spotcheck) for visual + text checks. |
+| Metadata | 1–3 | action plan available | metadata_labor_action_plan.py checks title/desc/tags presence, lengths, placeholders, counts. |
+| Timeline / assembly planning | 1–3 | action plan available | timeline_labor_action_plan.py runs dry-run and prioritizes not_ready / vo_missing / cards_incomplete. |
+| Cards / visuals | 0–5 | action plan available | cards_labor_action_plan.py parses assets.md + local PNG presence/size/status. |
+| Narration / Selected VO | 0–30 | materialize or record | Q1 already materialized (do not rematerialize). Future packets: authorized generated fallback or human record. |
+| Master assembly / export | 0–15 | gated execute | assemble.py --execute only after media_qa PASS + ready_to_assemble. |
+| Upload / publish | 5 (one-time setup) | READY_FOR_CREDENTIAL | Blocked on three GitHub Actions secrets + single execute=true dispatch. Not recurring per video after first. |
+
+**Primary remaining human step (one-time):** Set YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN then dispatch youtube-production.yml with execute=true. See tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md.
+
+After first private video id: follow docs/q1_post_publish_prep.md and tools/post_publish_path_ready.py.
+
+This map is soft and informational. Actual minutes vary. Prefer tools over free-form inspection. Do not invent content or poll secrets.
