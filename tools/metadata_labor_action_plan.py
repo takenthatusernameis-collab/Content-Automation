@@ -1,0 +1,1 @@
+$(cat /tmp/metadata_labor_action_plan.py)
