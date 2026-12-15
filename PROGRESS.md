@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-15T03:15:00Z (Run 1438)
+
+## Latest measurable delta
+- Added tools/metadata_labor_action_plan.py + tools/metadata_labor_action_plan_contract.py as a new unblocked capability. Targets the Metadata stage (est. 1-3 human min) by providing a single prioritized soft action plan (missing title/desc/tags, length issues, placeholders, few/many tags + concrete actions + recommended next) that reduces free-form file inspection time. Further reduces future verification labor via the contract. Soft only. No invented content.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~51 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-14T11:30:00Z (Run 1437)
 
 ## Latest measurable delta
