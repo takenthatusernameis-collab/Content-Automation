@@ -2,7 +2,7 @@
 """Reliability lock for tools/unified_labor_action_plan.py.
 
 Asserts the tool exists, exits 0 on a dummy packet, prints the expected header,
-mentions packet, aggregated flags/actions, recommended next, and soft/no-invent declaration.
+mentions packet, aggregated flags/actions, recommended next, estimated remaining minutes, and soft/no-invent declaration.
 Does not invent content, poll secrets, or dispatch. Soft only.
 """
 
@@ -54,6 +54,7 @@ def main() -> int:
             "no invent",
             "## STAGE FLAGS",
             "## TOP PRIORITIZED ACTIONS",
+            "## ESTIMATED REMAINING MINUTES",
             "## RECOMMENDED NEXT",
         ]
         missing = [r for r in required if r not in out]
@@ -62,7 +63,7 @@ def main() -> int:
             print(out[:800])
             return 1
 
-        print("PASS: unified_labor_action_plan.py exists, exits 0, header present, packet referenced, aggregated sections present, soft/no-invent declared.")
+        print("PASS: unified_labor_action_plan.py exists, exits 0, header present, packet referenced, aggregated sections present (incl. estimated minutes), soft/no-invent declared.")
         return 0
 
 
