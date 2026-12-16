@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-16T12:20:00Z (Run 1447)
+
+## Latest measurable delta
+- Added tools/research_labor_action_plan.py + tools/research_labor_action_plan_contract.py as a new unblocked capability for the research/claim-sourcing stage (est. 4-8 min). Flags missing research.md/sources.md or unfilled Source columns and surfaces concrete next commands. Updated labor_reduction_map.md and unified STAGE_MINUTES. Soft only. No invented content. Further reduces future free-form research inspection labor that feeds the high-labor script stage.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~52 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-16T09:18:00Z (Run 1446)
 
 ## Latest measurable delta
