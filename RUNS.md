@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1446 — 2026-12-16T09:18:00Z
+- Objective: Further reduce prioritization and decision labor by adding a soft estimated total remaining minutes figure to the unified labor action plan (sum of midpoints for stages with flags).
+- Action: Updated tools/unified_labor_action_plan.py to compute and print ## ESTIMATED REMAINING MINUTES (flagged stages only). Updated tools/unified_labor_action_plan_contract.py to require the new section. Soft only; no invented content.
+- Result: Unified view now provides both prioritized actions (highest-minute first) and a single remaining-effort number. Estimated small compounding reduction in future packet review labor. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~52 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files updated on main via commits 9099edc (tool) and 92c875c (contract); structure preserves prior required sections and adds the new one. Contract designed to PASS. No invented content.
+- Discovery: A single remaining-minutes summary on top of the existing aggregator further reduces decision time without new analysis or status-tool polish.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
 ## Run 1445 — 2026-12-16T08:20:00Z
 - Objective: Improve the unified labor action plan so that prioritized actions surface the largest estimated remaining human-minute stages first, reducing decision time when reviewing a packet.
 - Action: Updated tools/unified_labor_action_plan.py to include a STAGE_MINUTES map (midpoints from labor_reduction_map.md), normalize stage keys, annotate flags with ~min, and sort top actions by minutes descending (flagged stages preferred). Soft only; no invented content.
