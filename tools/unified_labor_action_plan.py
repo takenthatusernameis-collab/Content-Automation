@@ -3,8 +3,11 @@
 
 Discovers every tools/*_labor_action_plan.py, executes each (short timeout),
 extracts soft flags and top prioritized actions, and aggregates the highest-priority
-items across stages. Soft only; no invent, no write, no secrets, no dispatch.
-Reduces recurring inspection labor by replacing sequential manual runs with one command.
+items across stages. Prioritization now weights by estimated remaining human minutes
+from the labor reduction map (higher-minute stages surface first). Soft only; no invent,
+no write, no secrets, no dispatch.
+Reduces recurring inspection labor by replacing sequential manual runs with one command
+that surfaces the largest remaining effort first.
 """
 
 from __future__ import annotations
@@ -18,6 +21,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 TIMEOUT = 15
+
+# Midpoint estimates from docs/labor_reduction_map.md (updated 2026-12-16).
+# Used only for soft prioritization of actions; does not invent readiness.
+STAGE_MINUTES = {
+    "script": 9.0,
+    "caption": 4.5,
+    "experiment": 5.0,
+    "thumbnail": 2.0,
+    "metadata": 2.0,
+    "timeline": 2.0,
+    "cards": 2.5,
+    "narration": 15.0,
+    "assembly": 7.5,
+}
 
 
 def discover_plans() -> list[Path]:
@@ -72,6 +89,15 @@ def run_plan(path: Path, packet: Path) -> tuple[int, str]:
         return 1, f"EXCEPTION {type(exc).__name__}: {exc}"
 
 
+def stage_key(stage: str) -> str:
+    """Normalize stage name to key used in STAGE_MINUTES."""
+    s = stage.lower().strip()
+    for key in STAGE_MINUTES:
+        if key in s:
+            return key
+    return s
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Unified soft labor action plan across all stages (no invent, no write)."
@@ -88,12 +114,13 @@ def main() -> int:
     print(f"Packet: {packet}")
     print(f"Discovered plans: {len(plans)}")
     print("Soft only; no invent, no write, no secrets, no dispatch. Hard gates remain elsewhere.")
+    print("Prioritization weights stages by estimated remaining minutes (higher first).")
     print("Do not invent content or treat this summary as proof of readiness.")
     print("=" * 76)
     print()
 
     all_flags: dict[str, list[str]] = {}
-    all_actions: list[tuple[str, str]] = []  # (stage, action)
+    all_actions: list[tuple[str, str, float]] = []  # (stage, action, minutes)
     failures = []
 
     for path in plans:
@@ -105,8 +132,9 @@ def main() -> int:
         flags = extract_flags(out)
         actions = extract_top_actions(out)
         all_flags[stage] = flags
+        minutes = STAGE_MINUTES.get(stage_key(stage), 1.0)
         for a in actions:
-            all_actions.append((stage, a))
+            all_actions.append((stage, a, minutes))
 
     print("## STAGE FLAGS")
     if not all_flags:
@@ -114,32 +142,34 @@ def main() -> int:
     else:
         for stage, flags in sorted(all_flags.items()):
             flag_str = ", ".join(flags) if flags else "none"
-            print(f"- {stage}: {flag_str}")
+            mins = STAGE_MINUTES.get(stage_key(stage), 0.0)
+            print(f"- {stage} (~{mins:.1f} min): {flag_str}")
 
     print()
-    print("## TOP PRIORITIZED ACTIONS (across stages, soft)")
+    print("## TOP PRIORITIZED ACTIONS (across stages, soft; higher estimated minutes first)")
     if not all_actions:
         print("- No strong soft flags detected across stages.")
     else:
-        # Simple prioritization: stages with flags first, then by appearance
-        prioritized = [a for a in all_actions if all_flags.get(a[0])]
-        prioritized = prioritized[:8] or all_actions[:8]
-        for stage, action in prioritized:
-            print(f"- [{stage}] {action}")
+        # Prefer stages that raised flags, sorted by estimated minutes descending
+        flagged = [a for a in all_actions if all_flags.get(a[0])]
+        pool = flagged or all_actions
+        pool.sort(key=lambda x: -x[2])
+        for stage, action, mins in pool[:8]:
+            print(f"- [{stage} ~{mins:.1f}min] {action}")
 
     print()
     print("## RECOMMENDED NEXT")
     if failures:
         print(f"- Some plans failed: {', '.join(failures)}. Review individually.")
     if any(all_flags.values()):
-        print("- Address highest local flags above, then re-run this tool or stage-specific plans.")
+        print("- Address highest-minute stages with flags above first, then re-run this tool or stage-specific plans.")
         print(f"- Individual plans: python3 tools/<stage>_labor_action_plan.py {packet}")
     else:
         print("- Local soft flags clear across stages. Prefer the human OAuth step for publish.")
         print("  python3 tools/oauth_complete_guide.py")
         print("  or docs/HUMAN_PRIORITY.md then three secrets + single execute=true dispatch.")
     print()
-    print("This unified view reduces sequential free-form inspection across stages.")
+    print("This unified view reduces sequential free-form inspection and surfaces largest remaining effort first.")
     print("Soft only. Do not invent media. Primary remaining step remains human OAuth while STALL_OAUTH_IDLE.")
     return 0 if not failures else 1
 
