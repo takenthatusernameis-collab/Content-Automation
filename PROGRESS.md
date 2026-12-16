@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-16T09:18:00Z (Run 1446)
+
+## Latest measurable delta
+- Enhanced tools/unified_labor_action_plan.py to print a soft estimated total remaining minutes (sum of midpoints for stages with flags). Updated contract to lock the new section. Soft only. No invented content. Further reduces future decision/prioritization labor by providing a single remaining-effort number alongside the prioritized list.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~52 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-16T08:20:00Z (Run 1445)
 
 ## Latest measurable delta
