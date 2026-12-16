@@ -4,10 +4,11 @@
 Discovers every tools/*_labor_action_plan.py, executes each (short timeout),
 extracts soft flags and top prioritized actions, and aggregates the highest-priority
 items across stages. Prioritization now weights by estimated remaining human minutes
-from the labor reduction map (higher-minute stages surface first). Soft only; no invent,
+from the labor reduction map (higher-minute stages surface first). Also prints a soft
+estimated total remaining minutes for flagged stages. Soft only; no invent,
 no write, no secrets, no dispatch.
 Reduces recurring inspection labor by replacing sequential manual runs with one command
-that surfaces the largest remaining effort first.
+that surfaces the largest remaining effort first and gives a single remaining-effort number.
 """
 
 from __future__ import annotations
@@ -158,6 +159,17 @@ def main() -> int:
         pool.sort(key=lambda x: -x[2])
         for stage, action, mins in pool[:8]:
             print(f"- [{stage} ~{mins:.1f}min] {action}")
+
+    # Soft total remaining minutes from flagged stages only (midpoints; informational)
+    flagged_minutes = sum(
+        STAGE_MINUTES.get(stage_key(stage), 0.0)
+        for stage, flags in all_flags.items()
+        if flags
+    )
+    print()
+    print("## ESTIMATED REMAINING MINUTES (soft; flagged stages only)")
+    print(f"- Approximate total from stages with soft flags: ~{flagged_minutes:.1f} min")
+    print("- This is a rough planning number only (sum of midpoints for flagged stages). Actual time varies. Does not invent readiness.")
 
     print()
     print("## RECOMMENDED NEXT")
