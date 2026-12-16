@@ -28,6 +28,7 @@ SELF = Path(__file__).name
 # Used only for soft prioritization of actions; does not invent readiness.
 STAGE_MINUTES = {
     "script": 9.0,
+    "research": 6.0,
     "caption": 4.5,
     "experiment": 5.0,
     "thumbnail": 2.0,
