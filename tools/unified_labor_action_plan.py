@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 TIMEOUT = 15
+SELF = Path(__file__).name
 
 # Midpoint estimates from docs/labor_reduction_map.md (updated 2026-12-16).
 # Used only for soft prioritization of actions; does not invent readiness.
@@ -38,7 +39,8 @@ STAGE_MINUTES = {
 
 
 def discover_plans() -> list[Path]:
-    return sorted(TOOLS.glob("*_labor_action_plan.py"))
+    found = sorted(TOOLS.glob("*_labor_action_plan.py"))
+    return [p for p in found if p.name != SELF]
 
 
 def extract_flags(output: str) -> list[str]:
