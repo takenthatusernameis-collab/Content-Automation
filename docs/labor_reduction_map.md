@@ -1,14 +1,15 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-17 (Run 1449).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-17 (Run 1450).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
-**Unified view:** `python3 tools/unified_labor_action_plan.py PACKET` runs all stage plans (including research and post-publish) and aggregates the highest-priority soft flags + actions into one report. Prioritization weights stages by estimated remaining minutes (higher first; post-publish midpoint 5.5 now included) and prints a soft estimated total remaining minutes for flagged stages, further reducing sequential inspection and decision labor.
+**Unified view:** `python3 tools/unified_labor_action_plan.py PACKET` runs all stage plans (including idea, research, and post-publish) and aggregates the highest-priority soft flags + actions into one report. Prioritization weights stages by estimated remaining minutes (higher first) and prints a soft estimated total remaining minutes for flagged stages, further reducing sequential inspection and decision labor.
 
 | Stage | Est. human min | Automation state | Notes |
 |-------|----------------|------------------|-------|
 | Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. |
+| Idea / topic selection | 2–5 | action plan available | idea_labor_action_plan.py flags missing idea.md or incomplete/short fields (topic/problem/mechanism) and surfaces next_topic / apply_idea / spotcheck next steps. Soft only. Feeds research + script. |
 | Research / claim sourcing | 4–8 | action plan available | research_labor_action_plan.py flags missing research.md/sources.md, unfilled Source columns, and surfaces claim_table / package / scan next steps. Soft only. |
 | Post-publish / feedback | 3–8 (once id exists) | action plan available | post_publish_labor_action_plan.py flags missing upload_state.json/feedback_state.json or absent provider_video_id and surfaces after_upload_steps / path_ready / experiment next steps. Soft only. |
 | Captions spot-check | 3–6 | action plan available | caption_labor_action_plan.py flags timing, length, overlap, empty cues. |
