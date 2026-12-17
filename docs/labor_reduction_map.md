@@ -1,15 +1,16 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-16 (Run 1447).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-17 (Run 1448).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
-**Unified view:** `python3 tools/unified_labor_action_plan.py PACKET` runs all stage plans (including research) and aggregates the highest-priority soft flags + actions into one report. Prioritization weights stages by estimated remaining minutes (higher first) and prints a soft estimated total remaining minutes for flagged stages, further reducing sequential inspection and decision labor.
+**Unified view:** `python3 tools/unified_labor_action_plan.py PACKET` runs all stage plans (including research and post-publish) and aggregates the highest-priority soft flags + actions into one report. Prioritization weights stages by estimated remaining minutes (higher first) and prints a soft estimated total remaining minutes for flagged stages, further reducing sequential inspection and decision labor.
 
 | Stage | Est. human min | Automation state | Notes |
 |-------|----------------|------------------|-------|
 | Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. |
 | Research / claim sourcing | 4–8 | action plan available | research_labor_action_plan.py flags missing research.md/sources.md, unfilled Source columns, and surfaces claim_table / package / scan next steps. Soft only. |
+| Post-publish / feedback | 3–8 (once id exists) | action plan available | post_publish_labor_action_plan.py flags missing upload_state.json/feedback_state.json or absent provider_video_id and surfaces after_upload_steps / path_ready / experiment next steps. Soft only. |
 | Captions spot-check | 3–6 | action plan available | caption_labor_action_plan.py flags timing, length, overlap, empty cues. |
 | Experiment decide | 3–7 | action plan available | experiment_labor_action_plan.py surfaces baseline/decision readiness after real metrics exist. |
 | Thumbnail review | 1–3 | action plan available | thumbnail_labor_action_plan.py (or equivalent spotcheck) for visual + text checks. |
