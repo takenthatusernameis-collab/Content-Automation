@@ -33,6 +33,7 @@ STAGE_MINUTES = {
     "caption": 4.5,
     "experiment": 5.0,
     "idea": 3.5,
+    "qa": 3.5,
     "thumbnail": 2.0,
     "metadata": 2.0,
     "timeline": 2.0,
