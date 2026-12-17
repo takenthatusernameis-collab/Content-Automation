@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-17T07:20:00Z (Run 1449)
+
+## Latest measurable delta
+- Updated tools/unified_labor_action_plan.py STAGE_MINUTES to include post_publish (~5.5 min) and normalized stage_key matching. Updated labor_reduction_map.md note. Soft only. No invented content. Makes the aggregator correctly weight the post-publish stage for prioritization and estimated remaining minutes once a private video id exists.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~53 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-17T07:13:00Z (Run 1448)
 
 ## Latest measurable delta
