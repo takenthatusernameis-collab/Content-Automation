@@ -22,16 +22,16 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md (now with idea stage + research + post-publish + minutes-weighted unified aggregator) or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: idea_labor_action_plan.py for early topic/idea review; post-publish weighting; research plan. Individual stage plans cover idea, script, narration, cards, timeline, metadata, experiment, thumbnail, caption, assembly, research, post-publish. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md (now with qa stage + idea + research + post-publish + minutes-weighted unified aggregator) or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: qa_labor_action_plan.py for media QA interpretation; idea_labor_action_plan.py; post-publish weighting. Individual stage plans cover idea, script, narration, cards, timeline, metadata, experiment, thumbnail, caption, assembly, research, post-publish, qa. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
+2026-12-17T10:15:00Z (Run 1451)
+Added qa_labor_action_plan.py + contract as new capability for media QA / readiness stage (invokes media_qa, extracts FAILs, surfaces prioritized actions). Updated labor map and unified STAGE_MINUTES (qa ~3.5). Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step.
+
 2026-12-17T09:20:00Z (Run 1450)
 Added idea_labor_action_plan.py + contract as new capability for idea/topic stage (flags missing idea.md or incomplete fields; surfaces next commands). Updated labor map and unified STAGE_MINUTES (idea ~3.5). Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step.
-
-2026-12-17T07:20:00Z (Run 1449)
-Updated unified_labor_action_plan.py to weight post_publish stage (~5.5 min) in prioritization and estimated remaining minutes. Improved stage_key normalization. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step.
 
 Older next actions live in `docs/next_archive.md`.
 
