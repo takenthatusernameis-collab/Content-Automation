@@ -1,10 +1,12 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-17 (Run 1451).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-17 (Run 1452).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
 **Unified view:** `python3 tools/unified_labor_action_plan.py PACKET` runs all stage plans (including idea, research, post-publish, and qa) and aggregates the highest-priority soft flags + actions into one report. Prioritization weights stages by estimated remaining minutes (higher first) and prints a soft estimated total remaining minutes for flagged stages, further reducing sequential inspection and decision labor.
+
+**Portfolio view:** `python3 tools/portfolio_labor_summary.py` (or with `--videos PATH`) scans packet directories under videos/ (excluding _template), applies lightweight presence flags, estimates remaining minutes, and surfaces highest-effort packets first. Soft only. Use for multi-packet planning once the queue grows; fall back to unified or stage-specific plans for detail.
 
 | Stage | Est. human min | Automation state | Notes |
 |-------|----------------|------------------|-------|
