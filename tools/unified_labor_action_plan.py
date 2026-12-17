@@ -24,11 +24,12 @@ TOOLS = ROOT / "tools"
 TIMEOUT = 15
 SELF = Path(__file__).name
 
-# Midpoint estimates from docs/labor_reduction_map.md (updated 2026-12-16).
+# Midpoint estimates from docs/labor_reduction_map.md (updated 2026-12-17).
 # Used only for soft prioritization of actions; does not invent readiness.
 STAGE_MINUTES = {
     "script": 9.0,
     "research": 6.0,
+    "post_publish": 5.5,
     "caption": 4.5,
     "experiment": 5.0,
     "thumbnail": 2.0,
@@ -95,9 +96,9 @@ def run_plan(path: Path, packet: Path) -> tuple[int, str]:
 
 def stage_key(stage: str) -> str:
     """Normalize stage name to key used in STAGE_MINUTES."""
-    s = stage.lower().strip()
+    s = stage.lower().strip().replace(" ", "_")
     for key in STAGE_MINUTES:
-        if key in s:
+        if key in s or s in key:
             return key
     return s
 
