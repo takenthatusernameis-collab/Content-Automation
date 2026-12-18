@@ -8,8 +8,8 @@ no secrets, no dispatch.
 Reduces future sequential inspection labor once multiple packets exist by surfacing which
 packets have the largest remaining effort first.
 
-STAGE_MINUTES now sourced from labor_estimates.get_action_plan_stage_minutes() so the
-midpoints stay in sync with the shared map-derived estimates (reduces drift).
+Now uses labor_estimates.estimate_remaining() for minute calculations so portfolio totals
+stay consistent with unified/stage plans and the shared map-derived midpoints (reduces drift).
 """
 
 from __future__ import annotations
@@ -18,13 +18,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from labor_estimates import get_action_plan_stage_minutes
+from labor_estimates import estimate_remaining
 
 ROOT = Path(__file__).resolve().parents[1]
 VIDEOS = ROOT / "videos"
-
-# Midpoint estimates shared via labor_estimates (updated from map). Soft prioritization only.
-STAGE_MINUTES = get_action_plan_stage_minutes()
 
 
 def _is_packet(path: Path) -> bool:
@@ -60,38 +57,11 @@ def _soft_flags_for_packet(packet: Path) -> list[str]:
         flags.append("missing_vo_session")
     if not (packet / "experiment_baseline.json").is_file() and not (packet / "experiment_notes.md").is_file():
         flags.append("missing_experiment_prep")
+    if not (packet / "media_qa.txt").is_file() and not (packet / "qa_report.md").is_file():
+        flags.append("missing_qa")
+    if not (packet / "upload_state.json").is_file() and not (packet / "feedback_state.json").is_file():
+        flags.append("missing_post_publish_state")
     return flags
-
-
-def _estimated_minutes(flags: list[str]) -> float:
-    # Rough mapping of common flags to stages (soft)
-    minutes = 0.0
-    if any("idea" in f for f in flags):
-        minutes += STAGE_MINUTES["idea"]
-    if any("script" in f for f in flags):
-        minutes += STAGE_MINUTES["script"]
-    if any("research" in f for f in flags):
-        minutes += STAGE_MINUTES["research"]
-    if any("vo" in f or "narration" in f for f in flags):
-        minutes += STAGE_MINUTES["narration"]
-    if any("cards" in f for f in flags):
-        minutes += STAGE_MINUTES["cards"]
-    if any("export" in f or "assembly" in f for f in flags):
-        minutes += STAGE_MINUTES["assembly"]
-    if any("qa" in f for f in flags):
-        minutes += STAGE_MINUTES["qa"]
-    if any("caption" in f for f in flags):
-        minutes += STAGE_MINUTES["caption"]
-    if any("thumbnail" in f for f in flags):
-        minutes += STAGE_MINUTES["thumbnail"]
-    if any("publish" in f or "metadata" in f for f in flags):
-        minutes += STAGE_MINUTES["metadata"]
-    if any("experiment" in f for f in flags):
-        minutes += STAGE_MINUTES["experiment"]
-    # Always include a small baseline if any flags
-    if flags and minutes == 0:
-        minutes = 2.0
-    return minutes
 
 
 def main() -> int:
@@ -108,7 +78,7 @@ def main() -> int:
     print("PORTFOLIO LABOR SUMMARY (soft aggregated remaining effort across packets)")
     print(f"Videos dir: {videos}")
     print("Soft only; no invent, no write, no secrets, no dispatch. Hard gates remain elsewhere.")
-    print("Lightweight presence checks only; use unified_labor_action_plan.py for detailed per-packet plans.")
+    print("Uses shared estimate_remaining() for consistent minutes; use unified_labor_action_plan.py for detailed per-packet plans.")
     print("=" * 76)
     print()
 
@@ -122,21 +92,23 @@ def main() -> int:
     summaries = []
     for packet in packets:
         flags = _soft_flags_for_packet(packet)
-        mins = _estimated_minutes(flags)
-        summaries.append((packet.name, flags, mins))
+        remaining = estimate_remaining(packet)
+        mins = sum(item[1] for item in remaining)
+        summaries.append((packet.name, flags, mins, remaining))
 
     # Sort by estimated minutes descending
     summaries.sort(key=lambda x: -x[2])
 
     print("## PACKETS (highest estimated remaining minutes first)")
     total_mins = 0.0
-    for name, flags, mins in summaries:
+    for name, flags, mins, remaining in summaries:
         flag_str = ", ".join(flags) if flags else "none (lightweight)"
-        print(f"- {name} (~{mins:.1f} min): {flag_str}")
+        top_stages = ", ".join(f"{k}({m:.1f})" for k, m, _, _ in remaining[:3]) if remaining else "none"
+        print(f"- {name} (~{mins:.1f} min; top: {top_stages}): {flag_str}")
         total_mins += mins
 
     print()
-    print("## ESTIMATED TOTAL REMAINING MINUTES (soft; lightweight flags only)")
+    print("## ESTIMATED TOTAL REMAINING MINUTES (soft; shared estimate_remaining)")
     print(f"- Approximate portfolio total: ~{total_mins:.1f} min")
     print("- Rough planning number only. Actual time varies. Does not invent readiness.")
     print("- Detailed stage plans: python3 tools/unified_labor_action_plan.py PACKET")
