@@ -58,6 +58,17 @@ def _soft_flags_for_packet(packet: Path) -> list[str]:
         flags.append("no_cards_dir")
     if not (packet / "export" / "master.mp4").is_file():
         flags.append("no_export_master")
+    # Additional lightweight text/media presence for better estimates
+    if not (packet / "publish.md").is_file():
+        flags.append("missing_publish.md")
+    if not (packet / "captions.srt").is_file() and not (packet / "captions.md").is_file():
+        flags.append("missing_captions")
+    if not (packet / "thumbnail.png").is_file() and not (packet / "thumbnail.md").is_file():
+        flags.append("missing_thumbnail")
+    if not (packet / "vo_session.md").is_file():
+        flags.append("missing_vo_session")
+    if not (packet / "experiment_baseline.json").is_file() and not (packet / "experiment_notes.md").is_file():
+        flags.append("missing_experiment_prep")
     return flags
 
 
@@ -78,6 +89,14 @@ def _estimated_minutes(flags: list[str]) -> float:
         minutes += STAGE_MINUTES["assembly"]
     if any("qa" in f for f in flags):
         minutes += STAGE_MINUTES["qa"]
+    if any("caption" in f for f in flags):
+        minutes += STAGE_MINUTES["caption"]
+    if any("thumbnail" in f for f in flags):
+        minutes += STAGE_MINUTES["thumbnail"]
+    if any("publish" in f or "metadata" in f for f in flags):
+        minutes += STAGE_MINUTES["metadata"]
+    if any("experiment" in f for f in flags):
+        minutes += STAGE_MINUTES["experiment"]
     # Always include a small baseline if any flags
     if flags and minutes == 0:
         minutes = 2.0
