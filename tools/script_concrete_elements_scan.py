@@ -158,9 +158,9 @@ def main() -> int:
         print("- Concrete-element signals look present. Focus on mechanism grounding and anti-slop.")
     else:
         if "missing_worked_example" in flags:
-            print("- Add at least one concrete worked example or scene ("for example", next-morning scene).")
+            print("- Add at least one concrete worked example or scene (for example, next-morning scene).")
         if "missing_distinction" in flags:
-            print("- Add a distinction ("instead of", "rather than", "not the surface feeling").")
+            print("- Add a distinction (instead of, rather than, not the surface feeling).")
         if "missing_failure_mode" in flags:
             print("- Add a short failure-mode scene (what repeats when the mechanism is missing).")
         if "missing_operational_test" in flags:
