@@ -237,6 +237,8 @@ def main() -> int:
     for name, c in counts.items():
         print(f"- {name}: {c}")
     print(f"Soft concrete flags: {', '.join(cflags) if cflags else 'none'}")
+    # Standard Soft flags line so unified_labor_action_plan.py aggregates the highest-labor originality signals
+    print(f"Soft flags: {', '.join(cflags) if cflags else 'none'}")
     print()
 
     mech = "the written default"
