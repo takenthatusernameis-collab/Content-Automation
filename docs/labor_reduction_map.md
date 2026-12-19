@@ -1,6 +1,6 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-18 (Run 1456).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-19 (Run 1459).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
@@ -10,7 +10,7 @@ All listed stages now have a soft prioritized labor-action-plan tool + contract 
 
 | Stage | Est. human min | Automation state | Notes |
 |-------|----------------|------------------|-------|
-| Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. New: script_concrete_elements_scan.py adds soft flags (Run 1456); integrated into script_labor_action_plan.py so one command surfaces them (Run 1457). |
+| Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. New: script_concrete_elements_scan.py adds soft flags (Run 1456); integrated into script_labor_action_plan.py so one command surfaces them (Run 1457). Run 1459: concrete_gap_filler.py prints missing flags with ready checklist items. |
 | Idea / topic selection | 2–5 | action plan available | idea_labor_action_plan.py flags missing idea.md or incomplete/short fields (topic/problem/mechanism) and surfaces next_topic / apply_idea / spotcheck next steps. Soft only. Feeds research + script. |
 | Research / claim sourcing | 4–8 | action plan available | research_labor_action_plan.py flags missing research.md/sources.md, unfilled Source columns, and surfaces claim_table / package / scan next steps. Soft only. |
 | Post-publish / feedback | 3–8 (once id exists) | action plan available | post_publish_labor_action_plan.py flags missing upload_state.json/feedback_state.json or absent provider_video_id and surfaces after_upload_steps / path_ready / experiment next steps. Soft only. |
