@@ -22,13 +22,13 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added tools/concrete_gap_filler.py that prints missing concrete originality flags with ready mechanism-grounded checklist items. Individual stage plans cover idea, script, narration, cards, timeline, metadata, experiment, thumbnail, caption, assembly, research, post-publish, qa. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: centralized concrete-element patterns into tools/concrete_elements.py so the three script originality tools stay in sync. Individual stage plans cover idea, script, narration, cards, timeline, metadata, experiment, thumbnail, caption, assembly, research, post-publish, qa. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
-2026-12-19T10:21:00Z (Run 1459)
-Added tools/concrete_gap_filler.py: soft tool that turns missing concrete originality flags into ready checklist items from expansion_checklists (mechanism-grounded). Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
+2026-12-19T11:45:00Z (Run 1460)
+Centralized concrete-element pattern lists and flag logic into tools/concrete_elements.py. Updated the three consuming tools (scan, labor plan, gap filler) to import from it. Added concrete_gap_filler_contract.py. Eliminates drift risk on the highest-labor originality signals. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
 
 Older next actions live in `docs/next_archive.md`.
 
