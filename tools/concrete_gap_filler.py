@@ -2,10 +2,10 @@
 """Print only the missing concrete-element gaps with mechanism-grounded checklist items.
 
 Reads draft.md or script.md, computes the same soft concrete flags as
-script_labor_action_plan.py / script_concrete_elements_scan.py, then for each
-missing flag prints the exact non-invented expansion checklist elements from
-expansion_checklists.checklist_for so the human or agent can focus solely on
-the gaps that matter for originality.
+script_labor_action_plan.py / script_concrete_elements_scan.py (via shared
+concrete_elements module), then for each missing flag prints the exact
+non-invented expansion checklist elements from expansion_checklists.checklist_for
+so the human or agent can focus solely on the gaps that matter for originality.
 
 Soft only; no invented lines, no file writes, no secrets.
 Reduces free-form originality work on the highest-labor script stages by
@@ -15,7 +15,6 @@ turning the flag list into a ready checklist.
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
@@ -23,6 +22,7 @@ try:
     from expansion_checklists import checklist_for
     from idea_utils import extract as extract_idea
     from phrase_utils import spoken_words
+    from concrete_elements import concrete_flags
 except ImportError:
     # Fallbacks for isolated run
     def checklist_for(heading: str, mech: str) -> list[str]:
@@ -31,14 +31,8 @@ except ImportError:
         return "", "", ""
     def spoken_words(text: str) -> str:
         return text
-
-# Same patterns as the integrated scan (keep in sync conceptually)
-EXAMPLE_PATTERNS = (r"\bfor example\b", r"\bfor instance\b", r"\bworked example\b", r"\bsay you\b", r"\bimagine you\b", r"\bthe next morning\b")
-DISTINCTION_PATTERNS = (r"\binstead of\b", r"\brather than\b", r"\bvs\.?\b", r"\bversus\b", r"\bnot the\b", r"\bdifferent from\b")
-FAILURE_PATTERNS = (r"\bfailure\b", r"\bwhen (it|this|the) (is )?missing\b", r"\bwhat repeats\b", r"\bstall starts\b", r"\bdelay starts\b", r"\bthe list stays\b")
-TEST_PATTERNS = (r"\boperational (check|test)\b", r"\bsame day\b", r"\bwhat success looks like\b", r"\btrack the next day\b", r"\bunder two minutes\b")
-LOCATION_PATTERNS = (r"\btop of (the )?(list|document|page)\b", r"\bnote app\b", r"\bsticky\b", r"\bfile or note\b", r"\bdevice you already\b")
-NUMBER_PATTERNS = (r"\b\d+\s*(minute|min|second|hour)\b", r"\b\d+\s*(word|words)\b", r"\b\d+%\b")
+    def concrete_flags(body: str) -> list[str]:
+        return ["missing_worked_example"]  # minimal fallback
 
 FLAG_TO_KIND = {
     "missing_worked_example": "beat",
@@ -48,26 +42,6 @@ FLAG_TO_KIND = {
     "missing_specific_location": "place",
     "missing_number_or_time": "beat",
 }
-
-def _count(patterns, text: str) -> int:
-    return sum(len(re.findall(p, text, flags=re.I)) for p in patterns)
-
-def concrete_flags(body: str) -> list[str]:
-    low = body.lower()
-    flags = []
-    if _count(EXAMPLE_PATTERNS, low) < 1:
-        flags.append("missing_worked_example")
-    if _count(DISTINCTION_PATTERNS, low) < 1:
-        flags.append("missing_distinction")
-    if _count(FAILURE_PATTERNS, low) < 1:
-        flags.append("missing_failure_mode")
-    if _count(TEST_PATTERNS, low) < 1:
-        flags.append("missing_operational_test")
-    if _count(LOCATION_PATTERNS, low) < 1:
-        flags.append("missing_specific_location")
-    if _count(NUMBER_PATTERNS, low) < 1:
-        flags.append("missing_number_or_time")
-    return flags
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Missing concrete gaps + ready checklist (soft, no invent)")
