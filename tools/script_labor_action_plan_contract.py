@@ -3,8 +3,8 @@
 
 Verifies the tool can be imported, produces structured output for a known packet,
 does not invent content or write files, and surfaces prioritized deltas,
-structure, anti-slop, cadence, mechanism-grounded actions, and no-invent declaration.
-Soft only. Exit 0 on PASS.
+structure, anti-slop, cadence, concrete-element signals, mechanism-grounded actions,
+and no-invent declaration. Soft only. Exit 0 on PASS.
 """
 
 from __future__ import annotations
@@ -49,6 +49,7 @@ def main() -> int:
         fail(failures, "TOTAL" in out, "must report total words")
         fail(failures, "Structure:" in out, "must report structure (Hook/Payoff/CTA/Beats)")
         fail(failures, "Anti-slop" in out, "must report anti-slop hits")
+        fail(failures, "CONCRETE ELEMENTS" in out, "must report concrete-element signals")
         fail(failures, "PRIORITIZED ACTIONS" in out, "must have prioritized actions section")
         fail(failures, "RECOMMENDED NEXT" in out, "must have recommended next commands")
         fail(

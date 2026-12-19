@@ -2,9 +2,9 @@
 """Print a prioritized action plan for the two highest-labor script stages.
 
 Combines precise midpoint deltas from word_bands, structure presence,
-anti-slop hits, and cadence hints into one soft report with copy-paste
-next commands. Prefers draft.md then script.md. Does not invent content,
-rewrite files, or call YouTube. Soft informational only.
+anti-slop hits, cadence hints, and concrete-element signals into one soft
+report with copy-paste next commands. Prefers draft.md then script.md.
+Does not invent content, rewrite files, or call YouTube. Soft informational only.
 
 Reduces recurring human minutes on Script draft + originality and Script
 final / expand by replacing several separate tool runs with one focused
@@ -71,9 +71,65 @@ except ImportError:
     def extract_idea(text: str):
         return "", "", ""
 
+# Concrete-element patterns (shared intent with script_concrete_elements_scan.py)
+EXAMPLE_PATTERNS = (
+    r"\bfor example\b", r"\bfor instance\b", r"\bworked example\b",
+    r"\bsay you\b", r"\bimagine you\b", r"\bthe next morning\b",
+)
+DISTINCTION_PATTERNS = (
+    r"\binstead of\b", r"\brather than\b", r"\bvs\.?\b", r"\bversus\b",
+    r"\bnot the\b", r"\bdifferent from\b",
+)
+FAILURE_PATTERNS = (
+    r"\bfailure\b", r"\bwhen (it|this|the) (is )?missing\b",
+    r"\bwhat repeats\b", r"\bstall starts\b", r"\bdelay starts\b", r"\bthe list stays\b",
+)
+TEST_PATTERNS = (
+    r"\boperational (check|test)\b", r"\bsame day\b",
+    r"\bwhat success looks like\b", r"\btrack the next day\b", r"\bunder two minutes\b",
+)
+LOCATION_PATTERNS = (
+    r"\btop of (the )?(list|document|page)\b", r"\bnote app\b",
+    r"\bsticky\b", r"\bfile or note\b", r"\bdevice you already\b",
+)
+NUMBER_PATTERNS = (
+    r"\b\d+\s*(minute|min|second|hour)\b", r"\b\d+\s*(word|words)\b", r"\b\d+%\b",
+)
+
+def _count_patterns(patterns: tuple[str, ...], text: str) -> int:
+    total = 0
+    for p in patterns:
+        total += len(re.findall(p, text, flags=re.I))
+    return total
+
+def concrete_flags(body: str) -> tuple[dict[str, int], list[str]]:
+    low = body.lower()
+    counts = {
+        "worked_examples": _count_patterns(EXAMPLE_PATTERNS, low),
+        "distinctions": _count_patterns(DISTINCTION_PATTERNS, low),
+        "failure_modes": _count_patterns(FAILURE_PATTERNS, low),
+        "operational_tests": _count_patterns(TEST_PATTERNS, low),
+        "specific_locations": _count_patterns(LOCATION_PATTERNS, low),
+        "numbers_times": _count_patterns(NUMBER_PATTERNS, low),
+    }
+    flags = []
+    if counts["worked_examples"] < 1:
+        flags.append("missing_worked_example")
+    if counts["distinctions"] < 1:
+        flags.append("missing_distinction")
+    if counts["failure_modes"] < 1:
+        flags.append("missing_failure_mode")
+    if counts["operational_tests"] < 1:
+        flags.append("missing_operational_test")
+    if counts["specific_locations"] < 1:
+        flags.append("missing_specific_location")
+    if counts["numbers_times"] < 1:
+        flags.append("missing_number_or_time")
+    return counts, flags
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Prioritized soft action plan for highest-labor script stages (deltas + structure + quality; no invent)."
+        description="Prioritized soft action plan for highest-labor script stages (deltas + structure + quality + concrete; no invent)."
     )
     parser.add_argument("packet", type=Path, help="Packet folder")
     args = parser.parse_args()
@@ -97,7 +153,7 @@ def main() -> int:
         print("SCRIPT_UNPARSEABLE (no ## sections)")
         return 1
 
-    print("SCRIPT LABOR ACTION PLAN (soft prioritized deltas + structure + quality; highest-labor stages)")
+    print("SCRIPT LABOR ACTION PLAN (soft prioritized deltas + structure + quality + concrete elements; highest-labor stages)")
     print(f"Packet: {packet}")
     print(f"Source: {source}")
     print("Targets from docs/format.md via word_bands.py: Hook 20-35, Payoff 40-70, Beats 140-220, CTA 40-80, total 900-1500.")
@@ -175,6 +231,14 @@ def main() -> int:
         print("Cadence: no strong soft signals.")
     print()
 
+    # Concrete elements (integrated from scan for single-command highest-labor view)
+    counts, cflags = concrete_flags(body)
+    print("## CONCRETE ELEMENTS (soft originality signals; integrated)")
+    for name, c in counts.items():
+        print(f"- {name}: {c}")
+    print(f"Soft concrete flags: {', '.join(cflags) if cflags else 'none'}")
+    print()
+
     mech = "the written default"
     idea_path = packet / "idea.md"
     if idea_path.is_file():
@@ -208,6 +272,20 @@ def main() -> int:
     if cadence_note:
         print("- Vary sentence length / reduce repeated bigrams.")
 
+    if cflags:
+        if "missing_worked_example" in cflags:
+            print("- Add at least one concrete worked example or scene.")
+        if "missing_distinction" in cflags:
+            print("- Add a distinction (instead of / rather than / not the surface).")
+        if "missing_failure_mode" in cflags:
+            print("- Add a short failure-mode scene (what repeats when mechanism is missing).")
+        if "missing_operational_test" in cflags:
+            print("- Add an operational check or same-day test.")
+        if "missing_specific_location" in cflags:
+            print("- Name a specific location the viewer already uses.")
+        if "missing_number_or_time" in cflags:
+            print("- Include at least one concrete number or time bound.")
+
     print()
     print("## RECOMMENDED NEXT (copy-paste ready)")
     p = str(packet)
@@ -216,10 +294,10 @@ def main() -> int:
     print(f"- detailed deltas: python3 tools/draft_expansion_planner.py {p}")
     print(f"- per-beat checklist: python3 tools/draft_beat_expansion_starter.py {p}")
     print(f"- focused spotcheck: python3 tools/script_focus_spotcheck.py {p}")
-    if hits:
+    if hits or cflags:
         print(f"- quality revision coach: python3 tools/quality_revision_coach.py {p}")
     print(f"- coach/progress: python3 tools/draft_expansion_coach.py {p}")
-    if not hits and not cadence_note and total_status == "OK":
+    if not hits and not cadence_note and total_status == "OK" and not cflags:
         print(f"- pre-apply: python3 tools/draft_pre_apply_coach.py {p}")
     print()
     print("These targets reduce free-form padding time. Prefer concrete actions over slogans.")
