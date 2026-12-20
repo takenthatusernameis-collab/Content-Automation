@@ -1,6 +1,6 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-20 (Run 1461).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-20 (Run 1462).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
@@ -10,7 +10,7 @@ All listed stages now have a soft prioritized labor-action-plan tool + contract 
 
 | Stage | Est. human min | Automation state | Notes |
 |-------|----------------|------------------|-------|
-| Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. script_concrete_elements_scan.py + concrete_gap_filler.py surface originality flags. Run 1460: concrete-element patterns and flag logic centralized in tools/concrete_elements.py so the three tools stay in sync (eliminates drift risk). |
+| Script draft + originality / Script final | 6–18 / 4–12 | action plan available | Highest recurring. script_labor_action_plan.py consolidates word-band deltas, structure, anti-slop, cadence + mechanism-grounded checklists. script_concrete_elements_scan.py + concrete_gap_filler.py surface originality flags. Run 1460: concrete-element patterns and flag logic centralized in tools/concrete_elements.py so the three tools stay in sync (eliminates drift risk). Run 1462: script_outline_from_sources.py turns idea + research claims into a soft outline skeleton with concrete-element placeholders, reducing blank-page start. |
 | Idea / topic selection | 2–5 | action plan available | idea_labor_action_plan.py flags missing idea.md or incomplete/short fields (topic/problem/mechanism) and surfaces next_topic / apply_idea / spotcheck next steps. Soft only. Feeds research + script. |
 | Research / claim sourcing | 4–8 | action plan available | research_labor_action_plan.py flags missing research.md/sources.md, unfilled Source columns, and surfaces claim_table / package / scan next steps. Soft only. Run 1461: research_gap_filler.py surfaces specific unfilled Source rows + ready commands, further reducing inspection. |
 | Post-publish / feedback | 3–8 (once id exists) | action plan available | post_publish_labor_action_plan.py flags missing upload_state.json/feedback_state.json or absent provider_video_id and surfaces after_upload_steps / path_ready / experiment next steps. Soft only. |
