@@ -22,13 +22,13 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added script_outline_from_sources.py to turn idea + research into a soft outline skeleton for the highest-labor script stage. Individual stage plans cover idea, script, narration, cards, timeline, metadata, experiment, thumbnail, caption, assembly, research, post-publish, qa. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added script_claim_mapper.py to map research claims to outline sections for the highest-labor script stage. Individual stage plans cover idea, script, narration, cards, timeline, metadata, experiment, thumbnail, caption, assembly, research, post-publish, qa. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
-2026-12-20T11:30:00Z (Run 1462)
-Added tools/script_outline_from_sources.py and contract. Soft tool that extracts topic/problem/mechanism + sample claims and prints a structured outline skeleton with concrete-element placeholders. Reduces blank-page labor on the highest recurring script stage. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
+2026-12-20T11:25:00Z (Run 1463)
+Added tools/script_claim_mapper.py and contract. Soft tool that extracts topic/problem/mechanism + sample claims and maps each claim to a suggested outline section with non-invented expansion notes. Reduces claim-to-structure mapping labor on the highest recurring script stage. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
 
 Older next actions live in `docs/next_archive.md`.
 
