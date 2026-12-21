@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-21T15:45:00Z (Run 1469)
+
+## Latest measurable delta
+- Added tools/script_draft_progress_checker.py and script_draft_progress_checker_contract.py. Soft tool that parses draft.md WORDS sections, counts words vs targets, flags unused claims, and prints guiding questions for short/ungrounded sections. No invented prose. Reduces mid-draft checking and expansion-decision labor on the highest recurring script stage (6–18 min), compounding across every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-21T14:30:00Z (Run 1468)
 
 ## Latest measurable delta
