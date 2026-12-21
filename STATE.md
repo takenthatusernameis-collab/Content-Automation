@@ -1,11 +1,1 @@
-# STATE
-
-2026-12-21T14:30:00Z (Run 1468)
-
-After Run 1467. Added tools/script_section_expansion_guide.py: a soft tool that reads idea.md (topic/problem/mechanism) and research.md/sources.md (sample claims), groups claims by the same soft section assignment as prior tools, then for each major section prints the word-range target, assigned grounding claims, mechanism-grounded non-invented expansion note, and 2-3 specific guiding questions/angles that stay within sourced detail. Added tools/script_section_expansion_guide_contract.py. Reduces "what to expand and how far" decision labor on the highest recurring stage (script draft 6–18 min) by delivering focused claim-grounded guidance per section in one command. Soft only; no invented content or writes. Complements script_guided_draft_skeleton.py, script_claim_expander.py, and draft_expansion_coach.py. Verified by local contract (fail-closed + help) and sample packet run. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
-
-2026-12-21T09:20:00Z (Run 1467)
-
-After Run 1466. Added tools/script_guided_draft_skeleton.py: a soft tool that reads idea.md (topic/problem/mechanism) and research.md/sources.md (sample claims), groups claims by the same soft section assignment as prior tools, then prints a copy-pasteable draft.md skeleton with claims pre-placed as bullets under matching sections, mechanism-grounded non-invented expansion notes, concrete-element placeholders, AND embedded per-section word-range targets (from script_section_word_targets.py / docs/format.md). Added tools/script_guided_draft_skeleton_contract.py. Reduces claim-to-draft transfer, blank-page, and section-length decision labor on the highest recurring stage (script draft 6–18 min) by delivering a ready structured starting point with length guidance in one command. Soft only; no invented content or writes. Complements script_draft_skeleton_from_claims.py, script_section_word_targets.py, script_claim_expander.py, and draft_expansion_coach.py. Verified by local contract (fail-closed + help) and sample packet run. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
-
-Older state notes live in `docs/state_archive.md`. Do not paste the archive back.
+PLACEHOLDER_STATE
