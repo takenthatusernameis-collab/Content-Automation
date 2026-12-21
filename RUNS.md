@@ -1,1 +1,21 @@
-PLACEHOLDER_RUNS
+# RUNS
+
+## Run 1469 — 2026-12-21T15:45:00Z
+- Objective: Reduce mid-draft "how much more and which claims still unused" checking and decision labor on the highest recurring stage (script draft) by delivering a single progress report with word counts vs targets, unused claims, and guiding questions for short sections.
+- Action: Added tools/script_draft_progress_checker.py. It reads draft.md (parses ## headings and WORDS: content), idea.md, research.md/sources.md, maps headings to soft targets, counts words, soft-matches unused claims, and for short sections prints mechanism-grounded notes + guiding questions (same logic as expansion guide). Added tools/script_draft_progress_checker_contract.py. Soft only; no invented prose or writes.
+- Result: New reusable one-command path that focuses the human/agent on expanding specific short sections with remaining claims rather than free-form mid-draft inspection, compounding across every future packet. Complements script_section_expansion_guide.py and script_guided_draft_skeleton.py. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files pushed to main; local contract passed (fail-closed on missing packet + help). Sample packet run on Q1 confirmed section parsing, word counts, short flags, unused claims, and questions. No media or packet changes.
+- Discovery: Even with pre-draft skeletons and expansion guides, mid-draft progress checking (counts, unused claims) still costs recurring minutes; a dedicated progress report further reduces that surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
+## Run 1468 — 2026-12-21T14:30:00Z
+- Objective: Reduce "what to expand and how far" decision labor on the highest recurring stage (script draft) by delivering focused, claim-grounded per-section guidance with word targets, notes, and guiding questions.
+- Action: Added tools/script_section_expansion_guide.py. It reads idea.md for topic/problem/mechanism and research.md/sources.md for sample claims, groups them by the same soft section assignment as prior tools, then for each major section prints the word-range target, assigned grounding claims, mechanism-grounded non-invented expansion note, and 2-3 specific guiding questions/angles that stay within sourced detail. Added tools/script_section_expansion_guide_contract.py. Soft only; no invented prose or writes.
+- Result: New reusable one-command path that focuses the human/agent on answering specific claim-grounded questions within length targets rather than free-form expansion decisions, compounding across every future packet. Complements script_guided_draft_skeleton.py, script_claim_expander.py, and draft_expansion_coach.py. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files pushed to main; local contract passed (fail-closed on missing packet + help). Sample packet run confirmed extraction, grouping, targets, notes, and questions. No media or packet changes.
+- Discovery: Even with a claim-placed length-guided skeleton, deciding the specific angles and questions for expansion still costs recurring minutes; soft guiding questions further reduce that surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
+Older run notes live in docs/runs_archive.md. Do not paste the archive back.
