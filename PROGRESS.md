@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-22T17:20:00Z (Run 1475)
+
+## Latest measurable delta
+- Added tools/thumbnail_full_check.py and thumbnail_full_check_contract.py. Soft combined tool that finds thumbnail files, extracts size/dimensions/aspect/mode, flags missing/too_large/too_small/not_16_9/non_preferred/below_min/unreadable, summarizes, and prints recommended next tools. No invented content. Reduces thumbnail review labor (1–3 min) that feeds the publish path, compounding across every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-22T17:00:00Z (Run 1474)
 
 ## Latest measurable delta
