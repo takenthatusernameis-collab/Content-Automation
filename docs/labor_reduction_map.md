@@ -1,6 +1,6 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-22 (Run 1472).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-22 (Run 1473).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
@@ -18,7 +18,7 @@ All listed stages now have a soft prioritized labor-action-plan tool + contract 
 | Captions spot-check | 3–6 | action plan available | caption_labor_action_plan.py flags timing, length, overlap, empty cues. |
 | Experiment decide | 3–7 | action plan available | experiment_labor_action_plan.py surfaces baseline/decision readiness after real metrics exist. |
 | Thumbnail review | 1–3 | action plan available | thumbnail_labor_action_plan.py (or equivalent spotcheck) for visual + text checks. |
-| Metadata | 1–3 | action plan available | metadata_labor_action_plan.py checks title/desc/tags presence, lengths, placeholders, counts. |
+| Metadata | 1–3 | action plan available | metadata_labor_action_plan.py checks title/desc/tags presence, lengths, placeholders, counts. Soft only. Run 1473: metadata_full_check.py extracts fields, checks length/placeholders/tag count, soft-matches channel patterns (stall/system/default), and recommends next tools, further reducing sequential inspection labor near the publish path. |
 | Timeline / assembly planning | 1–3 | action plan available | timeline_labor_action_plan.py runs dry-run and prioritizes not_ready / vo_missing / cards_incomplete. |
 | Cards / visuals | 0–5 | action plan available | cards_labor_action_plan.py parses assets.md + local PNG presence/size/status. |
 | Narration / Selected VO | 0–30 | action plan available | narration_labor_action_plan.py checks script/words, selected take under packet vo/, vo_session.md status. |

@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-22T15:30:00Z (Run 1473)
+
+## Latest measurable delta
+- Added tools/metadata_full_check.py and metadata_full_check_contract.py. Soft combined tool that extracts title/description/tags from metadata files, checks presence/length/placeholders/tag count, soft-matches channel patterns (stall/system/default), and prints recommended next tools. No invented content. Reduces metadata-stage inspection labor (1–3 min) that feeds the publish path, compounding across every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-22T10:15:00Z (Run 1472)
 
 ## Latest measurable delta
