@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1475 — 2026-12-22T17:20:00Z
+- Objective: Reduce thumbnail review labor (1–3 min) that feeds the publish path by delivering a single combined report with file extraction, size/dimension/aspect flags, summary, and recommended next tools.
+- Action: Added tools/thumbnail_full_check.py. It finds common thumbnail files, extracts size/dimensions/aspect/mode, flags missing/too_large/too_small/not_16_9/non_preferred/below_min/unreadable, summarizes, and prints next-tool recommendations. Added tools/thumbnail_full_check_contract.py. Soft only; no invented content.
+- Result: New reusable one-command path that consolidates thumbnail field review, flags, and alignment rather than sequential inspection, compounding across every future packet. Complements thumbnail_labor_action_plan.py and thumbnail_spotcheck_assistant.py. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files pushed to main; local contract passed (fail-closed on missing packet + help). No media or packet changes.
+- Discovery: Even with a dedicated thumbnail labor plan and spotcheck, sequential property extraction and multi-flag scanning still cost recurring minutes near the publish gate; a combined soft report further reduces that surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
 ## Run 1474 — 2026-12-22T17:00:00Z
 - Objective: Reduce captions spot-check labor (3–6 min) that feeds the publish path by delivering a single combined report with cue extraction, timing/CPS/length/gap flags, summary, and recommended next tools.
 - Action: Added tools/caption_full_check.py. It reads captions.srt (parses cues for start/end/duration/CPS/line lengths), flags fast/slow CPS, long/short cues, near-max lines, large gaps, summarizes averages and counts, lists sample issues, and prints next-tool recommendations. Added tools/caption_full_check_contract.py. Soft only; no invented content.
