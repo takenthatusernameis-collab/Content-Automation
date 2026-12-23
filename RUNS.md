@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1480 — 2026-12-23T18:16:56Z
+- Objective: Reduce sequential full-check inspection labor across all production stages by delivering a single prioritized aggregator report that surfaces highest-minute flagged stages first.
+- Action: Added tools/unified_full_check.py. It discovers every *_full_check.py, runs each with timeout, extracts ## FLAGS and recommended nexts, weights by labor_estimates midpoints, prints stage flags + top recommended nexts (higher minutes first) + soft total remaining minutes. Added tools/unified_full_check_contract.py. Soft only; no invented content, no writes, no API calls, no secrets.
+- Result: New reusable one-command path that consolidates full-check family inspection rather than sequential runs, compounding across every future packet. Complements unified_labor_action_plan.py (action plans). Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files pushed to main; local contract passed (fail-closed on missing packet + help); sample packet run produced prioritized flags and remaining-minutes estimate. No media or packet changes.
+- Discovery: Even with per-stage full_check tools, sequential invocation still costs recurring minutes; a unified aggregator further reduces that surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
 ## Run 1479 — 2026-12-23T15:30:00Z
 - Objective: Reduce post-publish / feedback inspection labor (3–8 min once id exists) that feeds the experiment and optimization path by delivering a single combined report with upload/feedback extraction, presence/status flags, summary, and recommended next tools.
 - Action: Added tools/post_publish_full_check.py. It extracts provider_video_id and privacy from upload_state.json, collection status from feedback_state.json, flags missing_upload_state/no_provider_video_id/privacy_not_private/missing_feedback_state/feedback_not_collected, summarizes, and prints next-tool recommendations. Added tools/post_publish_full_check_contract.py. Soft only; no invented content, no API calls, no secrets.
