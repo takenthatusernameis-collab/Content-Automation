@@ -1,6 +1,6 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-23 (Run 1477).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-23 (Run 1478).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
@@ -21,7 +21,7 @@ All listed stages now have a soft prioritized labor-action-plan tool + contract 
 | Metadata | 1–3 | action plan available | metadata_labor_action_plan.py checks title/desc/tags presence, lengths, placeholders, counts. Soft only. Run 1473: metadata_full_check.py extracts fields, checks length/placeholders/tag count, soft-matches channel patterns (stall/system/default), and recommends next tools, further reducing sequential inspection labor near the publish path. |
 | Timeline / assembly planning | 1–3 | action plan available | timeline_labor_action_plan.py runs dry-run and prioritizes not_ready / vo_missing / cards_incomplete. |
 | Cards / visuals | 0–5 | action plan available | cards_labor_action_plan.py parses assets.md + local PNG presence/size/status. Soft only. Run 1477: cards_full_check.py extracts planned cards, checks presence/size/status, flags common issues, summarizes, and recommends next tools, further reducing sequential inspection labor that feeds the assembly path. |
-| Narration / Selected VO | 0–30 | action plan available | narration_labor_action_plan.py checks script/words, selected take under packet vo/, vo_session.md status. |
+| Narration / Selected VO | 0–30 | action plan available | narration_labor_action_plan.py checks script/words, selected take under packet vo/, vo_session.md status. Soft only. Run 1478: narration_full_check.py extracts script presence and spoken word count, checks selected-take presence/size, reads vo_session status, flags common issues, summarizes, and recommends next tools, further reducing sequential inspection labor that feeds the assembly path. |
 | Master assembly / export | 0–15 | action plan available | assembly_labor_action_plan.py checks take/cards/ffmpeg/export signals + soft ready proxy. Run 1476: assembly_full_check.py extracts VO/cards/export presence/size/header, flags common issues, summarizes, and recommends next tools, further reducing sequential inspection labor near the publish path. |
 | Upload / publish | 5 (one-time setup) | READY_FOR_CREDENTIAL | Blocked on three GitHub Actions secrets + single execute=true dispatch. Not recurring per video after first. |
 
