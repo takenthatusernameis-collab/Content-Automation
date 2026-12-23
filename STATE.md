@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-23T18:16:56Z (Run 1480)
+
+After Run 1479. Added tools/unified_full_check.py: a soft aggregator that discovers and runs every *_full_check.py on a packet, extracts flags and recommended nexts, prioritizes by estimated remaining minutes (higher first), summarizes flagged stages, and prints a soft total remaining minutes. Added tools/unified_full_check_contract.py. Reduces sequential full-check inspection labor across all stages (idea/research/script/narration/cards/assembly/metadata/thumbnail/caption/post-publish/etc.) by delivering one consolidated prioritized report. Soft only; no invented content, no writes, no API. Complements unified_labor_action_plan.py. Verified by local contract (fail-closed + help) and sample packet run. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
+
 2026-12-23T15:30:00Z (Run 1479)
 
 After Run 1478. Added tools/post_publish_full_check.py: a soft combined checker that extracts provider_video_id and privacy from upload_state.json, collection status from feedback_state.json, flags missing_upload_state/no_provider_video_id/privacy_not_private/missing_feedback_state/feedback_not_collected, summarizes, and prints recommended next tools. Added tools/post_publish_full_check_contract.py. Reduces post-publish / feedback inspection labor (3–8 min once id exists) that feeds the experiment and optimization path by delivering one consolidated extraction + flags + summary report with next actions. Soft only; no invented content, no API calls, no secrets. Complements post_publish_labor_action_plan.py and after_upload_steps.py. Verified by local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
