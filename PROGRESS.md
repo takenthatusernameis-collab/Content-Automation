@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-23T18:16:56Z (Run 1480)
+
+## Latest measurable delta
+- Added tools/unified_full_check.py and unified_full_check_contract.py. Soft aggregator that discovers/runs all *_full_check.py, extracts flags + recommended nexts, prioritizes by estimated remaining minutes, and prints a consolidated report + soft total. No invented content, no API. Reduces sequential full-check inspection labor across stages that feed every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-23T15:30:00Z (Run 1479)
 
 ## Latest measurable delta
