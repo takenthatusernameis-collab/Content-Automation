@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-24T15:22:00Z (Run 1483)
+
+## Latest measurable delta
+- Added tools/research_one_stop_guide.py and research_one_stop_guide_contract.py. Soft one-stop guide that extracts idea context, existing claims, unfilled sources, groups claims, and prints a complete research starter with source-filling questions and concrete notes. No invented sources or claims, no API. Reduces sequential runs and decision labor on the research stage (4–8 min) that feeds the highest-labor script stage for every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-24T10:15:00Z (Run 1482)
 
 ## Latest measurable delta
