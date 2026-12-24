@@ -1,12 +1,14 @@
 # Labor reduction map
 
-Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-23 (Run 1480).
+Current estimates of remaining recurring human minutes per video (after Q1 media is materialized). One-time OAuth is excluded from ranking. Updated 2026-12-24 (Run 1481).
 
 All listed stages now have a soft prioritized labor-action-plan tool + contract that consolidates flags into concrete actions + recommended next commands. These reduce free-form inspection; they do not invent content or bypass hard gates.
 
 **Unified view:** `python3 tools/unified_labor_action_plan.py PACKET` runs all stage plans (including idea, research, post-publish, and qa) and aggregates the highest-priority soft flags + actions into one report. Prioritization weights stages by estimated remaining minutes (higher first) and prints a soft estimated total remaining minutes for flagged stages, further reducing sequential inspection and decision labor.
 
 **Unified full-check view:** `python3 tools/unified_full_check.py PACKET` discovers and runs every *_full_check.py, extracts flags and recommended nexts, prioritizes by estimated remaining minutes, and prints a consolidated report + soft total. Complements the action-plan unified view. Soft only.
+
+**Single next-best action:** `python3 tools/next_best_action.py PACKET` calls estimate_remaining() and prints only the single highest-remaining-minutes stage command (or the human OAuth step if none remain). Further reduces "what next" decision labor. Soft only. Updated Run 1481.
 
 **Portfolio view:** `python3 tools/portfolio_labor_summary.py` (or with `--videos PATH`) scans packet directories under videos/ (excluding _template), applies lightweight presence flags (including publish/captions/thumbnail/vo_session/experiment_prep/qa/post-publish in addition to core idea/script/research/vo/cards/export), estimates remaining minutes via shared `labor_estimates.estimate_remaining()` for consistency, and surfaces highest-effort packets first (with top stages). Soft only. Use for multi-packet planning once the queue grows; fall back to unified or stage-specific plans for detail. Updated Run 1455.
 
