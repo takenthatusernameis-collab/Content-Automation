@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-24T19:30:00Z (Run 1485)
+
+## Latest measurable delta
+- Added tools/post_publish_one_stop_guide.py and post_publish_one_stop_guide_contract.py. Soft one-stop guide that extracts existing upload/feedback state and prints a complete readiness checklist with guiding questions for observation window, baseline setup, and decision notes. No invented IDs or metrics, no API. Reduces sequential runs and decision labor on the post-publish stage (3–8 min once an id exists) that feeds the experiment and optimization loop for every future packet. Advances post-publish readiness without credentials.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-24T16:30:00Z (Run 1484)
 
 ## Latest measurable delta
