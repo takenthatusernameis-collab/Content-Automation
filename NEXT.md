@@ -27,6 +27,10 @@ For agents: Prefer small reusable unblocked improvements that reduce human minut
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
+
+2026-12-24T10:15:00Z (Run 1482)
+Added tools/script_one_stop_guide.py and contract. One-stop soft guide combining context, claim-grouped skeleton with word targets, expansion questions, and concrete placeholders. Reduces sequential runs on the highest-labor script stage. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
+
 2026-12-24T08:21:00Z (Run 1481)
 Added tools/next_best_action.py and contract. Packet-aware tool that surfaces only the single highest-remaining-minutes stage command (or OAuth if clear). Reduces "what next" decision labor across stages. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
 

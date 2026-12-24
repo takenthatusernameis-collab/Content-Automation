@@ -1,5 +1,10 @@
 # STATE
 
+2026-12-24T10:15:00Z (Run 1482)
+
+After Run 1481. Added tools/script_one_stop_guide.py: a soft one-command guide that extracts context, groups claims, prints a copy-paste draft skeleton with per-section word targets, expansion questions, and concrete-element placeholders. Added tools/script_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the highest recurring script stage (6–18 min) by delivering a complete starting package. Soft only; no invented content, no writes, no API. Complements script_guided_draft_skeleton.py and script_draft_full_check.py. Verified by local contract (fail-closed + help) and sample packet run. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
+
+
 2026-12-24T08:21:00Z (Run 1481)
 
 After Run 1480. Added tools/next_best_action.py: a packet-aware tool that calls labor_estimates.estimate_remaining(), surfaces only the single highest-remaining-minutes stage, and prints its recommended command (or the human OAuth step if none remain). Added tools/next_best_action_contract.py. Reduces "what next" decision labor across all stages by collapsing multi-tool inspection into one prioritized command. Soft only; no invented content, no writes, no API. Complements unified_full_check.py and unified_labor_action_plan.py. Verified by file fetch after push. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.

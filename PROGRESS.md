@@ -1,5 +1,12 @@
 # PROGRESS
 
+Updated: 2026-12-24T10:15:00Z (Run 1482)
+
+## Latest measurable delta
+- Added tools/script_one_stop_guide.py and script_one_stop_guide_contract.py. Soft one-stop guide that extracts context, groups claims, and prints a complete draft starter with word targets, expansion questions, and concrete placeholders. No invented content, no API. Reduces sequential runs and decision labor on the highest recurring script stage that feeds every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
+
 Updated: 2026-12-24T08:21:00Z (Run 1481)
 
 ## Latest measurable delta
