@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-24T15:22:00Z (Run 1483)
+
+After Run 1482. Added tools/research_one_stop_guide.py: a soft one-command guide that extracts idea context, existing claims, unfilled sources, groups claims by section, and prints a copy-paste research starter with source-filling questions and concrete-element notes. Added tools/research_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the research stage (4–8 min) that feeds the highest-labor script stage by delivering a complete starting package. Soft only; no invented sources or claims, no writes, no API. Complements research_full_check.py and research_gap_filler.py. Verified by local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
+
 2026-12-24T10:15:00Z (Run 1482)
 
 After Run 1481. Added tools/script_one_stop_guide.py: a soft one-command guide that extracts context, groups claims, prints a copy-paste draft skeleton with per-section word targets, expansion questions, and concrete-element placeholders. Added tools/script_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the highest recurring script stage (6–18 min) by delivering a complete starting package. Soft only; no invented content, no writes, no API. Complements script_guided_draft_skeleton.py and script_draft_full_check.py. Verified by local contract (fail-closed + help) and sample packet run. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
