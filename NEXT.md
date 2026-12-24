@@ -22,11 +22,14 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added research_one_stop_guide.py for research stage starter. Individual stage plans and full checks remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added idea_one_stop_guide.py for idea stage starter. Individual stage plans and full checks remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
+
+2026-12-24T16:30:00Z (Run 1484)
+Added tools/idea_one_stop_guide.py and contract. One-stop soft guide combining existing fields, starter skeleton with guiding questions, and channel alignment hints. Reduces sequential runs on the idea stage that feeds research and script. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
 
 2026-12-24T15:22:00Z (Run 1483)
 Added tools/research_one_stop_guide.py and contract. One-stop soft guide combining context, claim grouping, unfilled detection, starter structure with source questions and concrete notes. Reduces sequential runs on the research stage that feeds script. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
@@ -36,9 +39,6 @@ Added tools/script_one_stop_guide.py and contract. One-stop soft guide combining
 
 2026-12-24T08:21:00Z (Run 1481)
 Added tools/next_best_action.py and contract. Packet-aware tool that surfaces only the single highest-remaining-minutes stage command (or OAuth if clear). Reduces "what next" decision labor across stages. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
-
-2026-12-23T18:16:56Z (Run 1480)
-Added tools/unified_full_check.py and contract. Soft aggregator that runs all *_full_check.py, extracts flags/nexts, prioritizes by remaining minutes, and prints consolidated report. Reduces sequential full-check inspection labor across stages. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify actual code after claimed enhancements.
 
 Older next actions live in `docs/next_archive.md`.
 
