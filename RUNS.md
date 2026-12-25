@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1487 — 2026-12-25T11:45:00Z
+- Objective: Reduce sequential tool runs and decision labor on the narration / Selected VO stage (that feeds the assembly path) by delivering a single one-stop guide that combines existing state, recording/spot-check checklist, guiding questions for readiness/quality/placement, and next commands.
+- Action: Added tools/narration_one_stop_guide.py. It extracts script presence/words, selected-take presence/size, and vo_session status, and prints a copy-paste checklist with guiding questions. Added tools/narration_one_stop_guide_contract.py. Soft only; no invented audio, no writes, no TTS, no API calls, no secrets.
+- Result: New reusable one-command path that collapses multiple narration-start tools into one complete starting package, compounding across every future packet. Complements narration_full_check.py and narration_labor_action_plan.py. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files pushed to main; content fetched and matches expected structure and fail-closed logic. No media or packet changes.
+- Discovery: Even with full checks and action plans, sequential invocation still costs recurring minutes on the high-variance narration stage that feeds assembly; a one-stop package further reduces that surface without inventing audio.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
 ## Run 1486 — 2026-12-25T09:30:00Z
 - Objective: Reduce sequential tool runs and decision labor on the captions stage (that feeds the publish path) by delivering a single one-stop guide that combines existing cues, spot-check checklist, guiding questions for accuracy/timing/readability/flags, and next commands.
 - Action: Added tools/caption_one_stop_guide.py. It extracts existing captions.srt cues if present and prints a copy-paste spot-check checklist with guiding questions. Added tools/caption_one_stop_guide_contract.py. Soft only; no invented cues or timings, no writes, no API calls, no secrets.
