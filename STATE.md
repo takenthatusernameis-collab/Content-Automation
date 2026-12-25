@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-25T09:30:00Z (Run 1486)
+
+After Run 1485. Added tools/caption_one_stop_guide.py: a soft one-command guide that extracts existing captions.srt cues if present, prints a copy-paste spot-check checklist with guiding questions for accuracy against script/VO, timing/readability, flagged issues, and human verification. Added tools/caption_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the captions stage (3–6 min) that feeds the publish path by delivering a complete starting package. Soft only; no invented cues or timings, no writes, no API. Complements caption_full_check.py and caption_labor_action_plan.py. Verified by file fetch after push and local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
+
 2026-12-24T19:30:00Z (Run 1485)
 
 After Run 1484. Added tools/post_publish_one_stop_guide.py: a soft one-command guide that extracts existing upload/feedback state, prints a copy-paste readiness checklist with guiding questions for observation window, baseline setup, and decision notes. Added tools/post_publish_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the post-publish stage (3–8 min once an id exists) that feeds the experiment and optimization loop by delivering a complete starting package. Soft only; no invented IDs or metrics, no writes, no API. Complements post_publish_full_check.py and post_publish_labor_action_plan.py. Advances post-publish readiness without credentials. Verified by file fetch after push. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
