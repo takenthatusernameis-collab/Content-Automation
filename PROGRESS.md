@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-25T09:30:00Z (Run 1486)
+
+## Latest measurable delta
+- Added tools/caption_one_stop_guide.py and caption_one_stop_guide_contract.py. Soft one-stop guide that extracts existing captions.srt cues if present and prints a complete spot-check checklist with guiding questions for accuracy against script/VO, timing/readability, flagged issues, and human verification. No invented cues or timings, no API. Reduces sequential runs and decision labor on the captions stage (3–6 min) that feeds the publish path for every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-24T19:30:00Z (Run 1485)
 
 ## Latest measurable delta
