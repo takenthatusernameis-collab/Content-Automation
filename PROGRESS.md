@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-25T17:30:00Z (Run 1488)
+
+## Latest measurable delta
+- Added tools/assembly_one_stop_guide.py and assembly_one_stop_guide_contract.py. Soft one-stop guide that extracts selected VO presence/size, cards planned/present, ffmpeg availability, and export/master.mp4 status/size/header, and prints a complete readiness/spot-check checklist with guiding questions for VO+cards readiness, dry-run, execute conditions, master quality, and human verification. No invented media, no execute, no API. Reduces sequential runs and decision labor on the Master assembly / export stage (0–15 min) that feeds the publish path for every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-25T11:45:00Z (Run 1487)
 
 ## Latest measurable delta
