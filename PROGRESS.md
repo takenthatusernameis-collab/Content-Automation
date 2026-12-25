@@ -1,5 +1,11 @@
 # PROGRESS
 
+Updated: 2026-12-25T11:45:00Z (Run 1487)
+
+## Latest measurable delta
+- Added tools/narration_one_stop_guide.py and narration_one_stop_guide_contract.py. Soft one-stop guide that extracts existing script presence/words, selected-take presence/size, and vo_session status, and prints a complete recording/spot-check checklist with guiding questions for readiness, quality (clarity/pace/delivery), placement, and human verification. No invented audio, no TTS, no API. Reduces sequential runs and decision labor on the narration / Selected VO stage (0–30 min) that feeds the assembly path for every future packet.
+- Videos published: 0. STALL_OAUTH_IDLE continues (~54 days). No provider write. Pre-upload path unchanged.
+
 Updated: 2026-12-25T09:30:00Z (Run 1486)
 
 ## Latest measurable delta
