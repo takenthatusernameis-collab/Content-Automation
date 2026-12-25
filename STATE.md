@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-25T11:45:00Z (Run 1487)
+
+After Run 1486. Added tools/narration_one_stop_guide.py: a soft one-command guide that extracts existing script presence/words, selected-take presence/size, and vo_session.md status, prints a copy-paste recording/spot-check checklist with guiding questions for script readiness, session card, recording quality (clarity/pace/delivery), correct placement, and human verification. Added tools/narration_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the narration / Selected VO stage (0–30 min) that feeds the assembly path by delivering a complete starting package. Soft only; no invented audio, no writes, no TTS, no API. Complements narration_full_check.py and narration_labor_action_plan.py. Verified by file fetch after push. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
+
 2026-12-25T09:30:00Z (Run 1486)
 
 After Run 1485. Added tools/caption_one_stop_guide.py: a soft one-command guide that extracts existing captions.srt cues if present, prints a copy-paste spot-check checklist with guiding questions for accuracy against script/VO, timing/readability, flagged issues, and human verification. Added tools/caption_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the captions stage (3–6 min) that feeds the publish path by delivering a complete starting package. Soft only; no invented cues or timings, no writes, no API. Complements caption_full_check.py and caption_labor_action_plan.py. Verified by file fetch after push and local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
