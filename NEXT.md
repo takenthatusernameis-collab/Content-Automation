@@ -22,14 +22,14 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added qa_one_stop_guide.py for Media QA / readiness stage starter. Individual stage plans and full checks remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added experiment_one_stop_guide.py for Experiment decide stage starter. Individual stage plans and full checks remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 
 
-2026-12-26T12:25:00Z (Run 1492)
-Added tools/qa_one_stop_guide.py and contract. One-stop soft guide combining existing state, readiness/spot-check checklist with guiding questions for presence/generation/technical quality/sensory quality, and next commands. Reduces sequential runs on the Media QA / readiness stage that feeds assembly and publish. Soft only. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify code after claimed enhancements.
+2026-12-26T16:20:00Z (Run 1493)
+Added tools/experiment_one_stop_guide.py and contract. One-stop soft guide combining existing state, readiness/spot-check checklist with guiding questions for presence/generation/technical quality/decision quality, and next commands. Reduces sequential runs on the Experiment decide stage that feeds the improvement loop. Soft only. Advances post-publish readiness. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify code after claimed enhancements.
 
 Older next actions live in `docs/next_archive.md`.
 
