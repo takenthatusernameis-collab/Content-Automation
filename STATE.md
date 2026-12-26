@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-26T12:25:00Z (Run 1492)
+
+After Run 1491. Added tools/qa_one_stop_guide.py: a soft one-command guide that extracts presence of media_qa.txt or qa_report.md, reports basic status (PASS/FAIL if detectable), and prints a copy-paste readiness/spot-check checklist with guiding questions for presence/generation of QA artifacts, technical quality (hard gate status), sensory quality (interpretation of fails), and human verification. Added tools/qa_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the Media QA / readiness stage (2–5 min) that feeds the assembly and publish path by delivering a complete starting package. Soft only; no invented media or reports, no writes, no encode, no API. Complements qa_labor_action_plan.py and media_qa.py. Verified by local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
+
 2026-12-26T12:15:00Z (Run 1491)
 
 After Run 1490. Added tools/metadata_one_stop_guide.py: a soft one-command guide that extracts title/description/tags from metadata_bundle.md or titles.md/description.md/tags.md, reports presence, lengths, placeholder status, tag count, and soft channel-alignment flags, and prints a copy-paste readiness/spot-check checklist with guiding questions for presence/generation, technical quality (length/completeness), sensory/channel quality (voice, clarity, alignment), and human verification. Added tools/metadata_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the Metadata stage (1–3 min) that feeds the publish path by delivering a complete starting package. Soft only; no invented metadata, no writes, no generation, no API. Complements metadata_full_check.py and metadata_labor_action_plan.py. Verified by local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
