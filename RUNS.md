@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1492 — 2026-12-26T12:25:00Z
+- Objective: Reduce sequential tool runs and decision labor on the Media QA / readiness stage (that feeds assembly and the publish path) by delivering a single one-stop guide that combines existing state, readiness/spot-check checklist, guiding questions for presence/generation/technical quality/sensory quality, and next commands.
+- Action: Added tools/qa_one_stop_guide.py. It extracts presence of media_qa.txt or qa_report.md, reports basic status (PASS/FAIL if detectable), and prints a copy-paste checklist with guiding questions. Added tools/qa_one_stop_guide_contract.py. Soft only; no invented media or reports, no writes, no encode, no API calls, no secrets.
+- Result: New reusable one-command path that collapses multiple QA-start tools into one complete starting package, compounding across every future packet. Complements qa_labor_action_plan.py and media_qa.py. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files pushed to main; local contract passed (fail-closed on missing packet + help). No media or packet changes.
+- Discovery: Even with action plans and full checks, sequential invocation still costs recurring minutes on the QA stage that feeds assembly and publish; a one-stop package further reduces that surface without inventing media or PASS results.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). After Q1 ships and window due, use docs/q1_post_publish_prep.md then post_publish_path_ready.py. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
 ## Run 1491 — 2026-12-26T12:15:00Z
 - Objective: Reduce sequential tool runs and decision labor on the Metadata stage (that feeds the publish path) by delivering a single one-stop guide that combines existing state, readiness/spot-check checklist, guiding questions for presence/generation/technical quality/sensory-channel quality, and next commands.
 - Action: Added tools/metadata_one_stop_guide.py. It extracts title/description/tags from metadata_bundle.md or titles.md/description.md/tags.md, reports presence, lengths, placeholder status, tag count, and soft channel-alignment flags, and prints a copy-paste checklist with guiding questions. Added tools/metadata_one_stop_guide_contract.py. Soft only; no invented metadata, no writes, no generation, no API calls, no secrets.
