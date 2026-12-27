@@ -1,6 +1,6 @@
 # Labor Reduction Map
 
-Updated: 2026-12-27T14:20:00Z (Run 1497)
+Updated: 2026-12-27T16:30:00Z (Run 1498)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
 One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py and tools/labor_estimates.py.
@@ -10,7 +10,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 |--------------------|----------------|-----------------------------------|-------|
 | OAuth / upload     | 10–20 (one-time) | BLOCKED (STALL_OAUTH_IDLE)     | Three GitHub Actions secrets + one execute=true dispatch. Sole remaining human gate. Do not poll. |
 | Narration          | 0–30           | assisted (one-stop + adapter)    | Generated fallback authorized for Q1; human spot-check of take. narration_one_stop_guide.py reduces start labor. |
-| Script             | 6–18           | assisted (one-stop + writers)    | script_one_stop_guide.py + expansion tools. Still highest recurring text labor. |
+| Script             | 6–18           | assisted (one-stop + priority actions + writers)    | script_one_stop_guide.py + script_priority_actions.py + expansion tools. Still highest recurring text labor. |
 | Assembly           | 0–15           | assisted (one-stop + planner)    | timeline_one_stop_guide.py + assemble.py. Human verification of cut list / export. |
 | Research           | 4–8            | assisted (one-stop)              | research_one_stop_guide.py. Claim grounding remains human. |
 | Post-publish       | 3–8            | assisted (one-stop)              | post_publish_one_stop_guide.py. Requires real video id + observation window. |

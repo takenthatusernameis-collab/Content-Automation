@@ -1,5 +1,13 @@
 # RUNS
 
+- Objective: Reduce decision labor on the highest recurring script stage by delivering a single prioritized action list that aggregates concrete-element flags and section length gaps.
+- Action: Added tools/script_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Verified locally on Q1 packet and contract (fail-closed + help).
+- Result: New reusable one-command path that collapses multiple script scans into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created; contract passed; tool ran successfully on live packet and produced ranked actions.
+- Discovery: Even with one-stop guides and individual scans, sequential decision of which soft flag to address first still costs minutes on the script stage; a priority aggregator further reduces that surface without inventing prose.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 ## Run 1497 — 2026-12-27T14:20:00Z
 - Objective: Repair broken prioritization infrastructure by restoring docs/labor_reduction_map.md (was a 132-byte PLACEHOLDER from Run 1496 follow-up, failing tracking_integrity_check and highest_labor_stage.py).
 - Action: Wrote a complete soft table with stage, est. human min, automation state, and notes covering all major stages + one-time OAuth. Includes one-stop guide status. Verified size, keywords, no placeholder, and successful parse by highest_labor_stage.py.

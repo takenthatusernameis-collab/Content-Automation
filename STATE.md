@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-27T16:30:00Z (Run 1498)
+
+Added tools/script_priority_actions.py + contract: soft ranked list of top script-stage actions from concrete flags and section length vs targets. Reduces sequential scan + decision labor on the highest recurring script stage (6–18 min). Soft only; no invented prose, no writes. Complements existing one-stop and scans. STALL_OAUTH_IDLE continues (~54 days).
+
 2026-12-27T14:20:00Z (Run 1497)
 
 Restored docs/labor_reduction_map.md from broken placeholder (created in Run 1496 follow-up) to a full soft table of remaining human minutes per stage, automation state, and notes on one-stop guides. File now >3000 bytes, contains required signals, and is parsed by highest_labor_stage.py / labor_estimates.py / tracking_integrity_check.py. Highest recurring stages remain narration/script/assembly; one-time OAuth is explicitly marked BLOCKED. No media, no secrets, no Q2 scaffolding. STALL_OAUTH_IDLE continues (~54 days).

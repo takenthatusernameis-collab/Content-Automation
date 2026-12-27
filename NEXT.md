@@ -28,9 +28,13 @@ See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 Older next actions live in `docs/next_archive.md`.
 
+Prefer truly new unblocked capabilities that reduce minutes in the labor map (esp. narration/script/assembly) or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step (python3 tools/oauth_complete_guide.py). Always verify code after claimed enhancements. New: script_priority_actions.py for ranked script fixes.
+
 Prefer truly new unblocked capabilities that reduce minutes in the restored labor map (esp. narration/script/assembly) or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Always verify code/docs after claimed edits. Labor map parsers now work again.
 
 Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish.
+
+2026-12-27T16:30:00Z (Run 1498)
 
 2026-12-27T14:20:00Z (Run 1497)
 
