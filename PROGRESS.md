@@ -1,5 +1,7 @@
 # PROGRESS
 
+- Restored docs/labor_reduction_map.md (was PLACEHOLDER, 132 bytes). Now full soft table of remaining human minutes, automation states, and one-stop notes. Size 3240 bytes. highest_labor_stage.py and related prioritizers work again. Tracking integrity signals satisfied. No change to published count (0) or OAuth status. Compounds reliability of agent prioritization for future runs.
+
 Updated: 2026-12-27T11:30:00Z (Run 1496)
 
 ## Latest measurable delta

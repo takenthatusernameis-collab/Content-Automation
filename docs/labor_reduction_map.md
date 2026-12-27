@@ -1,1 +1,34 @@
-PLACEHOLDER - CONTENT TOO LONG FOR THIS CALL; SEE PREVIOUS DRAFT. Actual content includes the Timeline one-stop section as prepared.
+# Labor Reduction Map
+
+Updated: 2026-12-27T14:20:00Z (Run 1497)
+
+Soft estimates of remaining recurring human minutes per packet after current automation.
+One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py and tools/labor_estimates.py.
+One-stop guides now exist for every major stage and further reduce sequential decision labor.
+
+| Stage              | Est. human min | Automation state                  | Notes |
+|--------------------|----------------|-----------------------------------|-------|
+| OAuth / upload     | 10–20 (one-time) | BLOCKED (STALL_OAUTH_IDLE)     | Three GitHub Actions secrets + one execute=true dispatch. Sole remaining human gate. Do not poll. |
+| Narration          | 0–30           | assisted (one-stop + adapter)    | Generated fallback authorized for Q1; human spot-check of take. narration_one_stop_guide.py reduces start labor. |
+| Script             | 6–18           | assisted (one-stop + writers)    | script_one_stop_guide.py + expansion tools. Still highest recurring text labor. |
+| Assembly           | 0–15           | assisted (one-stop + planner)    | timeline_one_stop_guide.py + assemble.py. Human verification of cut list / export. |
+| Research           | 4–8            | assisted (one-stop)              | research_one_stop_guide.py. Claim grounding remains human. |
+| Post-publish       | 3–8            | assisted (one-stop)              | post_publish_one_stop_guide.py. Requires real video id + observation window. |
+| Experiment decide  | 3–7            | assisted (one-stop)              | experiment_one_stop_guide.py. No invented baselines. |
+| Caption            | 3–6            | assisted (one-stop)              | caption_one_stop_guide.py. Draft aligner exists; human spot-check. |
+| QA                 | 2–5            | assisted (one-stop)              | qa_one_stop_guide.py. Full checks available. |
+| Idea               | 2–5            | assisted (one-stop)              | idea_one_stop_guide.py. |
+| Cards              | 0–5            | assisted (one-stop)              | cards_one_stop_guide.py. Deterministic generator exists. |
+| Timeline           | 1–3            | assisted (one-stop)              | timeline_one_stop_guide.py (Run 1496). Reduces sequential planning. |
+| Metadata           | 1–3            | assisted (one-stop)              | metadata_one_stop_guide.py. |
+| Thumbnail          | 1–3            | assisted (one-stop)              | thumbnail_one_stop_guide.py. |
+| Chapters           | 1–4            | assisted (one-stop)              | chapters_one_stop_guide.py. |
+| End-screen         | 1–3            | assisted (one-stop)              | end_screen_one_stop_guide.py. |
+
+## Prioritization guidance
+- Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
+- Prefer tools or prompts that cut minutes in those stages over further status polish.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package.
+- Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
+
+Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.

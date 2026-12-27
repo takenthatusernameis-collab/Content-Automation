@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1497 — 2026-12-27T14:20:00Z
+- Objective: Repair broken prioritization infrastructure by restoring docs/labor_reduction_map.md (was a 132-byte PLACEHOLDER from Run 1496 follow-up, failing tracking_integrity_check and highest_labor_stage.py).
+- Action: Wrote a complete soft table with stage, est. human min, automation state, and notes covering all major stages + one-time OAuth. Includes one-stop guide status. Verified size, keywords, no placeholder, and successful parse by highest_labor_stage.py.
+- Result: Labor map is usable again for agent prioritization. Compounds reliability of durable run memory and stage targeting. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: File written; highest_labor_stage.py parses and reports; integrity signals present (size>300, human min, OAuth, no PLACEHOLDER).
+- Discovery: A previous run left the critical labor map as a placeholder, silently breaking prioritization tools. Restoring it is higher leverage than another one-stop guide while the stall persists.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md or python3 tools/human_starter.py). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Always verify code after claimed enhancements.
+
 ## Run 1496 — 2026-12-27T11:30:00Z
 - Objective: Reduce sequential tool runs and decision labor on the Timeline / assembly planning stage (part of the assembly path that improves cut accuracy and export readiness) by delivering a single one-stop guide that combines existing state, readiness/spot-check checklist, guiding questions for presence/generation/technical quality/alignment quality, and next commands. Advances assembly readiness.
 - Action: Added tools/timeline_one_stop_guide.py. It extracts key status from timeline.py --dry-run (or presence of timeline.md/assembly_plan.md), reports ready_to_assemble, VO presence, cards mapping, spoken/export estimates, clock, and flags, and prints a copy-paste checklist with guiding questions. Added tools/timeline_one_stop_guide_contract.py. Soft only; no invented cut lists, timings, or media, no writes, no API calls, no secrets.

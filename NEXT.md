@@ -26,11 +26,13 @@ For agents: Prefer small reusable unblocked improvements that reduce human minut
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
+Older next actions live in `docs/next_archive.md`.
 
+Prefer truly new unblocked capabilities that reduce minutes in the restored labor map (esp. narration/script/assembly) or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Always verify code/docs after claimed edits. Labor map parsers now work again.
+
+Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish.
+
+2026-12-27T14:20:00Z (Run 1497)
 
 2026-12-27T11:30:00Z (Run 1496)
 Added tools/timeline_one_stop_guide.py and contract. One-stop soft guide combining existing state, readiness/spot-check checklist with guiding questions for presence/generation/technical quality/alignment quality, and next commands. Reduces sequential runs on the Timeline / assembly planning stage that improves cut accuracy and export readiness. Soft only. Advances assembly readiness. Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step. Always verify code after claimed enhancements.
-
-Older next actions live in `docs/next_archive.md`.
-
-Prefer truly new unblocked capabilities that reduce minutes in the labor map over pure inspection or further status-tool polish.
