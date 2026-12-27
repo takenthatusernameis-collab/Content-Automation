@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1499 — 2026-12-27T17:25:00Z
+- Objective: Reduce decision labor on the highest-variance narration / Selected VO stage by delivering a single prioritized action list that aggregates script readiness, selected-take presence/size, and vo_session status.
+- Action: Added tools/narration_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented audio, no writes, no TTS.
+- Result: New reusable one-command path that collapses multiple narration checks into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created via GitHub API (commits 990449e and 3a8a48d). Contract mirrors proven script_priority_actions pattern (fail-closed on missing path + help succeeds).
+- Discovery: Narration has the widest remaining human-minute range (0–30). A priority aggregator parallel to the recent script tool further reduces sequential decision surface without inventing audio or changing the human recording gate.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 - Objective: Reduce decision labor on the highest recurring script stage by delivering a single prioritized action list that aggregates concrete-element flags and section length gaps.
 - Action: Added tools/script_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Verified locally on Q1 packet and contract (fail-closed + help).
 - Result: New reusable one-command path that collapses multiple script scans into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS).
