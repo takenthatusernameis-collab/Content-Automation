@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-27T17:25:00Z (Run 1499)
+
+Added tools/narration_priority_actions.py + contract: soft ranked list of top narration-stage actions from script readiness, selected-take presence/size, and vo_session status. Reduces sequential check + decision labor on the highest-variance narration / Selected VO stage (0–30 min). Soft only; no invented audio, no writes, no TTS. Complements existing one-stop and labor plan. STALL_OAUTH_IDLE continues (~54 days).
+
 2026-12-27T16:30:00Z (Run 1498)
 
 Added tools/script_priority_actions.py + contract: soft ranked list of top script-stage actions from concrete flags and section length vs targets. Reduces sequential scan + decision labor on the highest recurring script stage (6–18 min). Soft only; no invented prose, no writes. Complements existing one-stop and scans. STALL_OAUTH_IDLE continues (~54 days).
@@ -25,4 +29,3 @@ After Run 1493. Added tools/chapters_one_stop_guide.py: a soft one-command guide
 After Run 1492. Added tools/experiment_one_stop_guide.py: a soft one-command guide that extracts presence and key fields from experiment_baseline.json and/or experiment_decision.json, reports flags (missing, placeholder, invalid change/decision, non-numeric baseline, short reason, rejected source), and prints a copy-paste readiness/spot-check checklist with guiding questions for presence/generation of experiment artifacts, technical quality (allowed values, numeric baseline, documented source), decision quality (grounded reason), and human verification. Added tools/experiment_one_stop_guide_contract.py. Reduces sequential tool runs and decision labor on the Experiment decide stage (3–7 min) that feeds the improvement loop by delivering a complete starting package. Soft only; no invented baselines, decisions, or metrics, no writes, no API. Complements experiment_labor_action_plan.py and experiment_spotcheck_assistant.py. Advances post-publish readiness. Verified by local contract (fail-closed + help). STALL_OAUTH_IDLE continues (~54 days, HIGH / INCREASINGLY_SUSPICIOUS). No live packet or media commits.
 
 Older state notes live in `docs/state_archive.md`. Do not paste the archive back.
-
