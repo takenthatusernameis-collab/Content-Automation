@@ -1,17 +1,17 @@
 # Labor Reduction Map
 
-Updated: 2026-12-27T16:30:00Z (Run 1498)
+Updated: 2026-12-27T20:15:00Z (Run 1500)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
 One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py and tools/labor_estimates.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for script, narration, and assembly.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
 | OAuth / upload     | 10–20 (one-time) | BLOCKED (STALL_OAUTH_IDLE)     | Three GitHub Actions secrets + one execute=true dispatch. Sole remaining human gate. Do not poll. |
-| Narration          | 0–30           | assisted (one-stop + adapter)    | Generated fallback authorized for Q1; human spot-check of take. narration_one_stop_guide.py reduces start labor. |
+| Narration          | 0–30           | assisted (one-stop + priority actions + adapter)    | Generated fallback authorized for Q1; human spot-check of take. narration_one_stop_guide.py + narration_priority_actions.py reduce start labor. |
 | Script             | 6–18           | assisted (one-stop + priority actions + writers)    | script_one_stop_guide.py + script_priority_actions.py + expansion tools. Still highest recurring text labor. |
-| Assembly           | 0–15           | assisted (one-stop + planner)    | timeline_one_stop_guide.py + assemble.py. Human verification of cut list / export. |
+| Assembly           | 0–15           | assisted (one-stop + priority actions + planner)    | timeline_one_stop_guide.py + assembly_priority_actions.py + assemble.py. Human verification of cut list / export. |
 | Research           | 4–8            | assisted (one-stop)              | research_one_stop_guide.py. Claim grounding remains human. |
 | Post-publish       | 3–8            | assisted (one-stop)              | post_publish_one_stop_guide.py. Requires real video id + observation window. |
 | Experiment decide  | 3–7            | assisted (one-stop)              | experiment_one_stop_guide.py. No invented baselines. |
@@ -28,7 +28,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for the top three recurring stages.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
