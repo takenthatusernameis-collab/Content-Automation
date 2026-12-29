@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1509 — 2026-12-29T18:20:00Z
+- Objective: Reduce decision labor on the End-screen stage (that improves viewer navigation and next-video conversion) by delivering a single prioritized action list that aggregates prep/script presence, duration estimates, CTA signals, and soft flags.
+- Action: Added tools/end_screen_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented timings or cards, no writes, no generation.
+- Result: New reusable one-command path that collapses multiple End-screen checks into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created via GitHub API (commits 9b2ff51fdab3e673863902cce5249372fab5fa2b and 4c4b3412e05faa401d59b3c257d246ba995af0d4). Contents verified by re-fetch. Contract mirrors proven priority pattern (fail-closed on missing path + help succeeds).
+- Discovery: End-screen is a recurring 1–3 min stage; a priority aggregator parallel to the top stages further reduces sequential decision surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 ## Run 1508 — 2026-12-29T17:20:00Z
 - Objective: Reduce decision labor on the Thumbnail stage (that feeds the publish path) by delivering a single prioritized action list that aggregates file presence, size, dimensions, aspect, and soft flags.
 - Action: Added tools/thumbnail_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented images, no writes, no generation.
