@@ -22,12 +22,12 @@ Do not poll secrets. Do not rematerialize media if already present. Do not scaff
 
 After private video id appears: `python3 tools/post_publish_path_ready.py` then follow docs/q1_post_publish_prep.md and tools/after_upload_steps.py.
 
-For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added idea_priority_actions.py for ranked Idea fixes. Individual stage plans and full checks remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
+For agents: Prefer small reusable unblocked improvements that reduce human minutes in docs/labor_reduction_map.md or improve reliability. Always verify actual file contents after claimed edits (not just docs or commit messages). Minimize pure inspection runs and status-tool banner polish while STALL_OAUTH_IDLE persists. Recent: added timeline_priority_actions.py for ranked Timeline fixes. Individual stage plans and full checks remain available. Always verify code after claimed enhancements. Primary remains the human OAuth step.
 
 See docs/HUMAN_PRIORITY.md and tools/human_next_action.py.
 
 Older next actions live in `docs/next_archive.md`.
 
-Prefer truly new unblocked capabilities that reduce minutes in the labor map (esp. narration/script/assembly/research/post-publish/experiment/captions/QA/cards/metadata/thumbnail/end-screen/chapters/idea) or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step (python3 tools/oauth_complete_guide.py). Always verify code after claimed enhancements. New: idea_priority_actions.py for ranked Idea fixes.
+Prefer truly new unblocked capabilities that reduce minutes in the labor map (esp. narration/script/assembly/research/post-publish/experiment/captions/QA/cards/metadata/thumbnail/end-screen/chapters/idea/timeline) or advance post-publish readiness over pure inspection or further status-tool polish. Primary remains the human OAuth step (python3 tools/oauth_complete_guide.py). Always verify code after claimed enhancements. New: timeline_priority_actions.py for ranked Timeline fixes.
 
-2026-12-30T13:35:00Z (Run 1511)
+2026-12-30T14:35:00Z (Run 1512)
