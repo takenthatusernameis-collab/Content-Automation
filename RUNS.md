@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1514 — 2026-12-30T19:15:00Z
+- Objective: Reduce sequential "how much work left / which stage costs the most" decision labor across packets by delivering a soft remaining-minutes estimate that ranks incomplete stages by labor-map midpoints and recommends the matching priority tool.
+- Action: Added tools/packet_labor_estimate.py and contract. Soft ranked incomplete stages with ~minutes and next commands. Soft only; no invented content or media, no writes, no generation.
+- Result: New reusable one-command path that surfaces approximate remaining human minutes and highest-cost incomplete stages for any packet, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created via GitHub API (commits e569252fdccc0e2651915d666a637fd4930a8627 and d68918646a9aa41c578e5cd1d19d4737dd52df24). Contents verified by re-fetch. Contract mirrors proven pattern (fail-closed on missing path + help succeeds).
+- Discovery: Priority-action tools existed; a minutes-weighted ranking further reduces the remaining prioritization surface without inventing content or media.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 ## Run 1513 — 2026-12-30T17:25:00Z
 - Objective: Reduce sequential stage-selection decision labor across the full pre-upload path by delivering a single prioritized cross-stage action list that aggregates presence signals and recommends the highest-leverage stage priority tool.
 - Action: Added tools/packet_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented content or media, no writes, no generation.
@@ -33,15 +42,6 @@
 - Result: New reusable one-command path that collapses multiple Chapters checks into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
 - Verification: Files created via GitHub API (commits c3c0f07982fb56ac712a8a2b7070562f2bbcde7b and dce426710d187e99df87800d4bddebdf759f82ac). Contents verified by re-fetch. Contract mirrors proven priority pattern (fail-closed on missing path + help succeeds).
 - Discovery: Chapters is a recurring 1–4 min stage; a priority aggregator parallel to the top stages further reduces sequential decision surface without inventing content.
-- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
-- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
-
-## Run 1509 — 2026-12-29T18:20:00Z
-- Objective: Reduce decision labor on the End-screen stage (that improves viewer navigation and next-video conversion) by delivering a single prioritized action list that aggregates prep/script presence, duration estimates, CTA signals, and soft flags.
-- Action: Added tools/end_screen_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented timings or cards, no writes, no generation.
-- Result: New reusable one-command path that collapses multiple End-screen checks into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
-- Verification: Files created via GitHub API (commits 9b2ff51fdab3e673863902cce5249372fab5fa2b and 4c4b3412e05faa401d59b3c257d246ba995af0d4). Contents verified by re-fetch. Contract mirrors proven priority pattern (fail-closed on missing path + help succeeds).
-- Discovery: End-screen is a recurring 1–3 min stage; a priority aggregator parallel to the top stages further reduces sequential decision surface without inventing content.
 - Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
 - Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
 
