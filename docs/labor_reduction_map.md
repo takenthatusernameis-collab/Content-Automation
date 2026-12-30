@@ -1,10 +1,10 @@
 # Labor Reduction Map
 
-Updated: 2026-12-30T17:25:00Z (Run 1513)
+Updated: 2026-12-30T19:15:00Z (Run 1514)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
-One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py and tools/labor_estimates.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator.
+One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py, tools/labor_estimates.py, and tools/packet_labor_estimate.py.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
@@ -24,12 +24,12 @@ One-stop guides now exist for every major stage and further reduce sequential de
 | Thumbnail          | 1–3            | assisted (one-stop + priority actions)              | thumbnail_one_stop_guide.py + thumbnail_priority_actions.py. |
 | Chapters           | 1–4            | assisted (one-stop + priority actions)              | chapters_one_stop_guide.py + chapters_priority_actions.py. |
 | End-screen         | 1–3            | assisted (one-stop + priority actions)              | end_screen_one_stop_guide.py + end_screen_priority_actions.py. |
-| Cross-stage packet | 1–2            | assisted (packet_priority_actions)                  | packet_priority_actions.py (Run 1513). Reduces stage-selection decision labor. |
+| Cross-stage packet | 1–2            | assisted (packet_priority_actions + packet_labor_estimate) | packet_priority_actions.py (Run 1513) reduces stage-selection. packet_labor_estimate.py (Run 1514) ranks remaining minutes. |
 
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator further reduces selection labor.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator and per-packet labor estimator further reduce selection and prioritization labor.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
