@@ -1,10 +1,10 @@
 # Labor Reduction Map
 
-Updated: 2026-12-30T14:35:00Z (Run 1512)
+Updated: 2026-12-30T17:25:00Z (Run 1513)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
 One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py and tools/labor_estimates.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for script, narration, assembly, research, post-publish, experiment decide, captions, QA, Cards, Metadata, Thumbnail, End-screen, Chapters, Idea, and Timeline.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
@@ -24,11 +24,12 @@ One-stop guides now exist for every major stage and further reduce sequential de
 | Thumbnail          | 1–3            | assisted (one-stop + priority actions)              | thumbnail_one_stop_guide.py + thumbnail_priority_actions.py. |
 | Chapters           | 1–4            | assisted (one-stop + priority actions)              | chapters_one_stop_guide.py + chapters_priority_actions.py. |
 | End-screen         | 1–3            | assisted (one-stop + priority actions)              | end_screen_one_stop_guide.py + end_screen_priority_actions.py. |
+| Cross-stage packet | 1–2            | assisted (packet_priority_actions)                  | packet_priority_actions.py (Run 1513). Reduces stage-selection decision labor. |
 
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for the top stages plus research, post-publish, experiment decide, captions, QA, Cards, Metadata, Thumbnail, End-screen, Chapters, Idea, and Timeline.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator further reduces selection labor.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
