@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1513 — 2026-12-30T17:25:00Z
+- Objective: Reduce sequential stage-selection decision labor across the full pre-upload path by delivering a single prioritized cross-stage action list that aggregates presence signals and recommends the highest-leverage stage priority tool.
+- Action: Added tools/packet_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented content or media, no writes, no generation.
+- Result: New reusable one-command path that collapses multiple stage checks into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created via GitHub API (commits 6ad0aac75aa46d6ffb120657f317e58bfe5b57f7 and 1a335baa3e13ebb7aaeb7a2ae37ed1464d35425a). Contents verified by re-fetch. Contract mirrors proven priority pattern (fail-closed on missing path + help succeeds).
+- Discovery: Individual stage priority tools existed for all major stages; a cross-stage aggregator further reduces the remaining "which stage next?" decision surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 ## Run 1512 — 2026-12-30T14:35:00Z
 - Objective: Reduce decision labor on the Timeline / assembly planning stage (that improves cut accuracy and export readiness) by delivering a single prioritized action list that aggregates dry-run status, plan presence, and soft flags.
 - Action: Added tools/timeline_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented cuts or timings, no writes, no generation.
