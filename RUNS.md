@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1511 — 2026-12-30T13:35:00Z
+- Objective: Reduce decision labor on the Idea stage (that feeds research and the highest-labor script stage) by delivering a single prioritized action list that aggregates presence, missing/short fields, and soft alignment flags.
+- Action: Added tools/idea_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented content or fields, no writes, no generation.
+- Result: New reusable one-command path that collapses multiple Idea checks into one ranked package, compounding across every future packet. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created via GitHub API (commits d5cf8c4afb235811044392900020c86ae3ae7d27 and a9df045ff6c61c52855bfc87f401e00b26f16ad0). Contents verified by re-fetch and local contract run (PASS). Contract mirrors proven priority pattern (fail-closed on missing path + help succeeds). Tested on Q1 packet: produces ranked actions.
+- Discovery: Idea is a recurring 2–5 min stage that feeds higher-labor stages; a priority aggregator parallel to the top stages further reduces sequential decision surface without inventing content.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 ## Run 1510 — 2026-12-29T21:20:00Z
 - Objective: Reduce decision labor on the Chapters stage (that improves viewer navigation) by delivering a single prioritized action list that aggregates presence, stamp quality (0:00, gaps >=10s), count, title length, and soft flags.
 - Action: Added tools/chapters_priority_actions.py and contract. Soft ranked top 3–5 actions with exact next tool commands. Soft only; no invented chapters or timestamps, no writes, no generation.
