@@ -1,10 +1,10 @@
 # Labor Reduction Map
 
-Updated: 2026-12-30T13:35:00Z (Run 1511)
+Updated: 2026-12-30T14:35:00Z (Run 1512)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
 One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py and tools/labor_estimates.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for script, narration, assembly, research, post-publish, experiment decide, captions, QA, Cards, Metadata, Thumbnail, End-screen, Chapters, and Idea.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for script, narration, assembly, research, post-publish, experiment decide, captions, QA, Cards, Metadata, Thumbnail, End-screen, Chapters, Idea, and Timeline.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
@@ -19,7 +19,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 | QA                 | 2–5            | assisted (one-stop + priority actions)              | qa_one_stop_guide.py + qa_priority_actions.py. Full checks available. |
 | Idea               | 2–5            | assisted (one-stop + priority actions)              | idea_one_stop_guide.py + idea_priority_actions.py. |
 | Cards              | 0–5            | assisted (one-stop + priority actions)              | cards_one_stop_guide.py + cards_priority_actions.py. Deterministic generator exists. |
-| Timeline           | 1–3            | assisted (one-stop)              | timeline_one_stop_guide.py (Run 1496). Reduces sequential planning. |
+| Timeline           | 1–3            | assisted (one-stop + priority actions)              | timeline_one_stop_guide.py + timeline_priority_actions.py (Run 1512). Reduces sequential planning. |
 | Metadata           | 1–3            | assisted (one-stop + priority actions)              | metadata_one_stop_guide.py + metadata_priority_actions.py. |
 | Thumbnail          | 1–3            | assisted (one-stop + priority actions)              | thumbnail_one_stop_guide.py + thumbnail_priority_actions.py. |
 | Chapters           | 1–4            | assisted (one-stop + priority actions)              | chapters_one_stop_guide.py + chapters_priority_actions.py. |
@@ -28,7 +28,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for the top stages plus research, post-publish, experiment decide, captions, QA, Cards, Metadata, Thumbnail, End-screen, Chapters, and Idea.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for the top stages plus research, post-publish, experiment decide, captions, QA, Cards, Metadata, Thumbnail, End-screen, Chapters, Idea, and Timeline.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
