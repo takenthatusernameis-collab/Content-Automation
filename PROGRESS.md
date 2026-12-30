@@ -1,5 +1,7 @@
 # PROGRESS
 
+- Added tools/timeline_priority_actions.py and contract. Soft ranked action list aggregating dry-run status (ready_to_assemble, VO, cards, estimates), plan presence, and soft flags into top 3–5 next commands. Reduces sequential check + decision labor on the Timeline / assembly planning stage (~part of 1–3 min) that improves cut accuracy and export readiness for every future packet. Soft only; no invented cuts or timings. Advances pre-upload readiness.
+
 - Added tools/idea_priority_actions.py and contract. Soft ranked action list aggregating presence, missing/short fields, and soft alignment flags into top 3–5 next commands. Reduces sequential check + decision labor on the Idea stage (~part of 2–5 min) that feeds research and the highest-labor script stage for every future packet. Soft only; no invented content or fields. Advances pre-upload readiness.
 
 - Added tools/chapters_priority_actions.py and contract. Soft ranked action list aggregating presence, stamp quality (0:00, gaps >=10s), count, title length, and soft flags into top 3–5 next commands. Reduces sequential check + decision labor on the Chapters stage (~part of 1–4 min) that improves viewer navigation for every future packet. Soft only; no invented chapters or timestamps. Advances pre-upload readiness.
@@ -10,10 +12,10 @@
 
 - Added tools/metadata_priority_actions.py and contract. Soft ranked action list aggregating title/desc/tags presence, lengths, placeholders, tag count, and alignment flags into top 3–5 next commands. Reduces sequential check + decision labor on the Metadata stage (~part of 1–3 min) that feeds the publish path for every future packet. Soft only; no invented metadata. Advances pre-upload readiness.
 
-Updated: 2026-12-30T13:35:00Z (Run 1511)
+Updated: 2026-12-30T14:35:00Z (Run 1512)
 
 ## Latest measurable delta
-- Added tools/idea_priority_actions.py and idea_priority_actions_contract.py. Soft ranked top actions from existing soft signals (presence, missing/short fields, alignment). No invented content or fields, no writes. Reduces sequential decision labor on the Idea stage (2–5 min) for every future packet.
+- Added tools/timeline_priority_actions.py and timeline_priority_actions_contract.py. Soft ranked top actions from existing soft signals (dry-run status, plan presence, flags). No invented cuts or timings, no writes. Reduces sequential decision labor on the Timeline stage (1–3 min) for every future packet.
 - Videos published: 0. STALL_OAUTH_IDLE continues (~55 days). No provider write. Pre-upload path unchanged.
 
 Older progress notes live in `docs/progress_archive.md`. Do not paste the archive back.
