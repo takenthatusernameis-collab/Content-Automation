@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-30T19:15:00Z (Run 1514)
+
+Added tools/packet_labor_estimate.py + contract: soft remaining human-minutes estimate for a packet. Inspects stage artifact presence and ranks incomplete stages by midpoint minutes from labor_reduction_map.md, with matching priority-tool commands. Reduces sequential "how much work left / which stage costs the most" decision labor across packets (compounding for every future packet). Soft only; no invented content or media, no writes, no generation. Complements packet_priority_actions.py and highest_labor_stage.py. STALL_OAUTH_IDLE continues (~55 days).
+
 2026-12-30T17:25:00Z (Run 1513)
 
 Added tools/packet_priority_actions.py + contract: soft ranked cross-stage action list that aggregates presence signals across idea/script/research/narration/cards/timeline/captions/thumbnail/chapters/end-screen/metadata into top 3–5 next stage priority tools. Reduces sequential "which stage next?" decision labor on the full pre-upload path (compounding for every future packet). Soft only; no invented content or media, no writes, no generation. Complements individual stage priority tools. STALL_OAUTH_IDLE continues (~55 days).
