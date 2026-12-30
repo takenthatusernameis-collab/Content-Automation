@@ -1,5 +1,14 @@
 # RUNS
 
+## Run 1515 — 2026-12-30T22:20:00Z
+- Objective: Advance post-publish readiness by delivering a soft remaining-minutes estimate for post-publish / experiment stages that ranks incomplete artifacts by labor-map midpoints and recommends the matching priority tool.
+- Action: Added tools/post_publish_labor_estimate.py and contract. Soft ranked incomplete post stages with ~minutes and next commands. Soft only; no invented metrics, baselines, or video IDs; no writes; no API.
+- Result: New reusable one-command path that surfaces approximate remaining human minutes on the post-publish path, compounding once a real private video id exists. Pre-upload path unchanged. STALL_OAUTH_IDLE continues (~55 days, HIGH / INCREASINGLY_SUSPICIOUS).
+- Verification: Files created via GitHub API (commits b659a5ba08035db570ae56489dd60dcc9517b91c and 04453f421f9e9d035b38de4193fce8c8cb84bf6e). Contents verified by re-fetch. Contract mirrors proven pattern (fail-closed on missing path + help succeeds).
+- Discovery: Pre-upload labor estimator existed; a post-publish counterpart further reduces prioritization surface after the OAuth gate clears without inventing metrics or IDs.
+- Blocker: STALL_OAUTH_IDLE (three GitHub Actions secrets absent). Do not poll. HIGH suspicion; increasingly suspicious after >40 days and 1400+ runs with published=0.
+- Recommended next: human step (python3 tools/oauth_complete_guide.py or docs/HUMAN_PRIORITY.md). Prefer truly new unblocked capabilities that reduce minutes in the labor map or advance post-publish readiness. Always verify code after claimed enhancements.
+
 ## Run 1514 — 2026-12-30T19:15:00Z
 - Objective: Reduce sequential "how much work left / which stage costs the most" decision labor across packets by delivering a soft remaining-minutes estimate that ranks incomplete stages by labor-map midpoints and recommends the matching priority tool.
 - Action: Added tools/packet_labor_estimate.py and contract. Soft ranked incomplete stages with ~minutes and next commands. Soft only; no invented content or media, no writes, no generation.
