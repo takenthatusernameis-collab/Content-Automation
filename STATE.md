@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-30T14:35:00Z (Run 1512)
+
+Added tools/timeline_priority_actions.py + contract: soft ranked list of top Timeline-stage actions from dry-run status (ready_to_assemble, VO, cards, estimates), plan presence, and soft flags (missing_script, vo_missing, cards_incomplete, not_ready, missing_plan). Reduces sequential check + decision labor on the Timeline / assembly planning stage (1–3 min) that improves cut accuracy and export readiness. Soft only; no invented cuts or timings, no writes, no generation. Complements existing one-stop and labor plan. STALL_OAUTH_IDLE continues (~55 days).
+
 2026-12-30T13:35:00Z (Run 1511)
 
 Added tools/idea_priority_actions.py + contract: soft ranked list of top Idea-stage actions from presence, missing/short fields, and soft alignment flags (stall/system language, out-of-scope). Reduces sequential check + decision labor on the Idea stage (2–5 min) that feeds research and the highest-labor script stage. Soft only; no invented content or fields, no writes, no generation. Complements existing one-stop. STALL_OAUTH_IDLE continues (~55 days).
