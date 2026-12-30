@@ -1,5 +1,9 @@
 # STATE
 
+2026-12-30T13:35:00Z (Run 1511)
+
+Added tools/idea_priority_actions.py + contract: soft ranked list of top Idea-stage actions from presence, missing/short fields, and soft alignment flags (stall/system language, out-of-scope). Reduces sequential check + decision labor on the Idea stage (2–5 min) that feeds research and the highest-labor script stage. Soft only; no invented content or fields, no writes, no generation. Complements existing one-stop. STALL_OAUTH_IDLE continues (~55 days).
+
 2026-12-29T21:20:00Z (Run 1510)
 
 Added tools/chapters_priority_actions.py + contract: soft ranked list of top Chapters-stage actions from presence, stamp quality (0:00, gaps >=10s), count, title length, and soft flags (missing, no_0_00, short_gap, too_few, short_title). Reduces sequential check + decision labor on the Chapters stage (1–4 min) that improves viewer navigation. Soft only; no invented chapters or timestamps, no writes, no generation. Complements existing one-stop. STALL_OAUTH_IDLE continues (~55 days).
