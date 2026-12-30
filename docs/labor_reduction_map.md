@@ -1,10 +1,10 @@
 # Labor Reduction Map
 
-Updated: 2026-12-30T19:15:00Z (Run 1514)
+Updated: 2026-12-30T22:20:00Z (Run 1515)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
-One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py, tools/labor_estimates.py, and tools/packet_labor_estimate.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages.
+One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py, tools/labor_estimates.py, tools/packet_labor_estimate.py, and tools/post_publish_labor_estimate.py.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages. Post-publish estimator ranks incomplete post stages.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
@@ -13,7 +13,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 | Script             | 6–18           | assisted (one-stop + priority actions + writers)    | script_one_stop_guide.py + script_priority_actions.py + expansion tools. Still highest recurring text labor. |
 | Assembly           | 0–15           | assisted (one-stop + priority actions + planner)    | timeline_one_stop_guide.py + assembly_priority_actions.py + assemble.py. Human verification of cut list / export. |
 | Research           | 4–8            | assisted (one-stop + priority actions)              | research_one_stop_guide.py + research_priority_actions.py. Claim grounding remains human. |
-| Post-publish       | 3–8            | assisted (one-stop + priority actions)              | post_publish_one_stop_guide.py + post_publish_priority_actions.py. Requires real video id + observation window. |
+| Post-publish       | 3–8            | assisted (one-stop + priority actions + labor estimate) | post_publish_one_stop_guide.py + post_publish_priority_actions.py + post_publish_labor_estimate.py (Run 1515). Requires real video id + observation window. |
 | Experiment decide  | 3–7            | assisted (one-stop + priority actions)              | experiment_one_stop_guide.py + experiment_priority_actions.py. No invented baselines. |
 | Caption            | 3–6            | assisted (one-stop + priority actions)              | caption_one_stop_guide.py + caption_priority_actions.py. Draft aligner exists; human spot-check. |
 | QA                 | 2–5            | assisted (one-stop + priority actions)              | qa_one_stop_guide.py + qa_priority_actions.py. Full checks available. |
@@ -29,7 +29,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator and per-packet labor estimator further reduce selection and prioritization labor.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator, per-packet labor estimator, and post-publish labor estimator further reduce selection and prioritization labor.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
