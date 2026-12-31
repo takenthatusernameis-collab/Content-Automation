@@ -76,8 +76,8 @@ def main() -> int:
 
     if not incomplete:
         print("- No incomplete signals among the four highest-labor stages.")
-        print("  next: python3 tools/packet_priority_actions.py", packet)
-        print("  or: python3 tools/packet_labor_estimate.py", packet)
+        print(f"  next: python3 tools/packet_priority_actions.py {packet}")
+        print(f"  or: python3 tools/packet_labor_estimate.py {packet}")
     else:
         print("## RANKED INCOMPLETE HIGH-LABOR STAGES (highest minutes first)")
         for i, (mins, stage, reason) in enumerate(incomplete, 1):
@@ -91,7 +91,7 @@ def main() -> int:
     print("## NOTES")
     print("- Soft estimates only. Actual time varies.")
     print("- Use the individual *_priority_actions.py tools for detailed next commands.")
-    print("- Full packet view: python3 tools/packet_labor_estimate.py", packet)
+    print(f"- Full packet view: python3 tools/packet_labor_estimate.py {packet}")
     print("- Primary remaining human gate: python3 tools/oauth_complete_guide.py")
     return 0
 
