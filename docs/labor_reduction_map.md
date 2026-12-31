@@ -1,10 +1,10 @@
 # Labor Reduction Map
 
-Updated: 2026-12-31T14:40:00Z (Run 1516)
+Updated: 2026-12-31T15:25:00Z (Run 1517)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
-One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py, tools/labor_estimates.py, tools/packet_labor_estimate.py, tools/post_publish_labor_estimate.py, and tools/high_labor_priority_actions.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages. Post-publish estimator ranks incomplete post stages. High-labor focus ranks the top four recurring stages.
+One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py, tools/labor_estimates.py, tools/packet_labor_estimate.py, tools/post_publish_labor_estimate.py, tools/high_labor_priority_actions.py, and tools/high_labor_full_check.py.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages. Post-publish estimator ranks incomplete post stages. High-labor focus ranks the top four recurring stages. High-labor full check collapses status of the top four into one view.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
@@ -24,12 +24,12 @@ One-stop guides now exist for every major stage and further reduce sequential de
 | Thumbnail          | 1–3            | assisted (one-stop + priority actions)              | thumbnail_one_stop_guide.py + thumbnail_priority_actions.py. |
 | Chapters           | 1–4            | assisted (one-stop + priority actions)              | chapters_one_stop_guide.py + chapters_priority_actions.py. |
 | End-screen         | 1–3            | assisted (one-stop + priority actions)              | end_screen_one_stop_guide.py + end_screen_priority_actions.py. |
-| Cross-stage packet | 1–2            | assisted (packet_priority_actions + packet_labor_estimate + high_labor_priority_actions) | packet_priority_actions.py (Run 1513) reduces stage-selection. packet_labor_estimate.py (Run 1514) ranks remaining minutes. high_labor_priority_actions.py (Run 1516) focuses the top four recurring stages. |
+| Cross-stage packet | 1–2            | assisted (packet_priority_actions + packet_labor_estimate + high_labor_priority_actions + high_labor_full_check) | packet_priority_actions.py (Run 1513) reduces stage-selection. packet_labor_estimate.py (Run 1514) ranks remaining minutes. high_labor_priority_actions.py (Run 1516) focuses the top four recurring stages. high_labor_full_check.py (Run 1517) collapses their status into one view. |
 
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator, per-packet labor estimator, post-publish labor estimator, and high-labor focus further reduce selection and prioritization labor.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator, per-packet labor estimator, post-publish labor estimator, high-labor focus, and high-labor full check further reduce selection, prioritization, and inspection labor.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
