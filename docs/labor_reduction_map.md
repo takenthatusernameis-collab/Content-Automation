@@ -1,10 +1,10 @@
 # Labor Reduction Map
 
-Updated: 2027-01-01T15:32:00Z (Run 1522)
+Updated: 2027-01-01T18:17:00Z (Run 1523)
 
 Soft estimates of remaining recurring human minutes per packet after current automation.
 One-time OAuth gate is excluded from prioritization. Midpoints drive tools/highest_labor_stage.py, tools/labor_estimates.py, tools/packet_labor_estimate.py, tools/post_publish_labor_estimate.py, tools/high_labor_priority_actions.py, tools/high_labor_full_check.py, and tools/high_labor_minutes_next.py.
-One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages. Post-publish estimator ranks incomplete post stages. High-labor focus ranks the top four recurring stages. High-labor full check collapses status of the top four into one view. High-labor minutes next surfaces remaining minutes + single next. Script review assistant aggregates focused review signals for the highest text stage. Narration review assistant aggregates focused listen/spot-check signals for the highest-variance stage. Research review assistant aggregates focused source-fill/grounding signals for the research stage. Assembly review assistant aggregates focused master spot-check signals for the assembly stage.
+One-stop guides now exist for every major stage and further reduce sequential decision labor. Priority action aggregators exist for all major stages plus a cross-stage packet aggregator. Per-packet remaining-minutes estimator ranks incomplete stages. Post-publish estimator ranks incomplete post stages. High-labor focus ranks the top four recurring stages. High-labor full check collapses status of the top four into one view. High-labor minutes next surfaces remaining minutes + single next. Script review assistant aggregates focused review signals for the highest text stage. Narration review assistant aggregates focused listen/spot-check signals for the highest-variance stage. Research review assistant aggregates focused source-fill/grounding signals for the research stage. Assembly review assistant aggregates focused master spot-check signals for the assembly stage. Caption review assistant aggregates focused accuracy/readability review signals for the captions stage.
 
 | Stage              | Est. human min | Automation state                  | Notes |
 |--------------------|----------------|-----------------------------------|-------|
@@ -15,7 +15,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 | Research           | 4–8            | assisted (one-stop + priority actions + review assistant)              | research_one_stop_guide.py + research_priority_actions.py + research_review_assistant.py (Run 1521). Claim grounding remains human; review assistant reduces sequential inspection. |
 | Post-publish       | 3–8            | assisted (one-stop + priority actions + labor estimate) | post_publish_one_stop_guide.py + post_publish_priority_actions.py + post_publish_labor_estimate.py (Run 1515). Requires real video id + observation window. |
 | Experiment decide  | 3–7            | assisted (one-stop + priority actions)              | experiment_one_stop_guide.py + experiment_priority_actions.py. No invented baselines. |
-| Caption            | 3–6            | assisted (one-stop + priority actions)              | caption_one_stop_guide.py + caption_priority_actions.py. Draft aligner exists; human spot-check. |
+| Caption            | 3–6            | assisted (one-stop + priority actions + review assistant)              | caption_one_stop_guide.py + caption_priority_actions.py + caption_review_assistant.py (Run 1523). Draft aligner exists; human spot-check; review assistant reduces sequential inspection. |
 | QA                 | 2–5            | assisted (one-stop + priority actions)              | qa_one_stop_guide.py + qa_priority_actions.py. Full checks available. |
 | Idea               | 2–5            | assisted (one-stop + priority actions)              | idea_one_stop_guide.py + idea_priority_actions.py. |
 | Cards              | 0–5            | assisted (one-stop + priority actions)              | cards_one_stop_guide.py + cards_priority_actions.py. Deterministic generator exists. |
@@ -29,7 +29,7 @@ One-stop guides now exist for every major stage and further reduce sequential de
 ## Prioritization guidance
 - Highest recurring (excluding one-time OAuth): Narration / Script / Assembly.
 - Prefer tools or prompts that cut minutes in those stages over further status polish.
-- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator, per-packet labor estimator, post-publish labor estimator, high-labor focus, high-labor full check, high-labor minutes next, script review assistant, narration review assistant, research review assistant, and assembly review assistant further reduce selection, prioritization, and inspection labor.
+- All major stages now have a *_one_stop_guide.py that collapses sequential start commands into one package. Priority aggregators exist for all major stages. Cross-stage packet aggregator, per-packet labor estimator, post-publish labor estimator, high-labor focus, high-labor full check, high-labor minutes next, script review assistant, narration review assistant, research review assistant, assembly review assistant, and caption review assistant further reduce selection, prioritization, and inspection labor.
 - Primary remaining action for the system is the human OAuth step (see docs/HUMAN_PRIORITY.md).
 
 Do not invent minutes or media. Estimates are soft midpoints for agent prioritization only.
